@@ -1,41 +1,61 @@
 # Free-Model-Router
 
-_Want every free model you can find, selectable by name inside OpenCode, with the dead ones already routed around?_
+_Want every free model you can find in one list inside OpenCode, with the dead routes already behind the live ones?_
 
-This repository is the working OpenCode plugin that does that, plus the cold-reproducible method that found and verified every endpoint behind the plugin.
+Free-Model-Router is an OpenCode plugin that collects free, verified language-model endpoints into one provider called `freemodels`. Every model is selectable by name, and a model served by several gateways is tried against the fastest quota-free gateway first.
 
-**Initial setup takes about two minutes on a machine that already runs OpenCode 2.x with `bun`.** Why "initial"? The plugin paints three static routes from disk on the first start, then discovers the rest in the background within a few seconds.
+**Initial setup takes about two minutes if you already run OpenCode 2.x.** Why "initial"? The plugin paints three routes from disk on the first start, then discovers the rest in the background. The full list appears within a few seconds on a working connection.
 
-There is no binary release. The deliverable is a plugin directory plus the procedure that keeps the plugin honest, so this README teaches the shape directly.
+There is no executable release. The deliverable is a plugin directory plus the procedure that keeps the plugin honest, so this README has to teach the shape directly.
 
 All the code is free-as-in-freedom software and is licensed under the GNU GPL v3.
 
-## Install
+_This README is optimised for viewing on [GitHub](https://github.com/Windows81/Free-Model-Router)._
 
-You need:
+## Installation
 
-- OpenCode 2.x (`opencode --version`)
-- `bun` (`bun --version`), for the typecheck only
-- a network connection for the first catalogue sweep
+You need `git`, OpenCode 2.x, and `bun`:
 
-### 1. Get the repository
+```
+opencode --version
+bun --version
+```
 
-```sh
+### 1. Download
+
+```
 git clone --depth 1 https://github.com/Windows81/Free-Model-Router frm
 ```
 
-### 2. Copy the plugin where OpenCode looks for it
+### 2. Put the plugin where OpenCode reads plugins
 
-```sh
+```
 mkdir -p ~/.config/opencode/plugins
 cp -r frm/plugin ~/.config/opencode/plugins/free-model-catalog
 ```
 
-If `XDG_CONFIG_HOME` is set on your machine, the plugins live under `$XDG_CONFIG_HOME/opencode/plugins` instead. That is the only path difference on GNU/Linux.
+If `XDG_CONFIG_HOME` is set, the directory is `$XDG_CONFIG_HOME/opencode/plugins`. That is the only path difference on GNU/Linux. On Windows the same folder sits under `%USERPROFILE%\.config\opencode\plugins`.
+
+The copied folder should look like this:
+
+```
+~/.config/opencode/plugins/free-model-catalog/
+├── index.ts
+├── package.json
+├── src/
+│   ├── catalog.ts
+│   ├── client.ts
+│   ├── merge.ts
+│   ├── scores.ts
+│   └── sources.ts
+└── shared/
+    ├── free-catalog-discovery.ts
+    └── openai-stream-model.ts
+```
 
 ### 3. Register the plugin
 
-Open `~/.config/opencode/opencode.json` and add the directory to the `plugins` array:
+Open `~/.config/opencode/opencode.json` and add the folder to the `plugins` array:
 
 ```json
 {
@@ -45,19 +65,30 @@ Open `~/.config/opencode/opencode.json` and add the directory to the `plugins` a
 }
 ```
 
-Use the absolute path. A relative path resolves against the wrong directory when OpenCode starts from anywhere else.
+Use the absolute path. A relative path resolves against whatever directory OpenCode happened to start in.
 
 ### 4. Restart OpenCode
 
-The TUI loads plugins at start. A plugin edit needs a restart; `opencode run --standalone` reads the code on every call and does not.
+The TUI reads plugins once at start.
+
+`opencode run --standalone` reads the plugin code on every call and does not need the restart, which makes the next step quick even before you reopen the TUI.
 
 ### 5. Check that the models appear
 
-```sh
+```
 opencode models --standalone | grep freemodels
 ```
 
-You should see one `freemodels/auto` line plus one line per model:
+A cold machine shows four lines at first, because only the three hand-written routes are on disk:
+
+```
+freemodels/auto
+freemodels/deepseek-v4.1-flash-1017
+freemodels/nemotron-3-ultra-550b-a55b
+freemodels/vireonix-auto
+```
+
+After the background sweep finishes, the same command prints the discovered catalogue:
 
 ```
 freemodels/auto
@@ -65,38 +96,57 @@ freemodels/beam
 freemodels/deepseek-v4.1-flash-1017
 freemodels/ernie-5.5-flash-preview
 freemodels/flint-v1.0
-...
+freemodels/glyph-cluster
+freemodels/hy4-flash
+freemodels/kilo-auto-free
+freemodels/lfm-3-1.7b
+freemodels/minimax-m3.1-flash
+freemodels/nemotron-3-nano-omni-30b-a3b-reasoning
+freemodels/nemotron-3-ultra-550b-a55b
+freemodels/nemotron-3.5-lightning
+freemodels/nemotron-3.5-super-vl
+freemodels/particle-1
+freemodels/solar-mini4
+freemodels/step-3.7-flash
 freemodels/vireonix-auto
 ```
 
-Eighteen lines was the count at publication on 29 November 2026. The number moves as providers change, so read the shape, not the count.
+Eighteen lines was the count on 29 November 2026. The number moves as providers change, so read the shape, not the count.
 
-If the list is empty, the plugin did not load. Check the `plugins` path first, then the startup log line `[free-model-catalog] primed with N models`.
+If the list stays at zero lines, the plugin did not load. Check the absolute path in `opencode.json` first, then the startup line `[free-model-catalog] primed with 3 models`.
 
-## Verify that a model really answers
+## Usage
 
-A catalogue is not a route. Send one tiny prompt through the router:
+Send one tiny prompt through the automatic ladder:
 
-```sh
+```
 opencode run --standalone --archived --model freemodels/auto 'Reply with exactly: OK'
 ```
 
-`OK` is a pass. A failure names the route and the status, for example `cheapinference:400 …`; read the label to learn which upstream refused and the number to learn why.
+`OK` is a pass.
 
-To check one named model instead of the ladder:
+To pin one model instead of the ladder:
 
-```sh
+```
 opencode run --standalone --archived --model freemodels/beam 'Reply with exactly: OK'
 ```
 
+A failure tells you which gateway refused and how:
+
+```
+cheapinference:400 {"error":{"type":"invalid_request_error","code":"request_rejected",...}}
+```
+
+The label before the colon is the route that failed. The number after it is the HTTP status. The same request tries the next route only when nothing was emitted yet, so a failure at the very start of a stream is cheap and a failure in the middle ends the turn.
+
 ## What you get
 
-- **One entry per model.** `freemodels/beam`, `freemodels/deepseek-v4.1-flash-1017`, `freemodels/hy4-flash`, and the rest of the discovered catalogue.
-- **One router entry.** `freemodels/auto` walks the strongest measured model first, then degrades.
-- **One route chain per model.** A model that two gateways serve appears once, with a quota-free gateway tried before a throttled one.
-- **No fan-out.** The stream opens one upstream and moves to the next only after a failure.
+- `freemodels/auto`, a quality ladder that starts with the strongest measured model.
+- One entry per model, such as `freemodels/beam` or `freemodels/hy4-flash`.
+- One ordered route chain per model, so Beam goes to CheapInference before Kilo.
+- No parallel calls. One upstream is opened, the response is consumed, and the next route is tried only after a failure.
 
-## How the router works
+## How the routes are chosen
 
 ```
 OpenCode  freemodels/beam           freemodels/auto
@@ -117,11 +167,11 @@ OpenCode  freemodels/beam           freemodels/auto
                 └─ failure before any token → next route
 ```
 
-Three rules shaped the whole design:
+Three facts keep the list honest:
 
-1. **A `/models` response is not proof of generation.** A provider earns a route only after a real call returned `OK`.
-2. **200,000 tokens of context and 5,000,000 tokens per day**, or the equivalent in replies or agent hours. A request cap is not a token quota.
-3. **Quota-free providers answer first.** CheapInference leads because fifty concurrent probes returned 200 with no rate-limit headers.
+- A provider earns a place only after a real generation returned `OK`. A `/models` response alone is not proof.
+- A provider qualifies only with at least 200,000 tokens of context and at least 5,000,000 tokens per day, or the equivalent in replies or agent hours.
+- Quota-free providers come first. CheapInference leads because fifty concurrent probes returned 200 with no rate-limit headers.
 
 ## The providers
 
@@ -135,32 +185,43 @@ Three rules shaped the whole design:
 | 5 | OVH Kepler | keyless | ~2 requests/min/IP/model |
 | 6 | Vireonix | keyless | 20M input + 200K output/hour/IP |
 
-Every model id, context window, quirk and last-verified date sits in [`docs/PROVIDERS.md`](docs/PROVIDERS.md).
+Model ids, context windows, gateway quirks and the last-verified date for each row live in [`docs/PROVIDERS.md`](docs/PROVIDERS.md).
 
-## Reproduce the collection
+## Reproducing the collection
 
 The same nine steps work on a fresh machine, months from now, with no memory of the session that built this:
 
 1. **Pull the tracker and date the snapshot.**
-   ```sh
+   ```
    python3 scripts/probe.py tracker --save /tmp/tracker-$(date -u +%F).json --no-card --ongoing
    ```
-2. **Search beyond the tracker.** [`docs/SEARCH.md`](docs/SEARCH.md) holds the surfaces and search phrases in twelve languages.
+2. **Search beyond the tracker.** [`docs/SEARCH.md`](docs/SEARCH.md) holds the discovery surfaces and search phrases in twelve languages.
 3. **Apply the context gate.**
-   ```sh
+   ```
    python3 scripts/probe.py models https://api.example.com/v1 --min-context 200000
    ```
-4. **Prove generation.** `probe.py gen` is the only passing check.
-5. **Read the quota from the provider's own page.**
+4. **Prove generation.** `probe.py gen` is the only passing check; the body has to contain `OK`.
+5. **Read the quota from the provider's own page**, not from the tracker.
 6. **Source a key if the gateway wants one.** [`docs/KEY-SOURCING.md`](docs/KEY-SOURCING.md).
 7. **Add the source.** [`docs/ADD-A-PROVIDER.md`](docs/ADD-A-PROVIDER.md) is the nine-step recipe with a worked example.
 8. **Verify.** [`docs/VERIFICATION.md`](docs/VERIFICATION.md) lists the commands and the failure signatures.
 9. **Write the row into the ledger.** A dead provider stays in `docs/PROVIDERS.md` with its date.
 
+## Doing it by hand
+
+`probe.py` needs nothing beyond the Python standard library:
+
+```
+python3 scripts/probe.py gen https://api.cheaperinference.com/v1 beam-free \
+  --auth ci_live_f2699e54ac59895398e90ff231f9f9cb2541c1829b73567c
+```
+
+The verdict is one of `KEYLESS_GENERATION_OK`, `HTTP_200_UNCONFIRMED`, `AUTH_REQUIRED_OR_BLOCKED`, `PAYMENT_REQUIRED`, `RATE_LIMITED_OR_CAPACITY` or `NETWORK_ERROR`. Only the first is a pass. The full table is in [`docs/VERIFICATION.md`](docs/VERIFICATION.md).
+
 ## What is in the repository
 
 ```
-plugin/                 the working plugin, copied verbatim from the machine that runs it
+plugin/                 the plugin, copied verbatim from the machine that runs it
   src/sources.ts        base URLs, API keys, request adapters, source definitions
   src/catalog.ts        discovery, the 200k gate, route selection
   src/merge.ts          canonicalisation, duplicate folding, route order
@@ -172,10 +233,13 @@ scripts/probe.py        the probe tool, standard library only
 
 ## Caveats
 
-- The plugin targets OpenCode 2.x and the AISDK hook surface of that generation.
-- API keys are committed in plain text. Every key came from public code or a public signup, and the owner treats them as shared, not secret.
-- Quotas change without notice. Trust the verified date in the ledger, not the row.
-- A cold start with no cache contributes nothing from a discovered source; a stale cache is still served when the network fails, because yesterday's known-good list beats an empty one.
+The plugin targets OpenCode 2.x and the AISDK hook surface of that generation. A different generation may need a different registration shape.
+
+API keys are committed in plain text. Every key came from public code or a public signup, and the owner treats them as shared rather than secret.
+
+Quotas change without notice. Trust the verified date in the ledger, not the row.
+
+A cold start with no cache contributes nothing from a discovered source. A stale cache is still served when the network fails, because yesterday's known-good list beats an empty one.
 
 ## Licence
 
