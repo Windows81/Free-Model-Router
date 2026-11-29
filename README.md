@@ -57,7 +57,19 @@ The TUI loads plugins at start. A plugin edit needs a restart; `opencode run --s
 opencode models --standalone | grep freemodels
 ```
 
-You should see one `freemodels/auto` line plus one line per model. Eighteen lines was the count at publication on 29 November 2026. The number moves as providers change, so read the shape, not the count.
+You should see one `freemodels/auto` line plus one line per model:
+
+```
+freemodels/auto
+freemodels/beam
+freemodels/deepseek-v4.1-flash-1017
+freemodels/ernie-5.5-flash-preview
+freemodels/flint-v1.0
+...
+freemodels/vireonix-auto
+```
+
+Eighteen lines was the count at publication on 29 November 2026. The number moves as providers change, so read the shape, not the count.
 
 If the list is empty, the plugin did not load. Check the `plugins` path first, then the startup log line `[free-model-catalog] primed with N models`.
 
