@@ -1,0 +1,15 @@
+{
+  "name": "opencode-free-model-catalog",
+  "version": "0.1.0",
+  "description": "Individually selectable free models for OpenCode, no gateway",
+  "type": "module",
+  "exports": { ".": "./index.ts" },
+  "scripts": { "typecheck": "bun check --no-script" },
+  "peerDependencies": { "@opencode/plugin": "^2.2.5" },
+  "devDependencies": {
+    "@opencode/plugin": "2.2.7",
+    "@ai-sdk/provider": "4.0.37",
+    "@tsconfig/bun": "1.0.12",
+    "@types/bun": "1.4.4"
+  }
+}

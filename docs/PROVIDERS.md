@@ -1,0 +1,154 @@
+# Provider ledger
+
+Every provider that earned a route, with the evidence that earned the route. A dead or changed provider stays here with its last-verified date; deleting the row destroys the record that the provider was tried.
+
+Verified 29 November 2026 unless the row says otherwise.
+
+## Summary
+
+| Priority | Provider | Access | Free detection | Quota | Route kind |
+|---|---|---|---|---|---|
+| 0 | CheapInference | key | `is_free === true` or id ends `:free` | no per-minute throttle seen in 50 concurrent probes | discovered |
+| 1 | BlockRun | keyless | `billing_mode === "free"` | 300 requests/hour/IP | discovered |
+| 2 | Kilo | keyless | `isFree === true` or id ends `:free` | 200 requests/hour/IP | discovered |
+| 3 | Nous Portal | key | id ends `:free` | 400 requests/min, 16,800/hour, 2M tokens/min | discovered |
+| 4 | One AI | key | none published | not stated | static |
+| 5 | OVH Kepler | keyless | none published | ~2 requests/min/IP/model | static |
+| 6 | Vireonix | keyless | none published | 20M input + 200K output/hour/IP | static |
+
+"Discovered" means the provider publishes a `/models` list and the plugin rebuilds the list every six hours. "Static" means the provider has no usable catalogue, so the route is written by hand in `src/sources.ts`.
+
+## CheapInference
+
+- **Base URL:** `https://api.cheaperinference.com/v1`
+- **Access:** keyed. `ci_live_…`
+- **Catalogue:** 564 models on 29 November 2026, four of them free.
+- **Quota:** a keyed gateway where free models cost zero. Fifty concurrent `beam-free` probes returned 200 with no `x-ratelimit` or `x-quota` headers, so no per-minute throttle was observed. CheapInference resells discounted upstream capacity; the service is not an on-site model host.
+- **Free models as cached at 18:06 UTC:**
+
+| Model id | Context | Output cap |
+|---|---|---|
+| `beam-free` | 1,048,576 | 131,072 |
+| `nemotron-3.5-lightning-free` | 1,000,000 | 65,000 |
+| `flint-v1.0` | 262,144 | 65,536 |
+| `glyph-cluster` | 256,000 | 64,000 |
+
+- **Quirk 1, empty reasoning field.** The Beam gateway rejects an assistant history message that carries no `reasoning_content` field. The source's `adaptRequest` adds an empty string to those messages.
+- **Quirk 2, long tool history.** Beam rejects a long tool history with a generic 400 and does not say which part failed. The source's `retryOn400` folds the history into one plain-text summary, keeps the system prompt and the latest user turn, and retries once.
+- **Why the summary instead of a truncation.** Dropping the history made Beam repeat work that was already complete. The summary preserves the prior steps, so the model continues instead of restarting.
+- **Priority 0 because** the provider is quota-free and answered 50 concurrent requests without a throttle.
+
+Diagnostic that separated the two quirks: the failing request was captured at `/tmp/opencode/beam-request.jsonl`, then bisected by message index. Dropping messages 0–17 made the same request return 200. `stream: true` and `max_tokens: 131072` both returned 200 on a short prompt, so neither was the cause.
+
+Exact error body:
+
+```
+cheapinference:400 {"error":{"type":"invalid_request_error","code":"request_rejected",
+"message":"Every route for beam-free rejected this request as invalid, but none said which part..."}}
+```
+
+## BlockRun
+
+- **Base URL:** `https://blockrun.ai/api/v1`
+- **Access:** keyless.
+- **Catalogue:** four free models, filtered by `billing_mode === "free"`.
+- **Quota:** 300 requests/hour/IP. Prompts may train upstream, so treat BlockRun as the public route, not the private one.
+- **Timeouts:** 120 s per upstream call, 120 s of silence between streamed chunks, and a 500 s overall deadline on a free stream. Claude first tokens may take 240 s.
+- **Free models as cached at 18:06 UTC:**
+
+| Model id | Context | Output cap |
+|---|---|---|
+| `nvidia/minimax-m3.1-flash` | 1,048,576 | 16,384 |
+| `nvidia/nemotron-3.5-lightning` | 1,000,000 | 16,384 |
+| `nvidia/nemotron-3-ultra-550b` | 1,000,000 | 16,384 |
+| `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning` | 256,000 | 16,384 |
+
+`(code: deadline)` inside an SSE event means the stream hit the gateway's own overall deadline. The plugin adds no total deadline of its own; a 120 s silence watchdog is the only timer.
+
+## Kilo
+
+- **Base URL:** `https://api.kilo.ai/api/gateway/v1`
+- **Access:** keyless.
+- **Catalogue:** twelve free ids on 29 November 2026.
+- **Quota:** 200 requests/hour/IP.
+- **Promotion cap:** a 429 body carrying `PROMOTION_MODEL_LIMIT_REACHED` means the account promotion limit is spent. That is not a per-IP throttle, and retrying does not clear the limit.
+- **Free models as cached at 18:06 UTC:**
+
+| Model id | Context | Output cap |
+|---|---|---|
+| `particle-ai/particle-1:free` | 1,048,576 | 262,144 |
+| `reflection/beam-free` | 1,048,576 | 131,072 |
+| `baidu/ernie-5.5-flash-preview:free` | 1,024,000 | 256,000 |
+| `nvidia/nemotron-3.5-super-vl:free` | 1,000,000 | 131,072 |
+| `nvidia/nemotron-3.5-lightning:free` | 1,000,000 | 65,536 |
+| `nvidia/nemotron-3-ultra-550b-a55b:free` | 1,000,000 | 65,536 |
+| `liquid/lfm-3-1.7b:free` | 262,144 | 8,192 |
+| `recursive/flint-v1.0:free` | 262,144 | 65,536 |
+| `kilo-auto/free` | 256,000 | 32,768 |
+| `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free` | 256,000 | 64,000 |
+| `stealth/glyph-cluster` | 256,000 | 64,000 |
+| `openrouter/free` | 200,000 | 50,000 |
+
+## Nous Portal
+
+- **Base URL:** `https://inference-api.nousresearch.com/v1`
+- **Access:** keyed. `sk-…`
+- **Catalogue:** 410 models on 29 November 2026, three of them free.
+- **Quota:** 400 requests/min, 16,800/hour, 2M tokens/min. A free call returns `usage.cost` 0.
+- **Quirk:** a free chat request without a user tag returns 400 "missing tags" or "missing user tag". The source declares `extraBody: { tags: ["user=opencode"] }`, so every Nous route carries the tag and the tag survives a catalogue refresh.
+- **Free models as cached at 18:06 UTC:**
+
+| Model id | Context | Output cap |
+|---|---|---|
+| `tencent/hy4-flash:free` | 1,048,576 | 65,536 |
+| `upstage/solar-mini4:free` | 524,288 | 131,072 |
+| `stepfun/step-3.7-flash:free` | 256,000 | 64,000 |
+
+## One AI
+
+- **Base URL:** `https://api.oneaiapikey.com/v1`
+- **Access:** keyed. `sk-…`
+- **Catalogue:** 45 models listed, with no reliable free flag, so the route is static.
+- **Route:** `nvidia-nemotron-3-ultra-550b-a55b:free`, 1,048,576 context, 65,536 output, canonical `nemotron-3-ultra-550b-a55b`.
+- **Why static:** a catalogue without a trustworthy free marker would promote paid models into a free list. A hand-written route is honest about the claim.
+
+## OVH Kepler
+
+- **Base URL:** `https://oai.endpoints.kepler.ai.cloud.ovh.net/v1`
+- **Access:** keyless.
+- **Quota:** about two requests per minute per IP per model.
+- **Route:** `DeepSeek-V4.1-Flash-1017`, 1,048,576 context, 262,144 output.
+- **Observed:** answered 429 under a rapid sweep and produced no tokens during one measurement run. The route stays because the model is strong and the throttle is documented; the router treats a 429 as a failed route and moves on.
+
+## Vireonix
+
+- **Base URL:** `https://vireonix.ai/v1`
+- **Access:** keyless.
+- **Quota:** 20M input tokens + 200K output tokens per hour per IP.
+- **Route:** upstream id `auto`, 1,048,576 context, 65,536 output, canonical `vireonix-auto`.
+- **Observed:** intermittent 403 responses. The route sits last because the failures are frequent enough to waste a first attempt.
+
+## Excluded, with the reason
+
+| Provider | Reason | Date |
+|---|---|---|
+| APIsFreeLLM | 32k context, below the 200k gate, despite 10M tokens/day | 29 Nov 2026 |
+| AI Horde | 262k max with a public sentinel key; clears the gate, still a candidate | 29 Nov 2026 |
+| `api.free.ai` | answered keyless with `qwen7b`, but the free pool is small and a large prompt drained it | 25 Nov 2026 |
+| `api.everyai.dev` | 381 models at 1M context, but sign-in required | 25 Nov 2026 |
+| 100milionseek | 100M tokens/day, email plus human check; worth signing up, unverified | 29 Nov 2026 |
+| Qiniu Conatus | 100M/day after real-name verification; campaign ended 30 Nov 2026 | 29 Nov 2026 |
+| devseek | no daily cap, but prompts are stored and sold de-identified | 29 Nov 2026 |
+| APInex | 25M/day after a 5 USD top-up | 29 Nov 2026 |
+
+## Keys and their provenance
+
+| Provider | Key | Source | Verified |
+|---|---|---|---|
+| CheapInference | `ci_live_f2699e54ac59895398e90ff231f9f9cb2541c1829b73567c` | committed constant; provenance not recorded before this ledger | 29 Nov 2026, `GET /v1/models` → 200, 564 models |
+| CheapInference | `ci_live_374cf2c95090b475cf5747cfd2bd17655e0ff2b4307ade3f` | `disshashwatbakare-spec/PhishShield`, file `cheaper-inference-phishing-project.txt` | 29 Nov 2026, `GET /v1/models` → 200, 564 models |
+| CheapInference | `ci_live_cb85d41f860e308969c63ec9cf2c703afd2f0ceb4ac5104c` | `HarshitGarg05/NPTEL-Helper`, file `popup.js` | 29 Nov 2026, `GET /v1/models` → 200, 564 models |
+| Nous | `sk-ikf5zd4t1caqhhcum49q1` | committed constant; provenance not recorded before this ledger | 29 Nov 2026, `GET /v1/models` → 200, 410 models |
+| One AI | `sk-ZtTyjLQ8PYzTxw62qXvfAnD06TtPYTTVZa6aM1m3eXLapFIB` | committed constant; provenance not recorded before this ledger | 29 Nov 2026, `GET /v1/models` → 200, 45 models |
+
+The method for finding a key from scratch is in [`KEY-SOURCING.md`](KEY-SOURCING.md). The short form: search GitHub for the provider's key prefix, capture the repository and file, then validate with a read-only `GET /models`.

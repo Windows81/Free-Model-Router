@@ -1,0 +1,99 @@
+import { discover_free_models, read_cached_models, type DiscoveredModel } from "../../shared/free-catalog-discovery.js"
+import type { UpstreamRoute } from "../../shared/openai-stream-model.js"
+import { canonical_key, merge_candidates, name_for, type Candidate, type ExposedModel } from "./merge.js"
+import { compare_by_preference } from "./scores.js"
+import { DISCOVERED_SOURCES, STATIC_CANDIDATES, type SourceDefinition } from "./sources.js"
+
+export type { UpstreamRoute } from "../../shared/openai-stream-model.js"
+export type { ExposedModel } from "./merge.js"
+
+export const PROVIDER_ID = "freemodels"
+export const SDK_PACKAGE = "@opencode/free-model-catalog"
+export const AUTO_MODEL_ID = "auto"
+
+const CONTEXT_GATE = 200_000
+
+const candidate_for = (source: SourceDefinition, model: DiscoveredModel): Candidate => {
+  const canonical = canonical_key(model.id)
+  return {
+    source_key: source.key,
+    source_label: source.label,
+    priority: source.priority,
+    upstream_id: model.id,
+    baseURL: source.baseURL,
+    apiKey: source.apiKey,
+    extraBody: source.extraBody,
+    adaptRequest: source.adaptRequest,
+    retryOn400: source.retryOn400,
+    context: model.context,
+    output: model.output,
+    inputs: model.inputs,
+    name: name_for(model.id, canonical),
+    canonical,
+  }
+}
+
+const discovery_config = (source: SourceDefinition) => ({
+  provider_id: `${PROVIDER_ID}-${source.key}`,
+  models_url: `${source.baseURL}/models`,
+  headers: {
+    ...(source.apiKey ? { Authorization: `Bearer ${source.apiKey}` } : {}),
+    "User-Agent": "Mozilla/5.0",
+  },
+  is_free: source.is_free,
+  min_context: CONTEXT_GATE,
+  ttl_hours: 6,
+})
+
+let active_models: readonly ExposedModel[] = merge_candidates(STATIC_CANDIDATES)
+
+export const active_model_list = (): readonly ExposedModel[] => active_models
+
+/** Register from disk only, so a slow upstream cannot delay plugin startup. */
+export const prime_catalog = async () => {
+  const per_source = await Promise.all(
+    DISCOVERED_SOURCES.map(async (source) => {
+      const result = await read_cached_models(discovery_config(source))
+      return result.models.map((model) => candidate_for(source, model))
+    }),
+  )
+  active_models = merge_candidates([...per_source.flat(), ...STATIC_CANDIDATES])
+  return active_models
+}
+
+export type CatalogSweep = {
+  readonly source: string
+  readonly origin: string
+  readonly fetched_at: string | null
+  readonly count: number
+}
+
+export const refresh_catalog = async (): Promise<readonly CatalogSweep[]> => {
+  const sweeps = await Promise.all(
+    DISCOVERED_SOURCES.map(async (source) => {
+      const result = await discover_free_models(discovery_config(source))
+      return {
+        source: source.key,
+        origin: result.source,
+        fetched_at: result.fetched_at,
+        candidates: result.models.map((model) => candidate_for(source, model)),
+      }
+    }),
+  )
+  active_models = merge_candidates([...sweeps.flatMap((sweep) => sweep.candidates), ...STATIC_CANDIDATES])
+  return sweeps.map((sweep) => ({
+    source: sweep.source,
+    origin: sweep.origin,
+    fetched_at: sweep.fetched_at,
+    count: sweep.candidates.length,
+  }))
+}
+
+export const routes_for_model = (model_id: string): readonly UpstreamRoute[] => {
+  // `auto` is a quality ladder: strongest measured model first, unscored after.
+  if (model_id === AUTO_MODEL_ID) {
+    return [...active_models].sort(compare_by_preference).flatMap((model) => model.routes)
+  }
+  const selected = active_models.find((model) => model.id === model_id)
+  return selected ? selected.routes : active_models.flatMap((model) => model.routes)
+}

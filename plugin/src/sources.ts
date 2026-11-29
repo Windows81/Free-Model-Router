@@ -1,0 +1,165 @@
+import type { RequestAdapter } from "../../shared/openai-stream-model.js"
+import type { Candidate } from "./merge.js"
+
+export const KILO_BASE_URL = "https://api.kilo.ai/api/gateway/v1"
+export const BLOCKRUN_BASE_URL = "https://blockrun.ai/api/v1"
+export const CHEAP_INFERENCE_BASE_URL = "https://api.cheaperinference.com/v1"
+export const NOUS_BASE_URL = "https://inference-api.nousresearch.com/v1"
+export const OVH_BASE_URL = "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1"
+export const ONE_AI_BASE_URL = "https://api.oneaiapikey.com/v1"
+export const VIREONIX_BASE_URL = "https://vireonix.ai/v1"
+
+// The user has explicitly allowed API keys to live in constants.
+export const ONE_AI_API_KEY = "sk-ZtTyjLQ8PYzTxw62qXvfAnD06TtPYTTVZa6aM1m3eXLapFIB"
+export const NOUS_API_KEY = "sk-ikf5zd4t1caqhhcum49q1"
+export const CHEAP_INFERENCE_API_KEY = "ci_live_f2699e54ac59895398e90ff231f9f9cb2541c1829b73567c"
+
+/**
+ * CheapInference's Beam gateway rejects assistant history messages that carry
+ * no reasoning_content field. An empty field keeps the message intact and
+ * satisfies that gateway without changing any other provider.
+ */
+const cheapinference_reasoning_history_adapter: RequestAdapter = (body) => ({
+  ...body,
+  messages: Array.isArray(body.messages)
+    ? body.messages.map((message: any) =>
+        message?.role === "assistant" && message.reasoning_content === undefined
+          ? { ...message, reasoning_content: "" }
+          : message,
+      )
+    : body.messages,
+})
+
+/**
+ * CheapInference's Beam routes reject long tool histories with a generic 400.
+ * Fold that history into one plain-text summary so the retry keeps what already
+ * happened instead of making the model start the same work again.
+ */
+const cheapinference_summary_retry_adapter: RequestAdapter = (body) => {
+  const messages = Array.isArray(body.messages) ? body.messages : []
+  const system_messages = messages.filter((message: any) => message?.role === "system")
+  const latest_user_message = [...messages].reverse().find((message: any) => message?.role === "user")
+  if (!latest_user_message) return { ...body, messages: system_messages }
+
+  const summary_lines = messages
+    .filter((message: any) => message !== latest_user_message && message?.role !== "system")
+    .flatMap((message: any) => {
+      if (message.role === "assistant") {
+        const tool_calls = Array.isArray(message.tool_calls) ? message.tool_calls : []
+        if (tool_calls.length > 0) {
+          return tool_calls.map((call: any) =>
+            `Assistant called ${call?.function?.name ?? "tool"} with ${String(call?.function?.arguments ?? "").slice(0, 300)}`,
+          )
+        }
+        return message.content ? [`Assistant: ${String(message.content).slice(0, 300)}`] : []
+      }
+      if (message.role === "tool") {
+        return [`Tool result: ${String(message.content ?? "").slice(0, 300)}`]
+      }
+      return message.content ? [`User: ${String(message.content).slice(0, 300)}`] : []
+    })
+
+  return {
+    ...body,
+    messages: [
+      ...system_messages,
+      { role: "user", content: `Prior conversation summary:\n${summary_lines.join("\n")}` },
+      latest_user_message,
+    ],
+  }
+}
+
+export type SourceDefinition = {
+  readonly key: string
+  readonly label: string
+  readonly baseURL: string
+  readonly apiKey?: string
+  /** Fields the gateway requires on every chat request. */
+  readonly extraBody?: Readonly<Record<string, unknown>>
+  /** Request repair owned by this source, applied by the shared streamer. */
+  readonly adaptRequest?: RequestAdapter
+  /** A smaller request to try when this gateway rejects the first one. */
+  readonly retryOn400?: RequestAdapter
+  readonly is_free: (entry: any) => boolean
+  /** Lower wins when the same model is served by several upstreams. */
+  readonly priority: number
+}
+
+export const DISCOVERED_SOURCES: readonly SourceDefinition[] = [
+  {
+    key: "cheapinference",
+    label: "CheapInference",
+    baseURL: CHEAP_INFERENCE_BASE_URL,
+    apiKey: CHEAP_INFERENCE_API_KEY,
+    // Quota-free: no per-minute throttle observed in 50-concurrent probes.
+    priority: 0,
+    is_free: (entry: any) => entry?.is_free === true || /:free$/i.test(String(entry?.id ?? "")),
+    adaptRequest: cheapinference_reasoning_history_adapter,
+    retryOn400: cheapinference_summary_retry_adapter,
+  },
+  {
+    key: "blockrun",
+    label: "BlockRun",
+    baseURL: BLOCKRUN_BASE_URL,
+    priority: 1,
+    is_free: (entry: any) => entry?.billing_mode === "free",
+  },
+  {
+    key: "kilo",
+    label: "Kilo",
+    baseURL: KILO_BASE_URL,
+    priority: 2,
+    is_free: (entry: any) => entry?.isFree === true || /:free$/i.test(String(entry?.id ?? "")),
+  },
+  {
+    key: "nous",
+    label: "Nous",
+    baseURL: NOUS_BASE_URL,
+    apiKey: NOUS_API_KEY,
+    // Nous rejects free requests without a user tag: `user=<caller>`.
+    extraBody: { tags: ["user=opencode"] },
+    priority: 3,
+    is_free: (entry: any) => /:free$/i.test(String(entry?.id ?? "")),
+  },
+]
+
+/** Routes that answer keyless or on a standing key without a readable free catalogue. */
+export const STATIC_CANDIDATES: readonly Candidate[] = [
+  {
+    source_key: "ovh",
+    source_label: "OVH",
+    priority: 5,
+    upstream_id: "DeepSeek-V4.1-Flash-1017",
+    baseURL: OVH_BASE_URL,
+    context: 1_048_576,
+    output: 262_144,
+    inputs: ["text"],
+    name: "DeepSeek V4.1 Flash",
+    canonical: "deepseek-v4.1-flash-1017",
+  },
+  {
+    source_key: "oneai",
+    source_label: "One AI",
+    priority: 4,
+    upstream_id: "nvidia-nemotron-3-ultra-550b-a55b:free",
+    baseURL: ONE_AI_BASE_URL,
+    apiKey: ONE_AI_API_KEY,
+    context: 1_048_576,
+    output: 65_536,
+    inputs: ["text"],
+    name: "Nemotron 3 Ultra 550B",
+    canonical: "nemotron-3-ultra-550b-a55b",
+  },
+  {
+    source_key: "vireonix",
+    source_label: "Vireonix",
+    priority: 6,
+    upstream_id: "auto",
+    baseURL: VIREONIX_BASE_URL,
+    context: 1_048_576,
+    output: 65_536,
+    inputs: ["text"],
+    name: "Auto",
+    canonical: "vireonix-auto",
+  },
+]
