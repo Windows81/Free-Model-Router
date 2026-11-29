@@ -148,23 +148,21 @@ The label before the colon is the route that failed. The number after it is the 
 
 ## How the routes are chosen
 
-```
-OpenCode  freemodels/beam           freemodels/auto
-                │                        │
-                │                 compare_by_preference()
-                │                 (AA score, unscored after,
-                │                  TTFT over 4 s demoted)
-                ▼                        ▼
-        routes_for_model(model_id) ── ordered route chain
-                │
-                │  beam → cheapinference first, kilo second
-                ▼
-        open_upstream_stream()
-                ├─ adaptRequest(body)          route-owned repair
-                ├─ POST {baseURL}/chat/completions
-                ├─ HTTP 400? → retryOn400(body) once
-                ├─ 120 s of silence → abort this route
-                └─ failure before any token → next route
+```mermaid
+flowchart TD
+    A["OpenCode<br/>freemodels/beam or freemodels/auto"] --> B{"Which entry?"}
+    B -->|"auto"| C["compare_by_preference()<br/>AA score descending<br/>unscored after scored<br/>TTFT over 4 s demoted"]
+    B -->|"a named model"| D["routes_for_model(model_id)"]
+    C --> D
+    D --> E["ordered route chain<br/>beam: cheapinference first, kilo second"]
+    E --> F["open_upstream_stream()"]
+    F --> G["adaptRequest(body)<br/>the route owns its repair"]
+    G --> H["POST baseURL + /chat/completions"]
+    H -->|"HTTP 400"| I["retryOn400(body)<br/>retry once"]
+    I --> H
+    H -->|"a token arrives"| J["stream to OpenCode"]
+    H -->|"120 s of silence, or failure<br/>before the first token"| K["next route"]
+    K --> E
 ```
 
 Three facts keep the list honest:
