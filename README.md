@@ -1,27 +1,90 @@
 # Free-Model-Router
 
-Everything needed to rebuild, from an empty machine, the free-model router that runs inside OpenCode: how the endpoints were found, how each endpoint was verified, how the plugin merges the endpoints into one list, and the exact request repair that each gateway demands.
+_Want every free model you can find, selectable by name inside OpenCode, with the dead ones already routed around?_
 
-This is not a list of links. A link is a claim, and a claim is not access. Every provider in this repository answered a real generation call before the provider earned a route.
+This repository is the working OpenCode plugin that does that, plus the cold-reproducible method that found and verified every endpoint behind the plugin.
 
-## What this is
+**Initial setup takes about two minutes on a machine that already runs OpenCode 2.x with `bun`.** Why "initial"? The plugin paints three static routes from disk on the first start, then discovers the rest in the background within a few seconds.
 
-The OpenCode plugin `free-model-catalog` registers a provider with the id `freemodels`. The provider exposes two kinds of entry:
+There is no binary release. The deliverable is a plugin directory plus the procedure that keeps the plugin honest, so this README teaches the shape directly.
 
-- **One entry per model.** `freemodels/beam`, `freemodels/deepseek-v4.1-flash-1017`, `freemodels/hy4-flash` and the rest of the discovered catalogue, each individually selectable.
-- **One router entry.** `freemodels/auto`, a quality ladder that tries the strongest measured model first.
+All the code is free-as-in-freedom software and is licensed under the GNU GPL v3.
 
-A model that several gateways serve appears once. Beam Free arrives from CheapInference and from Kilo, so the catalogue exposes one `beam` entry whose ordered route chain is CheapInference first and Kilo second.
+## Install
 
-Selecting a model opens one upstream. The streamer consumes the whole response and moves to the next route only after a failure. Inference never fans out.
+You need:
 
-## The three rules that shaped the router
+- OpenCode 2.x (`opencode --version`)
+- `bun` (`bun --version`), for the typecheck only
+- a network connection for the first catalogue sweep
 
-1. **A `/models` response is not proof of generation.** Only a real reply counts. `probe.py gen` sends `Reply with exactly: OK` and treats the literal `OK` in the body as the only pass.
-2. **A provider qualifies only with 200,000 tokens of context and 5,000,000 tokens per day**, or the equivalent in replies or agent hours. A request cap is not a token quota. A per-minute limit is not a daily allowance.
-3. **Quota-free providers come first.** CheapInference sits at priority 0 because 50 concurrent probes returned 200 with no rate-limit headers. BlockRun, Kilo, Nous, One AI, OVH and Vireonix follow in that order.
+### 1. Get the repository
 
-## How a request travels
+```sh
+git clone --depth 1 https://github.com/Windows81/Free-Model-Router frm
+```
+
+### 2. Copy the plugin where OpenCode looks for it
+
+```sh
+mkdir -p ~/.config/opencode/plugins
+cp -r frm/plugin ~/.config/opencode/plugins/free-model-catalog
+```
+
+If `XDG_CONFIG_HOME` is set on your machine, the plugins live under `$XDG_CONFIG_HOME/opencode/plugins` instead. That is the only path difference on GNU/Linux.
+
+### 3. Register the plugin
+
+Open `~/.config/opencode/opencode.json` and add the directory to the `plugins` array:
+
+```json
+{
+  "plugins": [
+    "/home/you/.config/opencode/plugins/free-model-catalog"
+  ]
+}
+```
+
+Use the absolute path. A relative path resolves against the wrong directory when OpenCode starts from anywhere else.
+
+### 4. Restart OpenCode
+
+The TUI loads plugins at start. A plugin edit needs a restart; `opencode run --standalone` reads the code on every call and does not.
+
+### 5. Check that the models appear
+
+```sh
+opencode models --standalone | grep freemodels
+```
+
+You should see one `freemodels/auto` line plus one line per model. Eighteen lines was the count at publication on 29 November 2026. The number moves as providers change, so read the shape, not the count.
+
+If the list is empty, the plugin did not load. Check the `plugins` path first, then the startup log line `[free-model-catalog] primed with N models`.
+
+## Verify that a model really answers
+
+A catalogue is not a route. Send one tiny prompt through the router:
+
+```sh
+opencode run --standalone --archived --model freemodels/auto 'Reply with exactly: OK'
+```
+
+`OK` is a pass. A failure names the route and the status, for example `cheapinference:400 …`; read the label to learn which upstream refused and the number to learn why.
+
+To check one named model instead of the ladder:
+
+```sh
+opencode run --standalone --archived --model freemodels/beam 'Reply with exactly: OK'
+```
+
+## What you get
+
+- **One entry per model.** `freemodels/beam`, `freemodels/deepseek-v4.1-flash-1017`, `freemodels/hy4-flash`, and the rest of the discovered catalogue.
+- **One router entry.** `freemodels/auto` walks the strongest measured model first, then degrades.
+- **One route chain per model.** A model that two gateways serve appears once, with a quota-free gateway tried before a throttled one.
+- **No fan-out.** The stream opens one upstream and moves to the next only after a failure.
+
+## How the router works
 
 ```
 OpenCode  freemodels/beam           freemodels/auto
@@ -42,143 +105,66 @@ OpenCode  freemodels/beam           freemodels/auto
                 └─ failure before any token → next route
 ```
 
-The streamer walks the chain in order. A route that fails before emitting a token costs one attempt. A route that emits a token and then stalls costs 120 seconds of silence, and then the next route is tried.
+Three rules shaped the whole design:
 
-## Provider ledger, verified 29 November 2026
+1. **A `/models` response is not proof of generation.** A provider earns a route only after a real call returned `OK`.
+2. **200,000 tokens of context and 5,000,000 tokens per day**, or the equivalent in replies or agent hours. A request cap is not a token quota.
+3. **Quota-free providers answer first.** CheapInference leads because fifty concurrent probes returned 200 with no rate-limit headers.
 
-| Priority | Provider | Access | Free detection | Quota | Gateway quirk |
-|---|---|---|---|---|---|
-| 0 | CheapInference | key `ci_live_…` | `is_free === true` or id ends `:free` | no per-minute throttle observed in 50 concurrent probes | Beam rejects assistant history without `reasoning_content`; long tool history gets a generic 400 |
-| 1 | BlockRun | keyless | `billing_mode === "free"` | 300 requests/hour/IP | 500 s overall deadline on a free stream; prompts may train upstream |
-| 2 | Kilo | keyless | `isFree === true` or id ends `:free` | 200 requests/hour/IP | `PROMOTION_MODEL_LIMIT_REACHED` when the account promotion cap is hit |
-| 3 | Nous | key `sk-…` | id ends `:free` | 400 requests/min, 16,800/hour, 2M tokens/min | a free chat request without `tags: ["user=opencode"]` returns 400 |
-| 4 | One AI | key `sk-…` | static route | — | no readable free catalogue, so the route is hand-written |
-| 5 | OVH Kepler | keyless | static route | ~2 requests/min/IP/model | no free catalogue endpoint, so the route is hand-written |
-| 6 | Vireonix | keyless | static route, upstream id `auto` | 20M input + 200K output/hour/IP | intermittent 403 responses |
+## The providers
 
-The full ledger, including every model id, context window, last-verified date and the two harvested CheapInference keys with their provenance, is in [`docs/PROVIDERS.md`](docs/PROVIDERS.md).
+| Priority | Provider | Access | Quota |
+|---|---|---|---|
+| 0 | CheapInference | key | no per-minute throttle observed in 50 concurrent probes |
+| 1 | BlockRun | keyless | 300 requests/hour/IP |
+| 2 | Kilo | keyless | 200 requests/hour/IP |
+| 3 | Nous | key | 400 requests/min, 2M tokens/min |
+| 4 | One AI | key | static route |
+| 5 | OVH Kepler | keyless | ~2 requests/min/IP/model |
+| 6 | Vireonix | keyless | 20M input + 200K output/hour/IP |
 
-## Repository layout
+Every model id, context window, quirk and last-verified date sits in [`docs/PROVIDERS.md`](docs/PROVIDERS.md).
 
-```
-plugin/                 the working plugin, copied verbatim from the machine that runs it
-  index.ts              registration, model list, background refresh
-  src/sources.ts        base URLs, API keys, request adapters, source definitions
-  src/catalog.ts        discovery orchestration, route selection, 200k gate
-  src/merge.ts          canonicalisation, duplicate folding, route ordering
-  src/scores.ts         Artificial Analysis scores and the TTFT ceiling
-  src/client.ts         the LanguageModelV3 wrapper
-  shared/               generic discovery, cache, streaming and the route chain
-docs/
-  API-MAP.md            cold-start map of every file, type and data flow
-  PROVIDERS.md          the verified provider ledger
-  ADD-A-PROVIDER.md     the nine-step recipe, with a worked example
-  VERIFICATION.md       probe commands, verdicts and expected output
-  SEARCH.md             discovery surfaces and search phrases in twelve languages
-  KEY-SOURCING.md       how the API keys were found and validated
-  api-map.html          the same map as an AMOLED page for a phone
-scripts/probe.py        the durable probe tool, standard library only
-```
+## Reproduce the collection
 
-## Quick start
+The same nine steps work on a fresh machine, months from now, with no memory of the session that built this:
 
-The plugin targets OpenCode 2.x, with `bun` for the typecheck.
-
-1. Copy `plugin/` to `/root/.config/opencode/plugins/free-model-catalog/`.
-2. Add the directory to the `plugins` array in `/root/.config/opencode/opencode.json`.
-3. Restart OpenCode.
-4. Check the model list:
-
-```sh
-opencode models --standalone | grep freemodels
-```
-
-5. Check one real generation:
-
-```sh
-opencode run --standalone --archived --model freemodels/auto 'Reply with exactly: OK'
-```
-
-The first start reads the on-disk cache only, so no upstream can delay registration. The network sweep runs in the background and replaces the list through a second provider transform.
-
-## Reproducing the collection from cold
-
-The order matters. Skipping a step turns a live provider into a dead route that fails at the worst moment.
-
-1. **Pull the tracker and save a dated snapshot.**
-
+1. **Pull the tracker and date the snapshot.**
    ```sh
-   python3 scripts/probe.py tracker --save /tmp/opencode/tracker-$(date -u +%F).json --no-card --ongoing
+   python3 scripts/probe.py tracker --save /tmp/tracker-$(date -u +%F).json --no-card --ongoing
    ```
-
-2. **Search for names the tracker does not carry.** Use [`docs/SEARCH.md`](docs/SEARCH.md). Work through at least four languages beyond English, plus GitHub code search and one non-GitHub forge. Never probe a host found through Shodan; that host belongs to someone else.
-
-3. **List the models and apply the context gate.**
-
+2. **Search beyond the tracker.** [`docs/SEARCH.md`](docs/SEARCH.md) holds the surfaces and search phrases in twelve languages.
+3. **Apply the context gate.**
    ```sh
    python3 scripts/probe.py models https://api.example.com/v1 --min-context 200000
    ```
+4. **Prove generation.** `probe.py gen` is the only passing check.
+5. **Read the quota from the provider's own page.**
+6. **Source a key if the gateway wants one.** [`docs/KEY-SOURCING.md`](docs/KEY-SOURCING.md).
+7. **Add the source.** [`docs/ADD-A-PROVIDER.md`](docs/ADD-A-PROVIDER.md) is the nine-step recipe with a worked example.
+8. **Verify.** [`docs/VERIFICATION.md`](docs/VERIFICATION.md) lists the commands and the failure signatures.
+9. **Write the row into the ledger.** A dead provider stays in `docs/PROVIDERS.md` with its date.
 
-   The probe reads `context_length`, `context_window`, `context`, `max_input_tokens` and `max_context_tokens`, because provider APIs name the field differently.
+## What is in the repository
 
-4. **Verify real generation.**
-
-   ```sh
-   python3 scripts/probe.py gen https://api.example.com/v1 MODEL_ID
-   ```
-
-   `KEYLESS_GENERATION_OK` is the only passing verdict. `HTTP_200_UNCONFIRMED`, `AUTH_REQUIRED_OR_BLOCKED`, `PAYMENT_REQUIRED` and `RATE_LIMITED_OR_CAPACITY` are recorded in the ledger, never promoted.
-
-5. **Read the quota from the provider's own page.** Record tokens per day, the reset time, concurrency and any card or phone requirement.
-
-6. **Source a key if the gateway needs one.** Use [`docs/KEY-SOURCING.md`](docs/KEY-SOURCING.md): prefix search, provenance capture, read-only validation.
-
-7. **Add the source.** Follow [`docs/ADD-A-PROVIDER.md`](docs/ADD-A-PROVIDER.md).
-
-8. **Verify the plugin.**
-
-   ```sh
-   cd plugin && bun check --no-script
-   opencode models --standalone | grep freemodels
-   ```
-
-9. **Write the result into the ledger.** A dead provider stays in `docs/PROVIDERS.md` with its last-verified date. Deleting the record destroys the evidence that the provider was tried.
-
-## Verification
-
-[`docs/VERIFICATION.md`](docs/VERIFICATION.md) holds the full set. The short form:
-
-```sh
-python3 scripts/probe.py gen https://api.cheaperinference.com/v1 beam-free --auth ci_live_…
-# {"verdict": "KEYLESS_GENERATION_OK", ...}
-
-opencode run --standalone --archived --model freemodels/beam 'Reply with exactly: OK'
-# OK
+```
+plugin/                 the working plugin, copied verbatim from the machine that runs it
+  src/sources.ts        base URLs, API keys, request adapters, source definitions
+  src/catalog.ts        discovery, the 200k gate, route selection
+  src/merge.ts          canonicalisation, duplicate folding, route order
+  src/scores.ts         Artificial Analysis scores and the TTFT ceiling
+  shared/               cache, discovery and the streaming route chain
+docs/                   API map, ledger, recipes, verification, search playbook
+scripts/probe.py        the probe tool, standard library only
 ```
 
-A green `/models` call proves a catalogue. Only the second command proves a route.
+## Caveats
 
-## Design decisions that were not obvious
-
-**No hardcoded fallback model lists.** A baked-in list goes stale in days and quietly serves models the provider retired. A cold start with no cache contributes no models from a discovered source. A stale cache is still served when the network fails, because a known-good model from yesterday beats an empty list today.
-
-**Request repairs belong to the route that owns the quirk.** `adaptRequest` and `retryOn400` are declared by a source and passed through the candidate into the shared streamer. One provider's Beam bug never reaches another provider's request.
-
-**The summary retry keeps the history.** CheapInference Beam rejects a long tool history with a generic 400. The first repair attempt was to drop the history; Beam then repeated work that was already done. The adapter now folds the history into one plain-text summary, keeps the system prompt and the latest user turn, and retries once.
-
-**No total stream deadline.** A reasoning model that keeps emitting tokens may run for hours. The only deadline is 120 seconds of silence, because silence is the actual failure signal.
-
-**`auto` uses quality, with a latency guard.** Models are ordered by the Artificial Analysis intelligence index. Unscored models rank after every scored model. Anything slower than 4 seconds to the first answer token ranks below everything that is not, so the first route never waits on a reasoning model.
-
-**Output cap is a quarter of context.** Some catalogues publish an output cap equal to the whole context window. Sending that as `max_tokens` leaves no room for the prompt, so discovery clamps the cap to `min(published, context / 4)`.
-
-## Status and caveats
-
-- The plugin ran on the Surface Duo that produced this repository, against OpenCode 2.x. The code depends on `@opencode/plugin` and the AISDK hook surface of that generation.
-- API keys are committed in plain text. The owner of this repository treats keys as public and sanctioned; every key here came from public code or a public signup. Treat them as shared, not secret.
-- Quotas change without notice. `docs/PROVIDERS.md` carries a verified date for each row; trust the date, not the row.
-- A model entry can disappear between refreshes when a gateway retires the model. The cache keeps the last good list for six hours.
+- The plugin targets OpenCode 2.x and the AISDK hook surface of that generation.
+- API keys are committed in plain text. Every key came from public code or a public signup, and the owner treats them as shared, not secret.
+- Quotas change without notice. Trust the verified date in the ledger, not the row.
+- A cold start with no cache contributes nothing from a discovered source; a stale cache is still served when the network fails, because yesterday's known-good list beats an empty one.
 
 ## Licence
 
-GNU General Public License v3.0. See [`LICENSE`](LICENSE).
+GNU General Public License v3. See [`LICENSE`](LICENSE).
