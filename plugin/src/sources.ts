@@ -45,10 +45,25 @@ const cheapinference_summary_retry_adapter: RequestAdapter = (body) => {
   // old adapter folded it into a 300-character summary, so the latest tool
   // result and assistant text were truncated and Beam re-issued the same
   // action. Keep the tail verbatim and fold only the older history.
-  let tail_start = Math.max(0, conversational.length - 6)
+  // Beam accepts long histories only up to a point: a replay of 111 messages
+  // succeeded and 113 failed with the same opaque 400, whatever the per-message
+  // text length. Keep as many recent messages as fit, verbatim, and fold the
+  // rest. An empty text block does not help, so no reshaping is attempted.
+  const MAX_RECENT_MESSAGES = 100
+  const MAX_RECENT_BYTES = 320_000
+  let tail_start = Math.max(0, conversational.length - MAX_RECENT_MESSAGES)
   // A tool result cannot lead a request: it must follow the assistant message
   // that made the call. Pull that message into the verbatim tail as well.
+  const skip_orphan_tools = () => {
+    while (tail_start < conversational.length && conversational[tail_start]?.role === "tool") tail_start++
+  }
   while (tail_start > 0 && conversational[tail_start]?.role === "tool") tail_start--
+  skip_orphan_tools()
+  while (tail_start < conversational.length &&
+         JSON.stringify([...system_messages, ...conversational.slice(tail_start)]).length > MAX_RECENT_BYTES) {
+    tail_start++
+    skip_orphan_tools()
+  }
   const folded = conversational.slice(0, tail_start)
   const tail = conversational.slice(tail_start)
   const latest_user_message = [...conversational].reverse().find((message: any) => message?.role === "user")

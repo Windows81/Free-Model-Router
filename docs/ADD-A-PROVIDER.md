@@ -67,7 +67,7 @@ const acme_history_adapter: RequestAdapter = (body) => ({
 
 `adaptRequest` repairs the first attempt. `retryOn400` builds a smaller request for the one retry after a 400. Use `retryOn400` only when the gateway refuses the first shape outright; use `adaptRequest` when the gateway accepts the request after a small repair.
 
-The CheapInference summary retry is the reference for a hard case: the adapter keeps the system prompt, the original user turn and the newest six non-system messages verbatim, folds only older history into plain text, and retries once. Never summarise the last assistant text or tool result — a truncated newest exchange makes Beam re-derive the same action and call the same tool again.
+The CheapInference summary retry is the reference for a hard case: the adapter keeps the system prompt, the original user turn and as many recent messages as fit verbatim (up to 100 messages and 320 KB), folds only older history into plain text, and retries once. Never summarise the last assistant text or tool result — a truncated newest exchange makes Beam re-derive the same action and call the same tool again. Per-message character limits do not help: 200 through 8000 characters all returned 400 on the same trace.
 
 ### 5. Add the discovered source entry
 
