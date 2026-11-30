@@ -19,15 +19,18 @@ export const CHEAP_INFERENCE_API_KEY = "ci_live_f2699e54ac59895398e90ff231f9f9cb
  * no reasoning_content field. An empty field keeps the message intact and
  * satisfies that gateway without changing any other provider.
  */
+const strip_ci_reasoning = (message: any): any =>
+  message?.role === "assistant" ? { ...message, reasoning_content: "" } : message
+
+/**
+ * CheapInference's Beam gateway rejects assistant history messages with no
+ * reasoning_content field. Replaying the model's own prior reasoning is what
+ * makes a live /goal loop repeat its last answer, so empty the field on every
+ * assistant message rather than only on messages that lack it.
+ */
 const cheapinference_reasoning_history_adapter: RequestAdapter = (body) => ({
   ...body,
-  messages: Array.isArray(body.messages)
-    ? body.messages.map((message: any) =>
-        message?.role === "assistant" && message.reasoning_content === undefined
-          ? { ...message, reasoning_content: "" }
-          : message,
-      )
-    : body.messages,
+  messages: Array.isArray(body.messages) ? body.messages.map(strip_ci_reasoning) : body.messages,
 })
 
 /**
@@ -50,15 +53,23 @@ const cheapinference_summary_retry_adapter: RequestAdapter = (body) => {
   // text length. Keep as many recent messages as fit, verbatim, and fold the
   // rest. An empty text block does not help, so no reshaping is attempted.
   const MAX_RECENT_MESSAGES = 100
+  const MAX_RECENT_BYTES = 320_000
   let tail_start = Math.max(0, conversational.length - MAX_RECENT_MESSAGES)
   // A tool result cannot lead a request: it must follow the assistant message
   // that made the call. Pull that message into the verbatim tail as well.
-  while (tail_start < conversational.length && conversational[tail_start]?.role === "tool") tail_start++
-  
+  const skip_orphan_tools = () => {
+    while (tail_start < conversational.length && conversational[tail_start]?.role === "tool") tail_start++
+  }
+  while (tail_start > 0 && conversational[tail_start]?.role === "tool") tail_start--
+  skip_orphan_tools()
+  while (tail_start < conversational.length &&
+         JSON.stringify([...system_messages, ...conversational.slice(tail_start)]).length > MAX_RECENT_BYTES) {
+    tail_start++
+    skip_orphan_tools()
+  }
   const folded = conversational.slice(0, tail_start)
   const tail = conversational.slice(tail_start)
-  
-  const latest_user_message = conversational.findLast((message: any) => message?.role === "user")
+  const latest_user_message = [...conversational].reverse().find((message: any) => message?.role === "user")
 
   const summary_lines = folded.flatMap((message: any) => {
     if (message.role === "assistant") {
@@ -71,7 +82,7 @@ const cheapinference_summary_retry_adapter: RequestAdapter = (body) => {
       return message.content ? [`Assistant: ${String(message.content).slice(0, 300)}`] : []
     }
     if (message.role === "tool") {
-      return [`Tool result: ${String(message.content).slice(0, 300)}`]
+      return [`Tool result: ${String(message.content ?? "").slice(0, 300)}`]
     }
     // The original task must survive intact even when it sits far back.
     if (message === latest_user_message) {
@@ -80,14 +91,14 @@ const cheapinference_summary_retry_adapter: RequestAdapter = (body) => {
     return message.content ? [`User: ${String(message.content).slice(0, 300)}`] : []
   })
 
-  if (summary_lines.length === 0) return { ...body, messages: [...system_messages, ...tail] }
+  if (summary_lines.length === 0) return { ...body, messages: [...system_messages, ...tail.map(strip_ci_reasoning)] }
 
   return {
     ...body,
     messages: [
       ...system_messages,
       { role: "user", content: `Prior conversation summary:\n${summary_lines.join("\n")}` },
-      ...tail,
+      ...tail.map(strip_ci_reasoning),
     ],
   }
 }
