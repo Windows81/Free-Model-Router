@@ -7,6 +7,7 @@ export type DiscoveredModel = {
   readonly context: number
   readonly output: number
   readonly inputs: readonly string[]
+  readonly variants?: readonly Record<string, unknown>[]
 }
 
 export type DiscoveryConfig = {
@@ -72,6 +73,36 @@ const read_input_modalities = (entry: any): readonly string[] => {
   return ["text"]
 }
 
+const variant_effort = (value: any): string | undefined => {
+  if (typeof value === "string") return value
+  if (value?.reasoning?.effort) return String(value.reasoning.effort)
+  if (value?.effort) return String(value.effort)
+  return undefined
+}
+
+const read_variants = (entry: any): readonly Record<string, unknown>[] | undefined => {
+  const raw = entry?.opencode?.variants ?? entry?.variants ?? entry?.reasoning_efforts
+  const variants: Record<string, unknown>[] = []
+  if (Array.isArray(raw)) {
+    for (const item of raw) {
+      if (typeof item === "string") {
+        variants.push({ id: item, settings: { reasoningEffort: item } })
+        continue
+      }
+      if (item?.id && typeof item.id === "string") {
+        const effort = variant_effort(item)
+        variants.push({ ...item, settings: effort ? { reasoningEffort: effort } : item.settings })
+      }
+    }
+  } else if (raw && typeof raw === "object") {
+    for (const [id, value] of Object.entries(raw)) {
+      const effort = variant_effort(value)
+      variants.push({ id, settings: effort ? { reasoningEffort: effort } : {} })
+    }
+  }
+  return variants.length > 0 ? variants : undefined
+}
+
 const to_discovered = (entry: any, config: DiscoveryConfig): DiscoveredModel | null => {
   const id = String(entry?.id ?? entry?.model ?? "").trim()
   if (!id) return null
@@ -81,7 +112,8 @@ const to_discovered = (entry: any, config: DiscoveryConfig): DiscoveredModel | n
   // Sending that as max_tokens leaves no room for the prompt, so keep a quarter.
   const published_output = read_output(entry) || Math.min(context, 65536)
   const output = Math.min(published_output, Math.floor(context / 4))
-  return { id, context, output, inputs: read_input_modalities(entry) }
+  const variants = read_variants(entry)
+  return { id, context, output, inputs: read_input_modalities(entry), ...(variants ? { variants } : {}) }
 }
 
 const write_cache_atomically = async (

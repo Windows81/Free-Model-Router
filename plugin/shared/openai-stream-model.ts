@@ -303,6 +303,8 @@ export const create_openai_stream_model = (config: StreamModelConfig) =>
         temperature: options.temperature,
         top_p: options.topP,
       }
+      const reasoning_effort = (options as any).providerOptions?.[config.provider]?.reasoningEffort
+      if (typeof reasoning_effort === "string") request_body.reasoning_effort = reasoning_effort
       if (options.tools?.length) {
         request_body.tools = options.tools.map((tool: any) => ({
           type: "function",

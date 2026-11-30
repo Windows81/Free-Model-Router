@@ -17,6 +17,13 @@ const zero_cost = Schema.decodeSync(Model.Cost)({
   cache: { read: 0, write: 0 },
 })
 
+const REASONING_VARIANTS = [
+  { id: "none" as any, settings: { reasoningEffort: "none" } },
+  { id: "low" as any, settings: { reasoningEffort: "low" } },
+  { id: "high" as any, settings: { reasoningEffort: "high" } },
+  { id: "max" as any, settings: { reasoningEffort: "max" } },
+]
+
 const capabilities_for = (inputs: readonly string[]) => ({
   tools: true,
   input: (inputs.length > 0 ? [...inputs] : ["text"]) as ("text" | "image")[],
@@ -33,6 +40,7 @@ const build_model_infos = (provider_id: Provider.ID, models: readonly ExposedMod
       name: "Free Models - auto",
       limit: { context: widest_context, output: widest_output },
       capabilities: capabilities_for(every_input),
+      variants: [...REASONING_VARIANTS],
       cost: [zero_cost],
     },
     ...models.map((model) => ({
@@ -40,6 +48,7 @@ const build_model_infos = (provider_id: Provider.ID, models: readonly ExposedMod
       name: model.label,
       limit: { context: model.context, output: model.output },
       capabilities: capabilities_for(model.inputs),
+      variants: (model.variants && model.variants.length > 0 ? model.variants : [...REASONING_VARIANTS]) as any,
       cost: [zero_cost],
     })),
   ]

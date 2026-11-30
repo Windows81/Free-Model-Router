@@ -16,6 +16,7 @@ export type Candidate = {
   readonly inputs: readonly string[]
   readonly name: string
   readonly canonical: string
+  readonly variants?: readonly Record<string, unknown>[]
 }
 
 /** One selectable model, with every upstream that serves it tried in order. */
@@ -26,6 +27,7 @@ export type ExposedModel = {
   readonly output: number
   readonly inputs: readonly string[]
   readonly routes: readonly UpstreamRoute[]
+  readonly variants?: readonly Record<string, unknown>[]
 }
 
 /** Upstream ids that name the same model under a shorter suffix. */
@@ -92,6 +94,7 @@ export const merge_candidates = (candidates: readonly Candidate[]): ExposedModel
   for (const [canonical, group] of groups) {
     const ordered = [...group].sort((left, right) => left.priority - right.priority)
     const primary = ordered[0]
+    const variants = ordered.find((candidate) => candidate.variants && candidate.variants.length > 0)?.variants
     const merged = ordered.length > 1
     const id = is_router_id(canonical) ? slug(primary.upstream_id) : canonical
     const label = PREFERRED_NAMES[canonical] ?? (merged ? primary.name : label_with_source(primary))
@@ -101,6 +104,7 @@ export const merge_candidates = (candidates: readonly Candidate[]): ExposedModel
       context: Math.max(...ordered.map((candidate) => candidate.context)),
       output: Math.min(...ordered.map((candidate) => candidate.output)),
       inputs: [...new Set(ordered.flatMap((candidate) => candidate.inputs))],
+      ...(variants ? { variants } : {}),
       routes: ordered.map((candidate) => ({
         label: candidate.source_key,
         baseURL: candidate.baseURL,

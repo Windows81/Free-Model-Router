@@ -30,6 +30,7 @@ const candidate_for = (source: SourceDefinition, model: DiscoveredModel): Candid
     inputs: model.inputs,
     name: name_for(model.id, canonical),
     canonical,
+    variants: model.variants,
   }
 }
 
@@ -64,6 +65,7 @@ const with_best_provider_models = (models: readonly ExposedModel[]): readonly Ex
       context: best.context,
       output: best.output,
       inputs: best.inputs,
+      variants: best.variants,
       routes: [route],
     })
   }
