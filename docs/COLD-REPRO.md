@@ -15,14 +15,17 @@ Run:
 ```sh
 cd /root/.config/opencode/plugins/free-model-catalog
 cat > /tmp/opencode/discover.ts <<'TS'
-import { prime_catalog, active_model_list } from "/root/.config/opencode/plugins/free-model-catalog/src/catalog.ts"
+import { prime_catalog, refresh_catalog, active_model_list } from "/root/.config/opencode/plugins/free-model-catalog/src/catalog.ts"
 await prime_catalog()
+await refresh_catalog()
 const models = active_model_list()
 console.log("count", models.length)
 for (const m of models) console.log(m.id, m.label, m.context, m.routes.map((r:any)=>r.label+":"+r.modelID).join(" -> "))
 TS
 bun run /tmp/opencode/discover.ts
 ```
+
+`refresh_catalog()` forces a live sweep of each provider's `/models` endpoint; `prime_catalog()` alone would only replay the cache and is not a cold rebuild.
 
 Record where each provider originally came from, including user-supplied links, as provenance only. The cold agent must rediscover every provider independently from public sources; a supplied link is not a pass sign.
 
