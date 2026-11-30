@@ -19,6 +19,9 @@ th{background:#111}
 <h1>Cold reproduction: free AI compute</h1>
 <p>Goal: reproduce the working free-model routes without session context.</p>
 
+<h2>0. Hardcoded identifiers</h2>
+<p>The plugin fixes three names: provider id <code>freemodels</code>, auto ladder id <code>auto</code>, and best-per-provider prefix <code>best-</code>. Everything else is discovered.</p>
+
 <h2>1. Discover providers</h2>
 <p>Run:</p>
 <pre>cd /root/.config/opencode/plugins/free-model-catalog
