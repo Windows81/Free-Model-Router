@@ -13,6 +13,19 @@ export const VIREONIX_BASE_URL = "https://vireonix.ai/v1"
 export const ONE_AI_API_KEY = "sk-ZtTyjLQ8PYzTxw62qXvfAnD06TtPYTTVZa6aM1m3eXLapFIB"
 export const NOUS_API_KEY = "sk-ikf5zd4t1caqhhcum49q1"
 export const CHEAP_INFERENCE_API_KEY = "ci_live_f2699e54ac59895398e90ff231f9f9cb2541c1829b73567c"
+export const CHEAP_INFERENCE_FALLBACK_KEYS: readonly string[] = [
+  "ci_live_314bca3fa6e3cd0538be8e8c5b6ba70465d7477a982e062b",
+  "ci_live_374cf2c95090b475cf5747cfd2bd17655e0ff2b4307ade3f",
+  "ci_live_cb85d41f860e308969c63ec9cf2c703afd2f0ceb4ac5104c",
+]
+export const NOUS_FALLBACK_KEYS: readonly string[] = [
+  "sk-nous-DXuYhAN0EECISfov3ttdsIME",
+  "sk-nous-kN38pzJxkOQP8JTQ9hMsASXw",
+  "sk-nous-eXebhPJ2ERqk6APXjZ6zisx6",
+  "sk-nous-XqhTC1yvRdXmrHnOeuceAHVJ",
+  "sk-nous-7393xn1B00lyWohZv3gqI9zi",
+  "sk-nous-J410ycLrYmOwXumMbehKFwDn",
+]
 
 /**
  * CheapInference's Beam gateway rejects assistant history messages that carry
@@ -101,6 +114,8 @@ export type SourceDefinition = {
   readonly label: string
   readonly baseURL: string
   readonly apiKey?: string
+  /** Additional keys tried in order after the primary key fails. */
+  readonly fallbackApiKeys?: readonly string[]
   /** Fields the gateway requires on every chat request. */
   readonly extraBody?: Readonly<Record<string, unknown>>
   /** Request repair owned by this source, applied by the shared streamer. */
@@ -118,6 +133,7 @@ export const DISCOVERED_SOURCES: readonly SourceDefinition[] = [
     label: "CheapInference",
     baseURL: CHEAP_INFERENCE_BASE_URL,
     apiKey: CHEAP_INFERENCE_API_KEY,
+    fallbackApiKeys: CHEAP_INFERENCE_FALLBACK_KEYS,
     // Quota-free: no per-minute throttle observed in 50-concurrent probes.
     priority: 0,
     is_free: (entry: any) => entry?.is_free === true || /:free$/i.test(String(entry?.id ?? "")),
@@ -143,6 +159,7 @@ export const DISCOVERED_SOURCES: readonly SourceDefinition[] = [
     label: "Nous",
     baseURL: NOUS_BASE_URL,
     apiKey: NOUS_API_KEY,
+    fallbackApiKeys: NOUS_FALLBACK_KEYS,
     // Nous rejects free requests without a user tag: `user=<caller>`.
     extraBody: { tags: ["user=opencode"] },
     priority: 3,

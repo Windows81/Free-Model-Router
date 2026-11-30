@@ -13,15 +13,19 @@ export const AUTO_MODEL_ID = "auto"
 
 const CONTEXT_GATE = 200_000
 
-const candidate_for = (source: SourceDefinition, model: DiscoveredModel): Candidate => {
+const candidates_for = (source: SourceDefinition, model: DiscoveredModel): Candidate[] => {
   const canonical = canonical_key(model.id)
-  return {
+  const keys = [source.apiKey, ...(source.fallbackApiKeys ?? [])].filter(
+    (key): key is string => typeof key === "string" && key.length > 0,
+  )
+  const unique_keys = [...new Set(keys)]
+  return unique_keys.map((apiKey) => ({
     source_key: source.key,
     source_label: source.label,
     priority: source.priority,
     upstream_id: model.id,
     baseURL: source.baseURL,
-    apiKey: source.apiKey,
+    apiKey,
     extraBody: source.extraBody,
     adaptRequest: source.adaptRequest,
     retryOn400: source.retryOn400,
@@ -31,7 +35,7 @@ const candidate_for = (source: SourceDefinition, model: DiscoveredModel): Candid
     name: name_for(model.id, canonical),
     canonical,
     variants: model.variants,
-  }
+  }))
 }
 
 const discovery_config = (source: SourceDefinition) => ({
@@ -81,7 +85,7 @@ export const prime_catalog = async () => {
   const per_source = await Promise.all(
     DISCOVERED_SOURCES.map(async (source) => {
       const result = await read_cached_models(discovery_config(source))
-      return result.models.map((model) => candidate_for(source, model))
+      return result.models.flatMap((model) => candidates_for(source, model))
     }),
   )
   active_models = with_best_provider_models(merge_candidates([...per_source.flat(), ...STATIC_CANDIDATES]))
@@ -103,7 +107,7 @@ export const refresh_catalog = async (): Promise<readonly CatalogSweep[]> => {
         source: source.key,
         origin: result.source,
         fetched_at: result.fetched_at,
-        candidates: result.models.map((model) => candidate_for(source, model)),
+        candidates: result.models.flatMap((model) => candidates_for(source, model)),
       }
     }),
   )
