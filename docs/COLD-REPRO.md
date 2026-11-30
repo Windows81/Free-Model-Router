@@ -22,7 +22,7 @@ TS
 bun run /tmp/opencode/discover.ts
 ```
 
-User-supplied links are a first-class discovery channel: a cold agent may be handed a provider by the user before any search happens. Record where each provider came from; do not assume search engines found everything.
+Record where each provider originally came from, including user-supplied links, as provenance only. The cold agent must rediscover every provider independently from public sources; a supplied link is not a pass sign.
 
 Keep entries marked free or ending in `:free`. Assign priority by provider reliability (CheapInference 0, BlockRun 1, Kilo 2, Nous 3, OVH 4, OneAI 5).
 
