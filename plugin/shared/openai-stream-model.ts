@@ -123,6 +123,13 @@ const openai_messages = (prompt: LanguageModelV3Prompt): any[] =>
  * only limit is silence: a dead route aborts, a thinking one keeps running.
  */
 const STREAM_STALL_MS = 120_000
+const debug_enabled = (): boolean =>
+  process.env.FREE_MODEL_DEBUG === "1" || process.env.FREE_MODEL_TRACE === "1"
+
+const debug_log = (...parts: unknown[]): void => {
+  if (debug_enabled()) console.log("[free-model-catalog:debug]", ...parts)
+}
+
 
 type GuardedStream = {
   readonly response: Response
@@ -159,6 +166,7 @@ const open_upstream_stream = async (
     clearTimeout(stall_timer)
     signal?.removeEventListener("abort", forward_abort)
   }
+  const attempt_started = Date.now()
   let response: Response
   const perform_request = async (request_body: Record<string, any>) =>
     fetch(`${upstream.baseURL}/chat/completions`, {
@@ -180,8 +188,11 @@ const open_upstream_stream = async (
   try {
     const outbound_body = upstream.adaptRequest ? upstream.adaptRequest(body as Record<string, any>) : body
     response = await perform_request(outbound_body)
+    debug_log(upstream.label, "http", response.status, "ms", Date.now() - attempt_started)
     if (response.status === 400 && upstream.retryOn400) {
+      debug_log(upstream.label, "retrying with summary adapter")
       response = await perform_request(upstream.retryOn400(outbound_body))
+      debug_log(upstream.label, "retry http", response.status, "ms", Date.now() - attempt_started)
     }
   } catch (error) {
     dispose()
@@ -310,19 +321,23 @@ export const create_openai_stream_model = (config: StreamModelConfig) =>
       }
 
       const upstream_routes = config.routes_for_model(this.modelId)
+      const debug_model_id = this.modelId
 
       const stream = new ReadableStream<LanguageModelV3StreamPart>({
         async start(controller) {
           controller.enqueue({ type: "stream-start", warnings: [] })
+          debug_log("model", debug_model_id, "routes", upstream_routes.map((route) => `${route.label}:${route.modelID}`).join(" -> "))
           const failures: string[] = []
           let finished_a_route = false
 
           for (const upstream of upstream_routes) {
             let guard: GuardedStream
+            debug_log("attempt", upstream.label, upstream.modelID, "base", upstream.baseURL)
             try {
               guard = await open_upstream_stream(upstream, request_body, options.abortSignal)
             } catch (error) {
               failures.push(error instanceof Error ? error.message : String(error))
+              debug_log(upstream.label, "open stream failed", failures[failures.length - 1])
               continue
             }
 
@@ -376,10 +391,12 @@ export const create_openai_stream_model = (config: StreamModelConfig) =>
               }
             } catch (error) {
               midstream_error = error
+              debug_log(upstream.label, "midstream error", error instanceof Error ? error.message : String(error), "emitted", emitted_anything)
             }
 
             if (midstream_error && !emitted_anything) {
               failures.push(midstream_error instanceof Error ? midstream_error.message : String(midstream_error))
+              debug_log(upstream.label, "failed before any output", failures[failures.length - 1])
               continue
             }
 
@@ -396,6 +413,7 @@ export const create_openai_stream_model = (config: StreamModelConfig) =>
               })
             }
 
+            debug_log(upstream.label, "finished", "reason", finish_reason ?? "stop", "tool_calls", tool_calls.size, "emitted", emitted_anything)
             controller.enqueue({
               type: "finish",
               finishReason: {
@@ -425,6 +443,7 @@ export const create_openai_stream_model = (config: StreamModelConfig) =>
           }
 
           if (!finished_a_route) {
+            debug_log("catalog exhausted", failures.join(" | "))
             controller.error(new Error(`${config.error_prefix} catalog exhausted: ${failures.join(" | ")}`))
             return
           }
