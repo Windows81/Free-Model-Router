@@ -37,6 +37,8 @@ Follow the four-step method in `docs/KEY-SOURCING.md`. Search public code for th
 
 Derive the prefix and length from the provider's own docs, not from a memorised list. A generic query shape is `content:/<prefix><first-char><body>/` with one query per character of the first variable position; combine the results and dedupe by repository and path. Fetch each raw file, extract full-shaped tokens with a regex, and record the repository, path and line for every token.
 
+GitHub is not the only public code network. Also check package registries and other code indexes: npm registry search (`https://registry.npmjs.org/-/v1/search?text=<provider>`) works unauthenticated and reveals provider SDK packages; Debian Code Search's `/grep` route works for literal strings. GitLab blob search returns 401 without authentication, searchcode.com's API returns 404, and Codeberg search rate-limits aggressively. Record which network produced each provider lead.
+
 ## 3. Validate keys read-only
 
 For each harvested key, make one GET that proves liveness and records quota headers. Never write, never charge. Use an account-scoped route when the provider has one; a public `/models` listing is not proof. Where no account-scoped route exists, a deliberately tiny zero-cost generation (`max_tokens: 1`) is acceptable supplementary proof and must be recorded in a `proof` field. Store verdicts in a fresh JSON ledger at `/tmp/opencode/llm-key-ledger.json` with key, repo, path, HTTP status, and quota. Do not reuse `/tmp/opencode/no-limit-ledger.json`; it belongs to a different sweep.
