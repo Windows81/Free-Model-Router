@@ -337,15 +337,18 @@ export const create_openai_stream_model = (config: StreamModelConfig) =>
           let finished_a_route = false
 
           for (const upstream of upstream_routes) {
-            let guard: GuardedStream
-            debug_log("attempt", upstream.label, upstream.modelID, "base", upstream.baseURL, "messages", Array.isArray(request_body.messages) ? request_body.messages.length : 0, "roles", Array.isArray(request_body.messages) ? request_body.messages.map((m: any) => m?.role).join(",") : "")
-            try {
-              guard = await open_upstream_stream(upstream, request_body, options.abortSignal)
-            } catch (error) {
-              failures.push(error instanceof Error ? error.message : String(error))
-              debug_log(upstream.label, "open stream failed", failures[failures.length - 1])
-              continue
-            }
+            let use_summary = false
+            while (true) {
+              const current_body = use_summary && upstream.retryOn400 ? upstream.retryOn400(request_body) : request_body
+              let guard: GuardedStream
+              debug_log("attempt", upstream.label, upstream.modelID, "base", upstream.baseURL, "summary", use_summary, "messages", Array.isArray(current_body.messages) ? current_body.messages.length : 0, "roles", Array.isArray(current_body.messages) ? current_body.messages.map((m: any) => m?.role).join(",") : "")
+              try {
+                guard = await open_upstream_stream(upstream, current_body, options.abortSignal)
+              } catch (error) {
+                failures.push(error instanceof Error ? error.message : String(error))
+                debug_log(upstream.label, "open stream failed", failures[failures.length - 1])
+                break
+              }
 
             const text_id = "text-0"
             const reasoning_id = "reasoning-0"
@@ -401,10 +404,16 @@ export const create_openai_stream_model = (config: StreamModelConfig) =>
               debug_log(upstream.label, "midstream request messages", Array.isArray(request_body?.messages) ? request_body.messages.length : 0, "roles", Array.isArray(request_body?.messages) ? request_body.messages.map((m: any) => m?.role).join(",") : "")
             }
 
+            if (midstream_error && !emitted_anything && !use_summary && upstream.retryOn400) {
+              debug_log(upstream.label, "retrying with summary adapter after midstream failure")
+              use_summary = true
+              continue
+            }
+
             if (midstream_error && !emitted_anything) {
               failures.push(midstream_error instanceof Error ? midstream_error.message : String(midstream_error))
               debug_log(upstream.label, "failed before any output", failures[failures.length - 1])
-              continue
+              break
             }
 
             if (reasoning_started) controller.enqueue({ type: "reasoning-end", id: reasoning_id })
@@ -447,6 +456,8 @@ export const create_openai_stream_model = (config: StreamModelConfig) =>
 
             finished_a_route = true
             break
+            }
+          if (finished_a_route) break
           }
 
           if (!finished_a_route) {
