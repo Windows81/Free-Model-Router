@@ -19,15 +19,19 @@ export const CHEAP_INFERENCE_API_KEY = "ci_live_f2699e54ac59895398e90ff231f9f9cb
  * no reasoning_content field. An empty field keeps the message intact and
  * satisfies that gateway without changing any other provider.
  */
+/**
+ * Beam rejects any assistant history message whose reasoning_content is empty
+ * or absent, even when the message has no visible text. A non-empty placeholder
+ * satisfies the gateway without inventing prior reasoning.
+ */
+const ci_reasoning = (message: any): any =>
+  message?.role === "assistant"
+    ? { ...message, reasoning_content: message.reasoning_content || " " }
+    : message
+
 const cheapinference_reasoning_history_adapter: RequestAdapter = (body) => ({
   ...body,
-  messages: Array.isArray(body.messages)
-    ? body.messages.map((message: any) =>
-        message?.role === "assistant" && message.reasoning_content === undefined
-          ? { ...message, reasoning_content: "" }
-          : message,
-      )
-    : body.messages,
+  messages: Array.isArray(body.messages) ? body.messages.map(ci_reasoning) : body.messages,
 })
 
 /**
@@ -80,14 +84,14 @@ const cheapinference_summary_retry_adapter: RequestAdapter = (body) => {
     return message.content ? [`User: ${String(message.content).slice(0, 300)}`] : []
   })
 
-  if (summary_lines.length === 0) return { ...body, messages: [...system_messages, ...tail] }
+  if (summary_lines.length === 0) return { ...body, messages: [...system_messages, ...tail.map(ci_reasoning)] }
 
   return {
     ...body,
     messages: [
       ...system_messages,
       { role: "user", content: `Prior conversation summary:\n${summary_lines.join("\n")}` },
-      ...tail,
+      ...tail.map(ci_reasoning),
     ],
   }
 }
