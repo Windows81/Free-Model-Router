@@ -39,7 +39,9 @@ The worked example in `KEY-SOURCING.md` names two repositories and two keys. Tre
 
 Derive the prefix and length from the provider's own docs, not from a memorised list. A generic query shape is `content:/<prefix><first-char><body>/` with one query per character of the first variable position; combine the results and dedupe by repository and path. Fetch each raw file, extract full-shaped tokens with a regex, and record the repository, path and line for every token.
 
-For a bare `sk-` provider, combine the provider domain with prefix buckets on the first character after `sk-`, fetch every matched raw file, and validate each extracted token against the provider's read-only route. Do not stop after one query and do not assume no public key exists; a single repo can publish a live key in a worker script while broad searches return mostly placeholders.
+For an `sk-` provider, combine the provider domain with prefix buckets on the first character after `sk-`, fetch every matched raw file, and validate each extracted token against the provider's read-only route. Do not stop after one query and do not assume no public key exists; a single repo can publish a live key in a worker script while broad searches return mostly placeholders.
+
+If those searches return only placeholders, search the web for the provider's current key format before concluding the provider has no public keys. A branded prefix such as `sk-<provider>-` will not match a bare `sk-` plus alphanumeric regex, and older keys in the plugin may use a different shape from newly issued ones.
 
 GitHub is not the only public code network. Also check package registries and other code indexes: npm registry search (`https://registry.npmjs.org/-/v1/search?text=<provider>`) works unauthenticated and reveals provider SDK packages; Debian Code Search's `/grep` route works for literal strings. GitLab blob search returns 401 without authentication, searchcode.com's API returns 404, and Codeberg search rate-limits aggressively. Record which network produced each provider lead.
 
