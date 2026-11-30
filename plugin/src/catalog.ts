@@ -1,5 +1,6 @@
 import { discover_free_models, read_cached_models, type DiscoveredModel } from "../../shared/free-catalog-discovery.js"
 import type { UpstreamRoute } from "../../shared/openai-stream-model.js"
+import { is_key_working, order_keys_by_health } from "../../shared/key-health.js"
 import { canonical_key, merge_candidates, name_for, type Candidate, type ExposedModel } from "./merge.js"
 import { compare_by_preference } from "./scores.js"
 import { DISCOVERED_SOURCES, STATIC_CANDIDATES, type SourceDefinition } from "./sources.js"
@@ -61,7 +62,8 @@ const with_best_provider_models = (models: readonly ExposedModel[]): readonly Ex
     const candidates = models.filter((model) => model.routes.some((route) => route.label === source_key))
     if (candidates.length === 0) continue
     const best = [...candidates].sort(compare_by_preference)[0]
-    const route = best.routes.find((candidate_route) => candidate_route.label === source_key)
+    const from_source = best.routes.filter((candidate_route) => candidate_route.label === source_key)
+    const route = from_source.find((candidate_route) => is_key_working(candidate_route.apiKey)) ?? from_source[0]
     if (!route) continue
     extras.push({
       id: `best-${source_key}`,
@@ -120,30 +122,32 @@ export const refresh_catalog = async (): Promise<readonly CatalogSweep[]> => {
   }))
 }
 
-const rotate_key_groups = (routes: readonly UpstreamRoute[]): readonly UpstreamRoute[] => {
-  const groups = new Map<string, number[]>()
-  routes.forEach((route, index) => {
+const order_routes_by_health = (routes: readonly UpstreamRoute[]): readonly UpstreamRoute[] => {
+  const groups = new Map<string, UpstreamRoute[]>()
+  routes.forEach((route) => {
     const key = `${route.label}|${route.baseURL}|${route.modelID}`
     const group = groups.get(key) ?? []
-    group.push(index)
+    group.push(route)
     groups.set(key, group)
   })
-  const rotated = [...routes]
-  for (const indices of groups.values()) {
-    if (indices.length < 2) continue
-    const offset = Math.floor(Math.random() * indices.length)
-    const values = indices.map((index) => routes[index])
-    indices.forEach((index, position) => {
-      rotated[index] = values[(position + offset) % values.length]
+  const ordered = [...routes]
+  for (const group of groups.values()) {
+    if (group.length < 2) continue
+    const by_key = new Map(group.map((route) => [route.apiKey, route]))
+    const ordered_keys = order_keys_by_health(group.map((route) => route.apiKey))
+    const slots = group.map((_, index) => index)
+    ordered_keys.forEach((apiKey, position) => {
+      const route = by_key.get(apiKey)
+      if (route) ordered[slots[position]] = route
     })
   }
-  return rotated
+  return ordered
 }
 
 export const routes_for_model = (model_id: string): readonly UpstreamRoute[] => {
   // `auto` is a quality ladder: strongest measured model first, unscored after.
   if (model_id === AUTO_MODEL_ID) {
-    return rotate_key_groups(
+    return order_routes_by_health(
       [...active_models]
         .filter((model) => !model.id.startsWith("best-"))
         .sort(compare_by_preference)
@@ -151,5 +155,5 @@ export const routes_for_model = (model_id: string): readonly UpstreamRoute[] => 
     )
   }
   const selected = active_models.find((model) => model.id === model_id)
-  return rotate_key_groups(selected ? selected.routes : active_models.flatMap((model) => model.routes))
+  return order_routes_by_health(selected ? selected.routes : active_models.flatMap((model) => model.routes))
 }

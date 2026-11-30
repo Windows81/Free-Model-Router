@@ -1,5 +1,7 @@
 import { appendFileSync } from "node:fs"
 
+import { mark_key_failure, mark_key_success } from "./key-health.js"
+
 import type {
   LanguageModelV3,
   LanguageModelV3CallOptions,
@@ -328,6 +330,7 @@ export const create_openai_stream_model = (config: StreamModelConfig) =>
               try {
                 guard = await open_upstream_stream(upstream, current_body, options.abortSignal)
               } catch (error) {
+                mark_key_failure(upstream.apiKey)
                 failures.push(error instanceof Error ? error.message : String(error))
                 break
               }
@@ -390,6 +393,7 @@ export const create_openai_stream_model = (config: StreamModelConfig) =>
             }
 
             if (midstream_error && !emitted_anything) {
+              mark_key_failure(upstream.apiKey)
               failures.push(midstream_error instanceof Error ? midstream_error.message : String(midstream_error))
               break
             }
@@ -431,6 +435,7 @@ export const create_openai_stream_model = (config: StreamModelConfig) =>
               },
             } as LanguageModelV3StreamPart)
 
+            mark_key_success(upstream.apiKey)
             finished_a_route = true
             break
             }
