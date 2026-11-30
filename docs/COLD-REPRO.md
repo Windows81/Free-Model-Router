@@ -32,7 +32,7 @@ Derive the prefix and length from the provider's own docs, not from a memorised 
 
 ## 3. Validate keys read-only
 
-For each harvested key, make one GET that proves liveness and records quota headers. Never write, never charge. Use an account-scoped route when the provider has one; a public `/models` listing is not proof. Store verdicts in a JSON ledger with key, repo, path, HTTP status, and quota.
+For each harvested key, make one GET that proves liveness and records quota headers. Never write, never charge. Use an account-scoped route when the provider has one; a public `/models` listing is not proof. Store verdicts in a fresh JSON ledger at `/tmp/opencode/llm-key-ledger.json` with key, repo, path, HTTP status, and quota. Do not reuse `/tmp/opencode/no-limit-ledger.json`; it belongs to a different sweep.
 
 ## 4. Score and rank
 
@@ -52,4 +52,4 @@ Do not hard-code names. Re-run step 1 and use its printed `id` and `routes` colu
 
 Cold-test pass sign: a fresh agent following only this guide reproduces the provider list, a JSON key ledger with provenance, and the selectable model list without session context.
 
-Artifacts: `/root/usbproj/Free-Model-Router`, `/root/.config/opencode/plugins/free-model-catalog`, `/tmp/opencode/no-limit-ledger.json`.
+Artifacts: `/root/usbproj/Free-Model-Router`, `/root/.config/opencode/plugins/free-model-catalog`, `/tmp/opencode/llm-key-ledger.json`.
