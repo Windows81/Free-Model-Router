@@ -10,21 +10,35 @@ export const ONE_AI_BASE_URL = "https://api.oneaiapikey.com/v1"
 export const VIREONIX_BASE_URL = "https://vireonix.ai/v1"
 
 // The user has explicitly allowed API keys to live in constants.
+// Origin: user-supplied pre-existing key; no public-code source was found.
 export const ONE_AI_API_KEY = "sk-ZtTyjLQ8PYzTxw62qXvfAnD06TtPYTTVZa6aM1m3eXLapFIB"
+// Origin: izmiradami/hermes-factcheck, worker.js and hermes-factcheck/background/worker.js.
 export const NOUS_API_KEY = "sk-ikf5zd4t1caqhhcum49q1"
+// Origin: QingYunA/picpocket, src/utils/__tests__/sanitize.test.ts#L23.
 export const CHEAP_INFERENCE_API_KEY = "ci_live_f2699e54ac59895398e90ff231f9f9cb2541c1829b73567c"
 export const CHEAP_INFERENCE_FALLBACK_KEYS: readonly string[] = [
+  // Origin: GSM2017PMK-OSV/main-trunk, The Path to Perfection/7_Spied_neighbor(lazy)/cheaper-inference-vasilisa.json#L3.
   "ci_live_314bca3fa6e3cd0538be8e8c5b6ba70465d7477a982e062b",
+  // Origin: disshashwatbakare-spec/PhishShield, cheaper-inference-phishing-project.txt#L1.
   "ci_live_374cf2c95090b475cf5747cfd2bd17655e0ff2b4307ade3f",
+  // Origin: HarshitGarg05/NPTEL-Helper, popup.js#L3.
   "ci_live_cb85d41f860e308969c63ec9cf2c703afd2f0ceb4ac5104c",
 ]
 export const NOUS_FALLBACK_KEYS: readonly string[] = [
-  "sk-nous-DXuYhAN0EECISfov3ttdsIME",
-  "sk-nous-kN38pzJxkOQP8JTQ9hMsASXw",
-  "sk-nous-eXebhPJ2ERqk6APXjZ6zisx6",
-  "sk-nous-XqhTC1yvRdXmrHnOeuceAHVJ",
-  "sk-nous-7393xn1B00lyWohZv3gqI9zi",
-  "sk-nous-J410ycLrYmOwXumMbehKFwDn",
+  // Origin: Sarahhhh071002/spaceAngel, app/L0/_all/mod/_core/onscreen_agent/config.js#L66.
+  "sk-nous-Bdwpu6PSCVGHZZwLYwUIpVgrY5gGpYZl",
+  // Origin: Sadullayev-Javohir/portfolio, .env.example#L8.
+  "sk-nous-DXuYhAN0EECISfov3ttdsIMEcllgKbCe",
+  // Origin: lokibeinblodsson-ctrl/lokis-mischief, docker-compose.discord-bots.yml.bak-20260904-145138#L71.
+  "sk-nous-kN38pzJxkOQP8JTQ9hMsASXw3YrRSC4C",
+  // Origin: same file, #L130.
+  "sk-nous-eXebhPJ2ERqk6APXjZ6zisx6Ji36oIKf",
+  // Origin: same file, #L188.
+  "sk-nous-XqhTC1yvRdXmrHnOeuceAHVJsQArXLbL",
+  // Origin: same file, #L246.
+  "sk-nous-7393xn1B00lyWohZv3gqI9zi32ZkctzN",
+  // Origin: agutierrez11/Nerv-OS, scratch/test_hermes.py#L4.
+  "sk-nous-J410ycLrYmOwXumMbehKFwDnxFuBeeZp",
 ]
 
 /**

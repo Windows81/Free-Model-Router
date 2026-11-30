@@ -120,14 +120,36 @@ export const refresh_catalog = async (): Promise<readonly CatalogSweep[]> => {
   }))
 }
 
+const rotate_key_groups = (routes: readonly UpstreamRoute[]): readonly UpstreamRoute[] => {
+  const groups = new Map<string, number[]>()
+  routes.forEach((route, index) => {
+    const key = `${route.label}|${route.baseURL}|${route.modelID}`
+    const group = groups.get(key) ?? []
+    group.push(index)
+    groups.set(key, group)
+  })
+  const rotated = [...routes]
+  for (const indices of groups.values()) {
+    if (indices.length < 2) continue
+    const offset = Math.floor(Math.random() * indices.length)
+    const values = indices.map((index) => routes[index])
+    indices.forEach((index, position) => {
+      rotated[index] = values[(position + offset) % values.length]
+    })
+  }
+  return rotated
+}
+
 export const routes_for_model = (model_id: string): readonly UpstreamRoute[] => {
   // `auto` is a quality ladder: strongest measured model first, unscored after.
   if (model_id === AUTO_MODEL_ID) {
-    return [...active_models]
-      .filter((model) => !model.id.startsWith("best-"))
-      .sort(compare_by_preference)
-      .flatMap((model) => model.routes)
+    return rotate_key_groups(
+      [...active_models]
+        .filter((model) => !model.id.startsWith("best-"))
+        .sort(compare_by_preference)
+        .flatMap((model) => model.routes),
+    )
   }
   const selected = active_models.find((model) => model.id === model_id)
-  return selected ? selected.routes : active_models.flatMap((model) => model.routes)
+  return rotate_key_groups(selected ? selected.routes : active_models.flatMap((model) => model.routes))
 }
