@@ -45,7 +45,32 @@ const discovery_config = (source: SourceDefinition) => ({
   ttl_hours: 6,
 })
 
-let active_models: readonly ExposedModel[] = merge_candidates(STATIC_CANDIDATES)
+const source_labels = new Map<string, string>([
+  ...DISCOVERED_SOURCES.map((source) => [source.key, source.label] as const),
+  ...STATIC_CANDIDATES.map((candidate) => [candidate.source_key, candidate.source_label] as const),
+])
+
+const with_best_provider_models = (models: readonly ExposedModel[]): readonly ExposedModel[] => {
+  const extras: ExposedModel[] = []
+  for (const [source_key, source_label] of source_labels) {
+    const candidates = models.filter((model) => model.routes.some((route) => route.label === source_key))
+    if (candidates.length === 0) continue
+    const best = [...candidates].sort(compare_by_preference)[0]
+    const route = best.routes.find((candidate_route) => candidate_route.label === source_key)
+    if (!route) continue
+    extras.push({
+      id: `best-${source_key}`,
+      label: `Best ${source_label}`,
+      context: best.context,
+      output: best.output,
+      inputs: best.inputs,
+      routes: [route],
+    })
+  }
+  return [...models, ...extras]
+}
+
+let active_models: readonly ExposedModel[] = with_best_provider_models(merge_candidates(STATIC_CANDIDATES))
 
 export const active_model_list = (): readonly ExposedModel[] => active_models
 
@@ -57,7 +82,7 @@ export const prime_catalog = async () => {
       return result.models.map((model) => candidate_for(source, model))
     }),
   )
-  active_models = merge_candidates([...per_source.flat(), ...STATIC_CANDIDATES])
+  active_models = with_best_provider_models(merge_candidates([...per_source.flat(), ...STATIC_CANDIDATES]))
   return active_models
 }
 
@@ -80,7 +105,7 @@ export const refresh_catalog = async (): Promise<readonly CatalogSweep[]> => {
       }
     }),
   )
-  active_models = merge_candidates([...sweeps.flatMap((sweep) => sweep.candidates), ...STATIC_CANDIDATES])
+  active_models = with_best_provider_models(merge_candidates([...sweeps.flatMap((sweep) => sweep.candidates), ...STATIC_CANDIDATES]))
   return sweeps.map((sweep) => ({
     source: sweep.source,
     origin: sweep.origin,
@@ -92,7 +117,10 @@ export const refresh_catalog = async (): Promise<readonly CatalogSweep[]> => {
 export const routes_for_model = (model_id: string): readonly UpstreamRoute[] => {
   // `auto` is a quality ladder: strongest measured model first, unscored after.
   if (model_id === AUTO_MODEL_ID) {
-    return [...active_models].sort(compare_by_preference).flatMap((model) => model.routes)
+    return [...active_models]
+      .filter((model) => !model.id.startsWith("best-"))
+      .sort(compare_by_preference)
+      .flatMap((model) => model.routes)
   }
   const selected = active_models.find((model) => model.id === model_id)
   return selected ? selected.routes : active_models.flatMap((model) => model.routes)
