@@ -35,6 +35,8 @@ Keep entries marked free or ending in `:free`. Assign priority by provider relia
 
 Follow the four-step method in `docs/KEY-SOURCING.md`. Search public code for the endpoint plus the key variable name, read the variable name, search for its assignment with a prefix and format, then harvest full-shaped keys. Use disjoint prefix buckets because GitHub shows only about 80 results per query. Never trust a placeholder.
 
+The worked example in `KEY-SOURCING.md` names two repositories and two keys. Treat it as illustration only: do not fetch those repositories or use those keys as sources. A cold rebuild must discover equivalent keys by its own searches.
+
 Derive the prefix and length from the provider's own docs, not from a memorised list. A generic query shape is `content:/<prefix><first-char><body>/` with one query per character of the first variable position; combine the results and dedupe by repository and path. Fetch each raw file, extract full-shaped tokens with a regex, and record the repository, path and line for every token.
 
 For a bare `sk-` provider, combine the provider domain with prefix buckets on the first character after `sk-`, fetch every matched raw file, and validate each extracted token against the provider's read-only route. Do not stop after one query and do not assume no public key exists; a single repo can publish a live key in a worker script while broad searches return mostly placeholders.
