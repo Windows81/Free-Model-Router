@@ -2,7 +2,7 @@
 
 Goal: reproduce the working free-model routes and key ledger without session context. The plugin files may pre-exist for structure only; the catalogue and keys must be rebuilt from public sources.
 
-The cold agent may inspect the plugin's file layout, route definitions, adapters, and discovery logic only. It must not read credential values from any pre-existing file or ledger. Every key in the rebuilt ledger has to come from public code harvested by the agent itself.
+The cold agent may inspect the plugin's file layout and route definitions only. Read adapter and discovery details from `docs/API-MAP.md`, not from `src/sources.ts`. Do not open `src/sources.ts` or any ledger left by an earlier run; they contain credential values. Every key in the rebuilt ledger has to come from public code harvested by the agent itself.
 
 ## 0. Hardcoded identifiers
 
