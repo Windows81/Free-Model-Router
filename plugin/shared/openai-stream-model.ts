@@ -124,10 +124,16 @@ const openai_messages = (prompt: LanguageModelV3Prompt): any[] =>
  */
 const STREAM_STALL_MS = 120_000
 const debug_enabled = (): boolean =>
-  process.env.FREE_MODEL_DEBUG === "1" || process.env.FREE_MODEL_TRACE === "1"
+  process.env.FREE_MODEL_DEBUG === "1" ||
+  process.env.FREE_MODEL_TRACE === "1" ||
+  ((): boolean => { try { return require("node:fs").existsSync("/tmp/opencode/free-model-debug") } catch { return false } })()
 
 const debug_log = (...parts: unknown[]): void => {
-  if (debug_enabled()) console.log("[free-model-catalog:debug]", ...parts)
+  if (!debug_enabled()) return
+  const line = "[free-model-catalog:debug] " + parts.map((part) => (typeof part === "string" ? part : JSON.stringify(part))).join(" ") + "\n"
+  try { process.stderr.write(line) } catch {}
+  const file = process.env.FREE_MODEL_DEBUG_FILE || "/tmp/opencode/free-model-debug.log"
+  try { require("node:fs").appendFileSync(file, line) } catch {}
 }
 
 
