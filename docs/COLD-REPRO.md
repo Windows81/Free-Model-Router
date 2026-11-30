@@ -28,9 +28,11 @@ Keep entries marked free or ending in `:free`. Assign priority by provider relia
 
 Follow the four-step method in `docs/KEY-SOURCING.md`. Search public code for the endpoint plus the key variable name, read the variable name, search for its assignment with a prefix and format, then harvest full-shaped keys. Use disjoint prefix buckets because GitHub shows only about 80 results per query. Never trust a placeholder.
 
+Derive the prefix and length from the provider's own docs, not from a memorised list. A generic query shape is `content:/<prefix><first-char><body>/` with one query per character of the first variable position; combine the results and dedupe by repository and path. Fetch each raw file, extract full-shaped tokens with a regex, and record the repository, path and line for every token.
+
 ## 3. Validate keys read-only
 
-For each harvested key, make one GET that proves liveness and records quota headers. Never write, never charge. Store verdicts in a JSON ledger with key, repo, path, HTTP status, and quota.
+For each harvested key, make one GET that proves liveness and records quota headers. Never write, never charge. Use an account-scoped route when the provider has one; a public `/models` listing is not proof. Store verdicts in a JSON ledger with key, repo, path, HTTP status, and quota.
 
 ## 4. Score and rank
 
