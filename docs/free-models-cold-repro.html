@@ -20,7 +20,17 @@ th{background:#111}
 <p>Goal: reproduce the working free-model routes without session context.</p>
 
 <h2>1. Discover providers</h2>
-<p>Run the plugin discovery against each provider's <code>/models</code> endpoint. Keep entries marked free or ending in <code>:free</code>. Assign priority by provider reliability (CheapInference 0, BlockRun 1, Kilo 2, Nous 3, OVH 4, OneAI 5).</p>
+<p>Run:</p>
+<pre>cd /root/.config/opencode/plugins/free-model-catalog
+cat > /tmp/opencode/discover.ts <<'TS'
+import { prime_catalog, active_model_list } from "/root/.config/opencode/plugins/free-model-catalog/src/catalog.ts"
+await prime_catalog()
+const models = active_model_list()
+console.log("count", models.length)
+for (const m of models) console.log(m.id, m.label, m.context, m.routes.map((r:any)=>r.label+":"+r.modelID).join(" -> "))
+TS
+bun run /tmp/opencode/discover.ts</pre>
+<p>Keep entries marked free or ending in <code>:free</code>. Assign priority by provider reliability (CheapInference 0, BlockRun 1, Kilo 2, Nous 3, OVH 4, OneAI 5).</p>
 
 <h2>2. Validate keys read-only</h2>
 <p>For each harvested key, make one GET that proves liveness and records quota headers. Never write, never charge. Store verdicts in a JSON ledger with key, repo, path, HTTP status, and quota.</p>
