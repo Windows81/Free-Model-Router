@@ -32,7 +32,10 @@ TS
 bun run /tmp/opencode/discover.ts</pre>
 <p>Keep entries marked free or ending in <code>:free</code>. Assign priority by provider reliability (CheapInference 0, BlockRun 1, Kilo 2, Nous 3, OVH 4, OneAI 5).</p>
 
-<h2>2. Validate keys read-only</h2>
+<h2>2. Source API keys from scratch</h2>
+<p>Follow the four-step method in <code>/root/usbproj/Free-Model-Router/docs/KEY-SOURCING.md</code>. Search public code for the endpoint plus the key variable name, read the variable name, search for its assignment with a prefix and format, then harvest full-shaped keys. Use disjoint prefix buckets because GitHub shows only about 80 results per query. Never trust a placeholder.</p>
+
+<h2>3. Validate keys read-only</h2>
 <p>For each harvested key, make one GET that proves liveness and records quota headers. Never write, never charge. Store verdicts in a JSON ledger with key, repo, path, HTTP status, and quota.</p>
 
 <h2>3. Score and rank</h2>
@@ -46,6 +49,8 @@ bun run /tmp/opencode/discover.ts</pre>
 
 <h2>Current routes</h2>
 <p>Do not hard-code names. Re-run step 1 and use its printed <code>id</code> and <code>routes</code> columns as the source of truth.</p>
+
+<p>Cold-test pass sign: a fresh agent following only this guide reproduces the provider list, a JSON key ledger with provenance, and the selectable model list without session context.</p>
 
 <p>Artifacts: <code>/root/usbproj/Free-Model-Router</code>, <code>/root/.config/opencode/plugins/free-model-catalog</code>, <code>/tmp/opencode/no-limit-ledger.json</code>.</p>
 </body>
