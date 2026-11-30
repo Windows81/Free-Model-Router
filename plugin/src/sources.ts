@@ -159,7 +159,7 @@ export const STATIC_CANDIDATES: readonly Candidate[] = [
   {
     source_key: "ovh",
     source_label: "OVH",
-    priority: 5,
+    priority: 4,
     upstream_id: "DeepSeek-V4.1-Flash-1017",
     baseURL: OVH_BASE_URL,
     context: 1_048_576,
@@ -171,7 +171,7 @@ export const STATIC_CANDIDATES: readonly Candidate[] = [
   {
     source_key: "oneai",
     source_label: "One AI",
-    priority: 4,
+    priority: 5,
     upstream_id: "nvidia-nemotron-3-ultra-550b-a55b:free",
     baseURL: ONE_AI_BASE_URL,
     apiKey: ONE_AI_API_KEY,

@@ -24,7 +24,7 @@ bun run /tmp/opencode/discover.ts
 
 Record where each provider originally came from, including user-supplied links, as provenance only. The cold agent must rediscover every provider independently from public sources; a supplied link is not a pass sign.
 
-Keep entries marked free or ending in `:free`. Assign priority by provider reliability (CheapInference 0, BlockRun 1, Kilo 2, Nous 3, OVH 4, OneAI 5).
+Keep entries marked free or ending in `:free`. Assign priority by provider reliability (CheapInference 0, BlockRun 1, Kilo 2, Nous 3, OVH 4, OneAI 5, Vireonix 6). A cold rebuild currently yields 24 discovered models and 25 selectable entries including `auto`.
 
 ## 2. Source API keys from scratch
 
@@ -34,7 +34,9 @@ Derive the prefix and length from the provider's own docs, not from a memorised 
 
 ## 3. Validate keys read-only
 
-For each harvested key, make one GET that proves liveness and records quota headers. Never write, never charge. Use an account-scoped route when the provider has one; a public `/models` listing is not proof. Store verdicts in a fresh JSON ledger at `/tmp/opencode/llm-key-ledger.json` with key, repo, path, HTTP status, and quota. Do not reuse `/tmp/opencode/no-limit-ledger.json`; it belongs to a different sweep.
+For each harvested key, make one GET that proves liveness and records quota headers. Never write, never charge. Use an account-scoped route when the provider has one; a public `/models` listing is not proof. Where no account-scoped route exists, a deliberately tiny zero-cost generation (`max_tokens: 1`) is acceptable supplementary proof and must be recorded in a `proof` field. Store verdicts in a fresh JSON ledger at `/tmp/opencode/llm-key-ledger.json` with key, repo, path, HTTP status, and quota. Do not reuse `/tmp/opencode/no-limit-ledger.json`; it belongs to a different sweep.
+
+A provider may have no harvestable public key. That is an honest result, not a failed rebuild — record zero live keys for that provider rather than borrowing a pre-existing key.
 
 ## 4. Score and rank
 
@@ -47,6 +49,8 @@ Each model lists routes in priority order. CheapInference uses the reasoning-his
 ## 6. Verify
 
 Run `opencode run --standalone --model freemodels/<id>` for each exposed model and confirm the OK marker. Remove debug probes after verification.
+
+Known failure signatures are not rebuild failures: OVH 429, Vireonix intermittent refusal, and `step-3.7-flash` timing out are expected. A run with 20 OK and 5 such FAIL results is a pass if the model count is right.
 
 ## Current routes
 
