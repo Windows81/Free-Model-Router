@@ -45,13 +45,7 @@ bun run /tmp/opencode/discover.ts</pre>
 <p>Run <code>opencode run --standalone --model freemodels/&lt;id&gt;</code> for each exposed model and confirm the OK marker. Remove debug probes after verification.</p>
 
 <h2>Current routes</h2>
-<table>
-<tr><th>Model</th><th>Routes</th></tr>
-<tr><td>beam</td><td>cheapinference:beam-free -&gt; kilo:reflection/beam-free</td></tr>
-<tr><td>hy4-flash</td><td>nous:tencent/hy4-flash:free</td></tr>
-<tr><td>step-3.7-flash</td><td>nous:stepfun/step-3.7-flash:free</td></tr>
-<tr><td>flint-v1.0</td><td>cheapinference:flint-v1.0 -&gt; kilo:recursive/flint-v1.0:free</td></tr>
-</table>
+<p>Do not hard-code names. Re-run step 1 and use its printed <code>id</code> and <code>routes</code> columns as the source of truth.</p>
 
 <p>Artifacts: <code>/root/usbproj/Free-Model-Router</code>, <code>/root/.config/opencode/plugins/free-model-catalog</code>, <code>/tmp/opencode/no-limit-ledger.json</code>.</p>
 </body>
