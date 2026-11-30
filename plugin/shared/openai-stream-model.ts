@@ -338,7 +338,7 @@ export const create_openai_stream_model = (config: StreamModelConfig) =>
 
           for (const upstream of upstream_routes) {
             let guard: GuardedStream
-            debug_log("attempt", upstream.label, upstream.modelID, "base", upstream.baseURL)
+            debug_log("attempt", upstream.label, upstream.modelID, "base", upstream.baseURL, "messages", Array.isArray(request_body.messages) ? request_body.messages.length : 0, "roles", Array.isArray(request_body.messages) ? request_body.messages.map((m: any) => m?.role).join(",") : "")
             try {
               guard = await open_upstream_stream(upstream, request_body, options.abortSignal)
             } catch (error) {
@@ -398,9 +398,7 @@ export const create_openai_stream_model = (config: StreamModelConfig) =>
             } catch (error) {
               midstream_error = error
               debug_log(upstream.label, "midstream error", error instanceof Error ? error.message : String(error), "emitted", emitted_anything)
-              try {
-                require("node:fs").writeFileSync("/tmp/opencode/free-model-midstream-request.json", JSON.stringify(body))
-              } catch {}
+              debug_log(upstream.label, "midstream request messages", Array.isArray(request_body?.messages) ? request_body.messages.length : 0, "roles", Array.isArray(request_body?.messages) ? request_body.messages.map((m: any) => m?.role).join(",") : "")
             }
 
             if (midstream_error && !emitted_anything) {
