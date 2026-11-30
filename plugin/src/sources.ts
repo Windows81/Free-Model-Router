@@ -38,33 +38,49 @@ const cheapinference_reasoning_history_adapter: RequestAdapter = (body) => ({
 const cheapinference_summary_retry_adapter: RequestAdapter = (body) => {
   const messages = Array.isArray(body.messages) ? body.messages : []
   const system_messages = messages.filter((message: any) => message?.role === "system")
-  const latest_user_message = [...messages].reverse().find((message: any) => message?.role === "user")
-  if (!latest_user_message) return { ...body, messages: system_messages }
+  const conversational = messages.filter((message: any) => message?.role !== "system")
+  if (conversational.length === 0) return { ...body, messages: system_messages }
 
-  const summary_lines = messages
-    .filter((message: any) => message !== latest_user_message && message?.role !== "system")
-    .flatMap((message: any) => {
-      if (message.role === "assistant") {
-        const tool_calls = Array.isArray(message.tool_calls) ? message.tool_calls : []
-        if (tool_calls.length > 0) {
-          return tool_calls.map((call: any) =>
-            `Assistant called ${call?.function?.name ?? "tool"} with ${String(call?.function?.arguments ?? "").slice(0, 300)}`,
-          )
-        }
-        return message.content ? [`Assistant: ${String(message.content).slice(0, 300)}`] : []
+  // The newest exchange is what the model uses to choose its next action. The
+  // old adapter folded it into a 300-character summary, so the latest tool
+  // result and assistant text were truncated and Beam re-issued the same
+  // action. Keep the tail verbatim and fold only the older history.
+  let tail_start = Math.max(0, conversational.length - 6)
+  // A tool result cannot lead a request: it must follow the assistant message
+  // that made the call. Pull that message into the verbatim tail as well.
+  while (tail_start > 0 && conversational[tail_start]?.role === "tool") tail_start--
+  const folded = conversational.slice(0, tail_start)
+  const tail = conversational.slice(tail_start)
+  const latest_user_message = [...conversational].reverse().find((message: any) => message?.role === "user")
+
+  const summary_lines = folded.flatMap((message: any) => {
+    if (message.role === "assistant") {
+      const tool_calls = Array.isArray(message.tool_calls) ? message.tool_calls : []
+      if (tool_calls.length > 0) {
+        return tool_calls.map((call: any) =>
+          `Assistant called ${call?.function?.name ?? "tool"} with ${String(call?.function?.arguments ?? "").slice(0, 300)}`,
+        )
       }
-      if (message.role === "tool") {
-        return [`Tool result: ${String(message.content ?? "").slice(0, 300)}`]
-      }
-      return message.content ? [`User: ${String(message.content).slice(0, 300)}`] : []
-    })
+      return message.content ? [`Assistant: ${String(message.content).slice(0, 300)}`] : []
+    }
+    if (message.role === "tool") {
+      return [`Tool result: ${String(message.content ?? "").slice(0, 300)}`]
+    }
+    // The original task must survive intact even when it sits far back.
+    if (message === latest_user_message) {
+      return message.content ? [`User: ${String(message.content)}`] : []
+    }
+    return message.content ? [`User: ${String(message.content).slice(0, 300)}`] : []
+  })
+
+  if (summary_lines.length === 0) return { ...body, messages: [...system_messages, ...tail] }
 
   return {
     ...body,
     messages: [
       ...system_messages,
       { role: "user", content: `Prior conversation summary:\n${summary_lines.join("\n")}` },
-      latest_user_message,
+      ...tail,
     ],
   }
 }
