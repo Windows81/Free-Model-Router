@@ -43,6 +43,8 @@ For each harvested key, make one GET that proves liveness and records quota head
 
 A provider may have no harvestable public key. That is an honest result, not a failed rebuild — record zero live keys for that provider rather than borrowing a pre-existing key.
 
+Overwrite the ledger file with the fresh result; do not validate or inherit a file left by an earlier run.
+
 ## 4. Score and rank
 
 Add Artificial Analysis scores and TTFT to `scores.ts`. `auto` ranks by score, then TTFT under a 4 s ceiling, then context.
@@ -56,6 +58,8 @@ Each model lists routes in priority order. CheapInference uses the reasoning-his
 Run `opencode run --standalone --model freemodels/<id>` for each exposed model and confirm the OK marker. Remove debug probes after verification.
 
 Known failure signatures are not rebuild failures: OVH 429, Vireonix intermittent refusal, and `step-3.7-flash` timing out are expected. A run with 20 OK and 5 such FAIL results is a pass if the model count is right.
+
+A request for a short report never shrinks the guide. Complete every step, including verification, before reporting; the report format does not change the work.
 
 ## Current routes
 
