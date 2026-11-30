@@ -398,6 +398,9 @@ export const create_openai_stream_model = (config: StreamModelConfig) =>
             } catch (error) {
               midstream_error = error
               debug_log(upstream.label, "midstream error", error instanceof Error ? error.message : String(error), "emitted", emitted_anything)
+              try {
+                require("node:fs").writeFileSync("/tmp/opencode/free-model-midstream-request.json", JSON.stringify(body))
+              } catch {}
             }
 
             if (midstream_error && !emitted_anything) {
