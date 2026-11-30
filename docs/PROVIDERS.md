@@ -34,8 +34,8 @@ Verified 29 November 2026 unless the row says otherwise.
 | `glyph-cluster` | 256,000 | 64,000 |
 
 - **Quirk 1, empty reasoning field.** The Beam gateway rejects an assistant history message that carries no `reasoning_content` field. The source's `adaptRequest` adds an empty string to those messages.
-- **Quirk 2, long tool history.** Beam rejects a long tool history with a generic 400 and does not say which part failed. The source's `retryOn400` folds the history into one plain-text summary, keeps the system prompt and the latest user turn, and retries once.
-- **Why the summary instead of a truncation.** Dropping the history made Beam repeat work that was already complete. The summary preserves the prior steps, so the model continues instead of restarting.
+- **Quirk 2, long tool history.** Beam rejects a long tool history with a generic 400 and does not say which part failed. The source's `retryOn400` folds the older history into one plain-text summary, keeps the system prompt, the original user turn and the newest exchange verbatim, and retries once.
+- **Why the summary instead of a truncation.** Dropping the history made Beam repeat work that was already complete. Truncating the newest exchange to 300 characters had the same effect: Beam reopened a Greenhouse tab three times in one turn because it could not see its last action. The retry now keeps the last six non-system messages byte-for-byte; if the first is a tool result, it pulls in the assistant message that owns the call, since a leading tool result is itself a 400.
 - **Priority 0 because** the provider is quota-free and answered 50 concurrent requests without a throttle.
 
 Diagnostic that separated the two quirks: the failing request was captured at `/tmp/opencode/beam-request.jsonl`, then bisected by message index. Dropping messages 0–17 made the same request return 200. `stream: true` and `max_tokens: 131072` both returned 200 on a short prompt, so neither was the cause.
