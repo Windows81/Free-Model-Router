@@ -16,10 +16,12 @@ const CONTEXT_GATE = 200_000
 
 const candidates_for = (source: SourceDefinition, model: DiscoveredModel): Candidate[] => {
   const canonical = canonical_key(model.id)
-  const keys = [source.apiKey, ...(source.fallbackApiKeys ?? [])].filter(
+  const provided_keys = [source.apiKey, ...(source.fallbackApiKeys ?? [])].filter(
     (key): key is string => typeof key === "string" && key.length > 0,
   )
-  const unique_keys = [...new Set(keys)]
+  // Keyless sources still need one candidate; an empty list would drop the
+  // whole provider from the catalogue.
+  const unique_keys = provided_keys.length > 0 ? [...new Set(provided_keys)] : [undefined]
   return unique_keys.map((apiKey) => ({
     source_key: source.key,
     source_label: source.label,
