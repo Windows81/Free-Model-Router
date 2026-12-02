@@ -171,7 +171,11 @@ export const DISCOVERED_SOURCES: readonly SourceDefinition[] = [
     label: "Kilo",
     baseURL: KILO_BASE_URL,
     priority: 2,
-    is_free: (entry: any) => entry?.isFree === true || /:free$/i.test(String(entry?.id ?? "")),
+    // Truly zero-cost only: input and output per token must both be zero. No
+    // isFree flag trust, no `:free` suffix trust.
+    is_free: (entry: any) =>
+      Number(entry?.pricing?.input_per_million ?? 0) === 0 &&
+      Number(entry?.pricing?.output_per_million ?? 0) === 0,
   },
   {
     key: "nous",
@@ -182,7 +186,11 @@ export const DISCOVERED_SOURCES: readonly SourceDefinition[] = [
     // Nous rejects free requests without a user tag: `user=<caller>`.
     extraBody: { tags: ["user=opencode"] },
     priority: 3,
-    is_free: (entry: any) => /:free$/i.test(String(entry?.id ?? "")),
+    // Truly zero-cost only: input and output per token must both be zero. No
+    // `:free` suffix trust - the pricing fields alone.
+    is_free: (entry: any) =>
+      Number(entry?.pricing?.input_per_million ?? 0) === 0 &&
+      Number(entry?.pricing?.output_per_million ?? 0) === 0,
   },
 ]
 
