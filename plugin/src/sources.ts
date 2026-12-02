@@ -149,7 +149,13 @@ export const DISCOVERED_SOURCES: readonly SourceDefinition[] = [
     fallbackApiKeys: CHEAP_INFERENCE_FALLBACK_KEYS,
     // Quota-free: no per-minute throttle observed in 50-concurrent probes.
     priority: 0,
-    is_free: (entry: any) => entry?.is_free === true || /:free$/i.test(String(entry?.id ?? "")),
+    // Truly zero-cost only: input and output per token must both be zero. No
+    // is_free flag trust, no `:free` suffix trust - the pricing fields alone.
+    // A model that is flagged free can still carry per-token pricing behind the
+    // wallet gate; only a zero on both sides keeps the route in the catalogue.
+    is_free: (entry: any) =>
+      Number(entry?.pricing?.input_per_million ?? 0) === 0 &&
+      Number(entry?.pricing?.output_per_million ?? 0) === 0,
     adaptRequest: cheapinference_reasoning_history_adapter,
     retryOn400: cheapinference_summary_retry_adapter,
   },
