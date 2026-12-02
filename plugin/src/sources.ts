@@ -16,15 +16,13 @@ export const ONE_AI_API_KEY = "sk-ZtTyjLQ8PYzTxw62qXvfAnD06TtPYTTVZa6aM1m3eXLapF
 export const NOUS_API_KEY = "sk-ikf5zd4t1caqhhcum49q1"
 // Origin: QingYunA/picpocket, src/utils/__tests__/sanitize.test.ts#L23.
 export const CHEAP_INFERENCE_API_KEY = "ci_live_f2699e54ac59895398e90ff231f9f9cb2541c1829b73567c"
-// CI balance-broken keys are disabled.
-// export const CHEAP_INFERENCE_FALLBACK_KEYS: readonly string[] = [
-//   // Origin: GSM2017PMK-OSV/main-trunk, The Path to Perfection/7_Spied_neighbor(lazy)/cheaper-inference-vasilisa.json#L3.
-//   "ci_live_314bca3fa6e3cd0538be8e8c5b6ba70465d7477a982e062b",
-//   // Origin: disshashwatbakare-spec/PhishShield, cheaper-inference-phishing-project.txt#L1.
-//   "ci_live_374cf2c95090b475cf5747cfd2bd17655e0ff2b4307ade3f",
-//   // Origin: HarshitGarg05/NPTEL-Helper, popup.js#L3.
-//   "ci_live_cb85d41f860e308969c63ec9cf2c703afd2f0ceb4ac5104c",
-// ]
+export const CHEAP_INFERENCE_FALLBACK_KEYS: readonly string[] = [
+  // Origin: disshashwatbakare-spec/PhishShield, cheaper-inference-phishing-project.txt#L1.
+  "ci_live_374cf2c95090b475cf5747cfd2bd17655e0ff2b4307ade3f",
+  // Origin: HarshitGarg05/NPTEL-Helper, popup.js#L3.
+  "ci_live_cb85d41f860e308969c63ec9cf2c703afd2f0ceb4ac5104c",
+]
+// ci_live_314bca3fa6e3cd0538be8e8c5b6ba70465d7477a982e062b is disabled: insufficient wallet balance.
 export const NOUS_FALLBACK_KEYS: readonly string[] = [
   // Origin: Sarahhhh071002/spaceAngel, app/L0/_all/mod/_core/onscreen_agent/config.js#L66.
   "sk-nous-Bdwpu6PSCVGHZZwLYwUIpVgrY5gGpYZl",
@@ -148,7 +146,7 @@ export const DISCOVERED_SOURCES: readonly SourceDefinition[] = [
     label: "CheapInference",
     baseURL: CHEAP_INFERENCE_BASE_URL,
     apiKey: CHEAP_INFERENCE_API_KEY,
-    // fallbackApiKeys: CHEAP_INFERENCE_FALLBACK_KEYS,
+    fallbackApiKeys: CHEAP_INFERENCE_FALLBACK_KEYS,
     // Quota-free: no per-minute throttle observed in 50-concurrent probes.
     priority: 0,
     is_free: (entry: any) => entry?.is_free === true || /:free$/i.test(String(entry?.id ?? "")),
