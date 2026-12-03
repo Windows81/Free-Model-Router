@@ -122,6 +122,35 @@ const cheapinference_summary_retry_adapter: RequestAdapter = (body) => {
   }
 }
 
+/**
+ * Reads one published price out of a catalogue entry.
+ *
+ * Catalogues disagree on shape: CheapInference publishes per-million prices
+ * under `input_per_million` and `output_per_million`, while Nous and Kilo
+ * publish per-token prices under `prompt` and `completion`. Each candidate
+ * path is tried in order and the first readable number wins. A missing field
+ * returns null rather than zero, so an entry without a readable price can
+ * never pass as free.
+ */
+const published_price = (entry: any, ...paths: readonly string[]): number | null => {
+  for (const path of paths) {
+    const raw = path.split(".").reduce((node: any, key: string) => node?.[key], entry)
+    if (raw === undefined || raw === null || raw === "") continue
+    const value = Number(raw)
+    if (Number.isFinite(value)) return value
+  }
+  return null
+}
+
+/**
+ * Truly zero-cost only: a published input price and a published output price
+ * must both read as zero. A missing price fails closed, because a paid model
+ * behind a wallet gate must never enter the free catalogue.
+ */
+const is_zero_cost_model = (entry: any): boolean =>
+  published_price(entry, "pricing.input_per_million", "pricing.prompt", "pricing.input") === 0 &&
+  published_price(entry, "pricing.output_per_million", "pricing.completion", "pricing.output") === 0
+
 export type SourceDefinition = {
   readonly key: string
   readonly label: string
@@ -153,9 +182,7 @@ export const DISCOVERED_SOURCES: readonly SourceDefinition[] = [
     // is_free flag trust, no `:free` suffix trust - the pricing fields alone.
     // A model that is flagged free can still carry per-token pricing behind the
     // wallet gate; only a zero on both sides keeps the route in the catalogue.
-    is_free: (entry: any) =>
-      Number(entry?.pricing?.input_per_million ?? 0) === 0 &&
-      Number(entry?.pricing?.output_per_million ?? 0) === 0,
+    is_free: is_zero_cost_model,
     adaptRequest: cheapinference_reasoning_history_adapter,
     retryOn400: cheapinference_summary_retry_adapter,
   },
@@ -173,9 +200,7 @@ export const DISCOVERED_SOURCES: readonly SourceDefinition[] = [
     priority: 2,
     // Truly zero-cost only: input and output per token must both be zero. No
     // isFree flag trust, no `:free` suffix trust.
-    is_free: (entry: any) =>
-      Number(entry?.pricing?.input_per_million ?? 0) === 0 &&
-      Number(entry?.pricing?.output_per_million ?? 0) === 0,
+    is_free: is_zero_cost_model,
   },
   {
     key: "nous",
@@ -188,9 +213,7 @@ export const DISCOVERED_SOURCES: readonly SourceDefinition[] = [
     priority: 3,
     // Truly zero-cost only: input and output per token must both be zero. No
     // `:free` suffix trust - the pricing fields alone.
-    is_free: (entry: any) =>
-      Number(entry?.pricing?.input_per_million ?? 0) === 0 &&
-      Number(entry?.pricing?.output_per_million ?? 0) === 0,
+    is_free: is_zero_cost_model,
   },
 ]
 
