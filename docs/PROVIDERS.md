@@ -142,12 +142,13 @@ cheapinference:400 {"error":{"type":"invalid_request_error","code":"request_reje
 
 - **Base URL:** `https://open.bigmodel.cn/api/paas/v4`
 - **Access:** keyed. `…`
-- **Catalogue:** 13 models, no context_length field, so routes are static.
+- **Catalogue:** 13 models, no context_length field, and the free models are absent from the list, so routes are static.
 - **Quota:** free models (GLM-4.5-Flash, GLM-4.7-Flash, GLM-4.6V-Flash) at $0. Paid models drain balance.
 - **Free models as static candidates:**
   | Model id | Context | Output cap |
   |---|---|---|
   | `glm-4.7-flash` | 200,000 | 65,536 |
+  | `glm-4.5-flash` | 128,000 | 65,536 |
 
 ## Vireonix
 
