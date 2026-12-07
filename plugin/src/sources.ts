@@ -12,7 +12,9 @@ export const NVIDIA_BASE_URL = "https://integrate.api.nvidia.com/v1"
 export const ZHIPUAI_BASE_URL = "https://open.bigmodel.cn/api/paas/v4"
 
 // The user has explicitly allowed API keys to live in constants.
-// Origin: user-supplied pre-existing key; no public-code source was found.
+// Origin: created in the oneaiapikey.com console on 2026-11-25, after Google
+// sign-in from Kiwi; the key was pasted into OC session
+// ses_e09bb49cfffeRu3osRb9002V2X at seq 10044. Not public code.
 export const ONE_AI_API_KEY = "sk-ZtTyjLQ8PYzTxw62qXvfAnD06TtPYTTVZa6aM1m3eXLapFIB"
 // Origin: izmiradami/hermes-factcheck, worker.js and hermes-factcheck/background/worker.js.
 export const NOUS_API_KEY = "sk-ikf5zd4t1caqhhcum49q1"
