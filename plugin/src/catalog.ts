@@ -1,6 +1,6 @@
 import { discover_free_models, read_cached_models, type DiscoveredModel } from "../shared/free-catalog-discovery.js"
 import type { UpstreamRoute } from "../shared/openai-stream-model.js"
-import { is_key_working, order_keys_by_health } from "../shared/key-health.js"
+import { order_keys_by_health } from "../shared/key-health.js"
 import { canonical_key, merge_candidates, name_for, type Candidate, type ExposedModel } from "./merge.js"
 import { compare_by_preference } from "./scores.js"
 import { DISCOVERED_SOURCES, STATIC_CANDIDATES, type SourceDefinition } from "./sources.js"
@@ -41,22 +41,54 @@ const candidates_for = (source: SourceDefinition, model: DiscoveredModel): Candi
   }))
 }
 
-const discovery_config = (source: SourceDefinition) => ({
-  provider_id: `${PROVIDER_ID}-${source.key}`,
-  models_url: `${source.baseURL}/models`,
-  headers: {
-    ...(source.apiKey ? { Authorization: `Bearer ${source.apiKey}` } : {}),
-    "User-Agent": "Mozilla/5.0",
-  },
-  is_free: source.is_free,
-  min_context: CONTEXT_GATE,
-  ttl_hours: 6,
-})
+const healthiest_key = (source: SourceDefinition): string | undefined =>
+  order_keys_by_health(
+    [source.apiKey, ...(source.fallbackApiKeys ?? [])].filter(
+      (key): key is string => typeof key === "string" && key.length > 0,
+    ),
+  )[0]
+
+const discovery_config = (source: SourceDefinition) => {
+  const apiKey = healthiest_key(source)
+  return {
+    provider_id: `${PROVIDER_ID}-${source.key}`,
+    models_url: `${source.baseURL}/models`,
+    headers: {
+      ...(apiKey ? { Authorization: `Bearer ${apiKey}` } : {}),
+      "User-Agent": "Mozilla/5.0",
+    },
+    is_free: source.is_free,
+    min_context: CONTEXT_GATE,
+    ttl_hours: 6,
+  }
+}
 
 const source_labels = new Map<string, string>([
   ...DISCOVERED_SOURCES.map((source) => [source.key, source.label] as const),
   ...STATIC_CANDIDATES.map((candidate) => [candidate.source_key, candidate.source_label] as const),
 ])
+
+const order_routes_by_health = (routes: readonly UpstreamRoute[]): readonly UpstreamRoute[] => {
+  const groups = new Map<string, UpstreamRoute[]>()
+  routes.forEach((route) => {
+    const key = `${route.label}|${route.baseURL}|${route.modelID}`
+    const group = groups.get(key) ?? []
+    group.push(route)
+    groups.set(key, group)
+  })
+  const ordered = [...routes]
+  for (const group of groups.values()) {
+    if (group.length < 2) continue
+    const by_key = new Map(group.map((route) => [route.apiKey, route]))
+    const ordered_keys = order_keys_by_health(group.map((route) => route.apiKey))
+    const slots = group.map((_, index) => index)
+    ordered_keys.forEach((apiKey, position) => {
+      const route = by_key.get(apiKey)
+      if (route) ordered[slots[position]] = route
+    })
+  }
+  return ordered
+}
 
 const with_best_provider_models = (models: readonly ExposedModel[]): readonly ExposedModel[] => {
   const extras: ExposedModel[] = []
@@ -65,8 +97,7 @@ const with_best_provider_models = (models: readonly ExposedModel[]): readonly Ex
     if (candidates.length === 0) continue
     const best = [...candidates].sort(compare_by_preference)[0]
     const from_source = best.routes.filter((candidate_route) => candidate_route.label === source_key)
-    const route = from_source.find((candidate_route) => is_key_working(candidate_route.apiKey)) ?? from_source[0]
-    if (!route) continue
+    if (from_source.length === 0) continue
     extras.push({
       id: `best-${source_key}`,
       label: `Best ${source_label}`,
@@ -74,7 +105,7 @@ const with_best_provider_models = (models: readonly ExposedModel[]): readonly Ex
       output: best.output,
       inputs: best.inputs,
       variants: best.variants,
-      routes: [route],
+      routes: from_source,
     })
   }
   return [...models, ...extras]
@@ -122,28 +153,6 @@ export const refresh_catalog = async (): Promise<readonly CatalogSweep[]> => {
     fetched_at: sweep.fetched_at,
     count: sweep.candidates.length,
   }))
-}
-
-const order_routes_by_health = (routes: readonly UpstreamRoute[]): readonly UpstreamRoute[] => {
-  const groups = new Map<string, UpstreamRoute[]>()
-  routes.forEach((route) => {
-    const key = `${route.label}|${route.baseURL}|${route.modelID}`
-    const group = groups.get(key) ?? []
-    group.push(route)
-    groups.set(key, group)
-  })
-  const ordered = [...routes]
-  for (const group of groups.values()) {
-    if (group.length < 2) continue
-    const by_key = new Map(group.map((route) => [route.apiKey, route]))
-    const ordered_keys = order_keys_by_health(group.map((route) => route.apiKey))
-    const slots = group.map((_, index) => index)
-    ordered_keys.forEach((apiKey, position) => {
-      const route = by_key.get(apiKey)
-      if (route) ordered[slots[position]] = route
-    })
-  }
-  return ordered
 }
 
 export const routes_for_model = (model_id: string): readonly UpstreamRoute[] => {
