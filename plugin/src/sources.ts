@@ -26,18 +26,18 @@ export const CHEAP_INFERENCE_FALLBACK_KEYS: readonly string[] = [
 ]
 // ci_live_314bca3fa6e3cd0538be8e8c5b6ba70465d7477a982e062b is disabled: insufficient wallet balance.
 
-// Origin: public code, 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.
+// Origin: space-station-os/space_station_os, space_station/space_station/.env.
 export const NVIDIA_API_KEY = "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"
-// Origin: public code, 645bd25a9633f4d741ee63df1c58f6a7.1K343aZI29goWWqh.
+// Origin: 1Reminding/MediChain-LLM-Agent, .env.
 export const ZHIPUAI_API_KEY = "645bd25a9633f4d741ee63df1c58f6a7.1K343aZI29goWWqh"
 export const ZHIPUAI_FALLBACK_KEYS: readonly string[] = [
-  // Origin: public code, 15a9c3704e5286fcd58e96de87dbf4d5.stbWHT2a7lvyMds0.
+  // Origin: WenhaoHe02/knowledge_graph, backend/.env.
   "15a9c3704e5286fcd58e96de87dbf4d5.stbWHT2a7lvyMds0",
-  // Origin: public code, 2fb8ce7647eb491db91be7d8b6650be6.vJ2aSN6frXXn4qlY.
+  // Origin: open-sun/software, setup.sh.
   "2fb8ce7647eb491db91be7d8b6650be6.vJ2aSN6frXXn4qlY",
-  // Origin: public code, b47299711bd194e731ec4323aa64c840.7XxCW8Iag0xXAFFW.
+  // Origin: smallapes/ppio_ocs, start.sh.
   "b47299711bd194e731ec4323aa64c840.7XxCW8Iag0xXAFFW",
-  // Origin: public code, 39e7431665754cc08fe332777f7968e7.ei00hbZ9bAYzSvEW.
+  // Origin: kupor003-code/kuku-aivideo, STAGE2_COMPLETE.md.
   "39e7431665754cc08fe332777f7968e7.ei00hbZ9bAYzSvEW",
 ]
 export const NOUS_FALLBACK_KEYS: readonly string[] = [
