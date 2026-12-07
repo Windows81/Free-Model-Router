@@ -11,16 +11,16 @@ export type QualityNote = {
 }
 
 const QUALITY_NOTES: Record<string, QualityNote> = {
-  "qwen-3.6-plus": { score: 50, ttft_seconds: 3.12 },
+  "qwen-3.6-plus": { score: 52, ttft_seconds: 45.66 },
   "hy4-flash": { score: 34.6, ttft_seconds: 2.88 },
   "glm-4.7-flash": { score: 30, ttft_seconds: 2.18 },
   "deepseek-v4.1-flash-1017": { score: 32.4, ttft_seconds: 1.11 },
   "ernie-5.5-flash-preview": { score: 31.3, ttft_seconds: null },
-  "minimax-m3.1-flash": { score: 42, ttft_seconds: 1.04 },
+  "minimax-m3.1-flash": { score: 29, ttft_seconds: 56.66 },
   beam: { score: 17.7, ttft_seconds: 0.69 },
   "step-3.7-flash": { score: 42.6, ttft_seconds: 10.46 },
   "solar-mini4": { score: 13.7, ttft_seconds: 2.73 },
-  "nemotron-3.5-super-vl": { score: 26, ttft_seconds: null },
+  "nemotron-3.5-super-vl": { score: 14, ttft_seconds: null },
   "nemotron-3-ultra-550b-a55b": { score: 12, ttft_seconds: null },
   "nemotron-3.5-lightning": { score: 6, ttft_seconds: null },
 }
