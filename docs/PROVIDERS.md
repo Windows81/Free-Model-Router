@@ -17,7 +17,6 @@ Verified 29 November 2026 unless the row says otherwise.
 | 6 | Vireonix | keyless | none published | 20M input + 200K output/hour/IP | static |
 | 7 | NVIDIA NIM | keyed | none published | rate-limited, 40 RPM across all models | static |
 | 8 | ZhipuAI | keyed | none published | not stated | static |
-| 9 | DashScope | keyed | none published | not stated | static |
 
 "Discovered" means the provider publishes a `/models` list and the plugin rebuilds the list every six hours. "Static" means the provider has no usable catalogue, so the route is written by hand in `src/sources.ts`.
 
@@ -150,17 +149,6 @@ cheapinference:400 {"error":{"type":"invalid_request_error","code":"request_reje
   |---|---|---|
   | `glm-4.7-flash` | 200,000 | 65,536 |
 
-## DashScope
-
-- **Base URL:** `https://dashscope.aliyuncs.com/compatible-mode/v1`
-- **Access:** keyed. `sk-…`
-- **Catalogue:** 195 models, no context_length field, so routes are static.
-- **Quota:** 70M signup tokens for new users, no credit card.
-- **Free models as static candidates:**
-  | Model id | Context | Output cap |
-  |---|---|---|
-  | `qwen3.6-plus` | 1,048,576 | 65,536 |
-
 ## Vireonix
 
 - **Base URL:** `https://vireonix.ai/v1`
@@ -181,6 +169,7 @@ cheapinference:400 {"error":{"type":"invalid_request_error","code":"request_reje
 | Qiniu Conatus | 100M/day after real-name verification; campaign ended 30 Nov 2026 | 29 Nov 2026 |
 | devseek | no daily cap, but prompts are stored and sold de-identified | 29 Nov 2026 |
 | APInex | 25M/day after a 5 USD top-up | 29 Nov 2026 |
+| DashScope | Qwen 3.6 Plus bills $0.50/$3.00 per 1M tokens after the 70M signup grant; drains balance | 7 Dec 2026 |
 
 ## Keys and their provenance
 
@@ -197,6 +186,5 @@ cheapinference:400 {"error":{"type":"invalid_request_error","code":"request_reje
 | ZhipuAI | `2fb8ce7647eb491db91be7d8b6650be6.vJ2aSN6frXXn4qlY` | public code search | 7 Dec 2026, generation returned OK |
 | ZhipuAI | `b47299711bd194e731ec4323aa64c840.7XxCW8Iag0xXAFFW` | public code search | 7 Dec 2026, generation returned OK |
 | ZhipuAI | `39e7431665754cc08fe332777f7968e7.ei00hbZ9bAYzSvEW` | public code search | 7 Dec 2026, generation returned OK |
-| DashScope | `sk-3c1ad01f2b88497e9c64c4445f48f437` | public code search | 7 Dec 2026, `GET /v1/models` → 200, 195 models |
 
 The method for finding a key from scratch is in [`KEY-SOURCING.md`](KEY-SOURCING.md). The short form: search GitHub for the provider's key prefix, capture the repository and file, then validate with a read-only `GET /models`.

@@ -10,7 +10,6 @@ export const ONE_AI_BASE_URL = "https://api.oneaiapikey.com/v1"
 export const VIREONIX_BASE_URL = "https://vireonix.ai/v1"
 export const NVIDIA_BASE_URL = "https://integrate.api.nvidia.com/v1"
 export const ZHIPUAI_BASE_URL = "https://open.bigmodel.cn/api/paas/v4"
-export const DASHSCOPE_BASE_URL = "https://dashscope.aliyuncs.com/compatible-mode/v1"
 
 // The user has explicitly allowed API keys to live in constants.
 // Origin: user-supplied pre-existing key; no public-code source was found.
@@ -41,8 +40,6 @@ export const ZHIPUAI_FALLBACK_KEYS: readonly string[] = [
   // Origin: public code, 39e7431665754cc08fe332777f7968e7.ei00hbZ9bAYzSvEW.
   "39e7431665754cc08fe332777f7968e7.ei00hbZ9bAYzSvEW",
 ]
-// Origin: public code, sk-3c1ad01f2b88497e9c64c4445f48f437.
-export const DASHSCOPE_API_KEY = "sk-3c1ad01f2b88497e9c64c4445f48f437"
 export const NOUS_FALLBACK_KEYS: readonly string[] = [
   // Origin: Sarahhhh071002/spaceAngel, app/L0/_all/mod/_core/onscreen_agent/config.js#L66.
   "sk-nous-Bdwpu6PSCVGHZZwLYwUIpVgrY5gGpYZl",
@@ -405,18 +402,5 @@ export const STATIC_CANDIDATES: readonly Candidate[] = [
     inputs: ["text"],
     name: "GLM 4.7 Flash",
     canonical: "glm-4.7-flash",
-  },
-  {
-    source_key: "dashscope",
-    source_label: "DashScope",
-    priority: 9,
-    upstream_id: "qwen3.6-plus",
-    baseURL: DASHSCOPE_BASE_URL,
-    apiKey: DASHSCOPE_API_KEY,
-    context: 1_048_576,
-    output: 65_536,
-    inputs: ["text"],
-    name: "Qwen 3.6 Plus",
-    canonical: "qwen-3.6-plus",
   },
 ]

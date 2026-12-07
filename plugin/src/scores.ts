@@ -11,7 +11,6 @@ export type QualityNote = {
 }
 
 const QUALITY_NOTES: Record<string, QualityNote> = {
-  "qwen-3.6-plus": { score: 52, ttft_seconds: 45.66 },
   "hy4-flash": { score: 34.6, ttft_seconds: 2.88 },
   "glm-4.7-flash": { score: 30, ttft_seconds: 2.18 },
   "deepseek-v4.1-flash-1017": { score: 32.4, ttft_seconds: 1.11 },
