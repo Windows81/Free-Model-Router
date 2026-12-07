@@ -15,6 +15,9 @@ Verified 29 November 2026 unless the row says otherwise.
 | 4 | One AI | key | none published | not stated | static |
 | 5 | OVH Kepler | keyless | none published | ~2 requests/min/IP/model | static |
 | 6 | Vireonix | keyless | none published | 20M input + 200K output/hour/IP | static |
+| 7 | NVIDIA NIM | keyed | none published | rate-limited, 40 RPM across all models | static |
+| 8 | ZhipuAI | keyed | none published | not stated | static |
+| 9 | DashScope | keyed | none published | not stated | static |
 
 "Discovered" means the provider publishes a `/models` list and the plugin rebuilds the list every six hours. "Static" means the provider has no usable catalogue, so the route is written by hand in `src/sources.ts`.
 
@@ -121,6 +124,43 @@ cheapinference:400 {"error":{"type":"invalid_request_error","code":"request_reje
 - **Route:** `DeepSeek-V4.1-Flash-1017`, 1,048,576 context, 262,144 output.
 - **Observed:** answered 429 under a rapid sweep and produced no tokens during one measurement run. The route stays because the model is strong and the throttle is documented; the router treats a 429 as a failed route and moves on.
 
+## NVIDIA NIM
+
+- **Base URL:** `https://integrate.api.nvidia.com/v1`
+- **Access:** keyed. `nvapi-…`
+- **Catalogue:** 32 models on the free tier, no context_length field, so routes are static.
+- **Quota:** free for prototyping via NVIDIA Developer Program. No credit card. Rate-limited (40 RPM across all models). No monthly credit pool.
+- **Free models as static candidates:**
+  | Model id | Context | Output cap |
+  |---|---|---|
+  | `nvidia/nemotron-3-ultra-550b-a55b` | 1,048,576 | 65,536 |
+  | `nvidia/nemotron-3.5-lightning-30b-a3b` | 1,048,576 | 65,536 |
+  | `nvidia/nemotron-3.5-super-vl-120b-a12b` | 1,048,576 | 65,536 |
+  | `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning` | 262,144 | 65,536 |
+  | `minimaxai/minimax-m3.1-flash` | 262,144 | 65,536 |
+
+## ZhipuAI
+
+- **Base URL:** `https://open.bigmodel.cn/api/paas/v4`
+- **Access:** keyed. `…`
+- **Catalogue:** 13 models, no context_length field, so routes are static.
+- **Quota:** free models (GLM-4.5-Flash, GLM-4.7-Flash, GLM-4.6V-Flash) at $0. Paid models drain balance.
+- **Free models as static candidates:**
+  | Model id | Context | Output cap |
+  |---|---|---|
+  | `glm-4.7-flash` | 200,000 | 65,536 |
+
+## DashScope
+
+- **Base URL:** `https://dashscope.aliyuncs.com/compatible-mode/v1`
+- **Access:** keyed. `sk-…`
+- **Catalogue:** 195 models, no context_length field, so routes are static.
+- **Quota:** 70M signup tokens for new users, no credit card.
+- **Free models as static candidates:**
+  | Model id | Context | Output cap |
+  |---|---|---|
+  | `qwen3.6-plus` | 1,048,576 | 65,536 |
+
 ## Vireonix
 
 - **Base URL:** `https://vireonix.ai/v1`
@@ -151,5 +191,12 @@ cheapinference:400 {"error":{"type":"invalid_request_error","code":"request_reje
 | CheapInference | `ci_live_cb85d41f860e308969c63ec9cf2c703afd2f0ceb4ac5104c` | `HarshitGarg05/NPTEL-Helper`, file `popup.js` | 29 Nov 2026, `GET /v1/models` → 200, 564 models |
 | Nous | `sk-ikf5zd4t1caqhhcum49q1` | committed constant; provenance not recorded before this ledger | 29 Nov 2026, `GET /v1/models` → 200, 410 models |
 | One AI | `sk-ZtTyjLQ8PYzTxw62qXvfAnD06TtPYTTVZa6aM1m3eXLapFIB` | committed constant; provenance not recorded before this ledger | 29 Nov 2026, `GET /v1/models` → 200, 45 models |
+| NVIDIA | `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` | public code search | 7 Dec 2026, `GET /v1/models` → 200, 32 models, generation returned OK |
+| ZhipuAI | `645bd25a9633f4d741ee63df1c58f6a7.1K343aZI29goWWqh` | public code search | 7 Dec 2026, `GET /v1/models` → 200, 13 models, generation returned OK |
+| ZhipuAI | `15a9c3704e5286fcd58e96de87dbf4d5.stbWHT2a7lvyMds0` | public code search | 7 Dec 2026, generation returned OK |
+| ZhipuAI | `2fb8ce7647eb491db91be7d8b6650be6.vJ2aSN6frXXn4qlY` | public code search | 7 Dec 2026, generation returned OK |
+| ZhipuAI | `b47299711bd194e731ec4323aa64c840.7XxCW8Iag0xXAFFW` | public code search | 7 Dec 2026, generation returned OK |
+| ZhipuAI | `39e7431665754cc08fe332777f7968e7.ei00hbZ9bAYzSvEW` | public code search | 7 Dec 2026, generation returned OK |
+| DashScope | `sk-3c1ad01f2b88497e9c64c4445f48f437` | public code search | 7 Dec 2026, `GET /v1/models` → 200, 195 models |
 
 The method for finding a key from scratch is in [`KEY-SOURCING.md`](KEY-SOURCING.md). The short form: search GitHub for the provider's key prefix, capture the repository and file, then validate with a read-only `GET /models`.

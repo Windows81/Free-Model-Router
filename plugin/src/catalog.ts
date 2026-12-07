@@ -1,11 +1,11 @@
-import { discover_free_models, read_cached_models, type DiscoveredModel } from "../../shared/free-catalog-discovery.js"
-import type { UpstreamRoute } from "../../shared/openai-stream-model.js"
-import { is_key_working, order_keys_by_health } from "../../shared/key-health.js"
+import { discover_free_models, read_cached_models, type DiscoveredModel } from "../shared/free-catalog-discovery.js"
+import type { UpstreamRoute } from "../shared/openai-stream-model.js"
+import { is_key_working, order_keys_by_health } from "../shared/key-health.js"
 import { canonical_key, merge_candidates, name_for, type Candidate, type ExposedModel } from "./merge.js"
 import { compare_by_preference } from "./scores.js"
 import { DISCOVERED_SOURCES, STATIC_CANDIDATES, type SourceDefinition } from "./sources.js"
 
-export type { UpstreamRoute } from "../../shared/openai-stream-model.js"
+export type { UpstreamRoute } from "../shared/openai-stream-model.js"
 export type { ExposedModel } from "./merge.js"
 
 export const PROVIDER_ID = "freemodels"

@@ -1,4 +1,4 @@
-import type { RequestAdapter, UpstreamRoute } from "../../shared/openai-stream-model.js"
+import type { RequestAdapter, UpstreamRoute } from "../shared/openai-stream-model.js"
 
 /** One upstream's claim on a model, before duplicates are folded together. */
 export type Candidate = {

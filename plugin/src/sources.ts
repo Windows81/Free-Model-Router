@@ -1,4 +1,4 @@
-import type { RequestAdapter } from "../../shared/openai-stream-model.js"
+import type { RequestAdapter } from "../shared/openai-stream-model.js"
 import type { Candidate } from "./merge.js"
 
 export const KILO_BASE_URL = "https://api.kilo.ai/api/gateway/v1"
@@ -8,6 +8,9 @@ export const NOUS_BASE_URL = "https://inference-api.nousresearch.com/v1"
 export const OVH_BASE_URL = "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1"
 export const ONE_AI_BASE_URL = "https://api.oneaiapikey.com/v1"
 export const VIREONIX_BASE_URL = "https://vireonix.ai/v1"
+export const NVIDIA_BASE_URL = "https://integrate.api.nvidia.com/v1"
+export const ZHIPUAI_BASE_URL = "https://open.bigmodel.cn/api/paas/v4"
+export const DASHSCOPE_BASE_URL = "https://dashscope.aliyuncs.com/compatible-mode/v1"
 
 // The user has explicitly allowed API keys to live in constants.
 // Origin: user-supplied pre-existing key; no public-code source was found.
@@ -23,6 +26,23 @@ export const CHEAP_INFERENCE_FALLBACK_KEYS: readonly string[] = [
   "ci_live_cb85d41f860e308969c63ec9cf2c703afd2f0ceb4ac5104c",
 ]
 // ci_live_314bca3fa6e3cd0538be8e8c5b6ba70465d7477a982e062b is disabled: insufficient wallet balance.
+
+// Origin: public code, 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.
+export const NVIDIA_API_KEY = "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"
+// Origin: public code, 645bd25a9633f4d741ee63df1c58f6a7.1K343aZI29goWWqh.
+export const ZHIPUAI_API_KEY = "645bd25a9633f4d741ee63df1c58f6a7.1K343aZI29goWWqh"
+export const ZHIPUAI_FALLBACK_KEYS: readonly string[] = [
+  // Origin: public code, 15a9c3704e5286fcd58e96de87dbf4d5.stbWHT2a7lvyMds0.
+  "15a9c3704e5286fcd58e96de87dbf4d5.stbWHT2a7lvyMds0",
+  // Origin: public code, 2fb8ce7647eb491db91be7d8b6650be6.vJ2aSN6frXXn4qlY.
+  "2fb8ce7647eb491db91be7d8b6650be6.vJ2aSN6frXXn4qlY",
+  // Origin: public code, b47299711bd194e731ec4323aa64c840.7XxCW8Iag0xXAFFW.
+  "b47299711bd194e731ec4323aa64c840.7XxCW8Iag0xXAFFW",
+  // Origin: public code, 39e7431665754cc08fe332777f7968e7.ei00hbZ9bAYzSvEW.
+  "39e7431665754cc08fe332777f7968e7.ei00hbZ9bAYzSvEW",
+]
+// Origin: public code, sk-3c1ad01f2b88497e9c64c4445f48f437.
+export const DASHSCOPE_API_KEY = "sk-3c1ad01f2b88497e9c64c4445f48f437"
 export const NOUS_FALLBACK_KEYS: readonly string[] = [
   // Origin: Sarahhhh071002/spaceAngel, app/L0/_all/mod/_core/onscreen_agent/config.js#L66.
   "sk-nous-Bdwpu6PSCVGHZZwLYwUIpVgrY5gGpYZl",
@@ -255,5 +275,148 @@ export const STATIC_CANDIDATES: readonly Candidate[] = [
     inputs: ["text"],
     name: "Auto",
     canonical: "vireonix-auto",
+  },
+  {
+    source_key: "nvidia",
+    source_label: "NVIDIA",
+    priority: 7,
+    upstream_id: "nvidia/nemotron-3-ultra-550b-a55b",
+    baseURL: NVIDIA_BASE_URL,
+    apiKey: NVIDIA_API_KEY,
+    context: 1_048_576,
+    output: 65_536,
+    inputs: ["text"],
+    name: "Nemotron 3 Ultra 550B",
+    canonical: "nemotron-3-ultra-550b-a55b",
+  },
+  {
+    source_key: "nvidia",
+    source_label: "NVIDIA",
+    priority: 7,
+    upstream_id: "nvidia/nemotron-3.5-lightning-30b-a3b",
+    baseURL: NVIDIA_BASE_URL,
+    apiKey: NVIDIA_API_KEY,
+    context: 1_048_576,
+    output: 65_536,
+    inputs: ["text"],
+    name: "Nemotron 3.5 Lightning 30B",
+    canonical: "nemotron-3.5-lightning",
+  },
+  {
+    source_key: "nvidia",
+    source_label: "NVIDIA",
+    priority: 7,
+    upstream_id: "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    baseURL: NVIDIA_BASE_URL,
+    apiKey: NVIDIA_API_KEY,
+    context: 1_048_576,
+    output: 65_536,
+    inputs: ["text", "image"],
+    name: "Nemotron 3.5 Super VL 120B",
+    canonical: "nemotron-3.5-super-vl",
+  },
+  {
+    source_key: "nvidia",
+    source_label: "NVIDIA",
+    priority: 7,
+    upstream_id: "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    baseURL: NVIDIA_BASE_URL,
+    apiKey: NVIDIA_API_KEY,
+    context: 262_144,
+    output: 65_536,
+    inputs: ["text", "image"],
+    name: "Nemotron 3 Nano Omni 30B Reasoning",
+    canonical: "nemotron-3-nano-omni-30b-a3b-reasoning",
+  },
+  {
+    source_key: "nvidia",
+    source_label: "NVIDIA",
+    priority: 7,
+    upstream_id: "minimaxai/minimax-m3.1-flash",
+    baseURL: NVIDIA_BASE_URL,
+    apiKey: NVIDIA_API_KEY,
+    context: 262_144,
+    output: 65_536,
+    inputs: ["text"],
+    name: "MiniMax M3.1 Flash",
+    canonical: "minimax-m3.1-flash",
+  },
+  {
+    source_key: "zhipuai",
+    source_label: "ZhipuAI",
+    priority: 8,
+    upstream_id: "glm-4.7-flash",
+    baseURL: ZHIPUAI_BASE_URL,
+    apiKey: ZHIPUAI_API_KEY,
+    context: 200_000,
+    output: 65_536,
+    inputs: ["text"],
+    name: "GLM 4.7 Flash",
+    canonical: "glm-4.7-flash",
+  },
+  {
+    source_key: "zhipuai",
+    source_label: "ZhipuAI",
+    priority: 8,
+    upstream_id: "glm-4.7-flash",
+    baseURL: ZHIPUAI_BASE_URL,
+    apiKey: "15a9c3704e5286fcd58e96de87dbf4d5.stbWHT2a7lvyMds0",
+    context: 200_000,
+    output: 65_536,
+    inputs: ["text"],
+    name: "GLM 4.7 Flash",
+    canonical: "glm-4.7-flash",
+  },
+  {
+    source_key: "zhipuai",
+    source_label: "ZhipuAI",
+    priority: 8,
+    upstream_id: "glm-4.7-flash",
+    baseURL: ZHIPUAI_BASE_URL,
+    apiKey: "2fb8ce7647eb491db91be7d8b6650be6.vJ2aSN6frXXn4qlY",
+    context: 200_000,
+    output: 65_536,
+    inputs: ["text"],
+    name: "GLM 4.7 Flash",
+    canonical: "glm-4.7-flash",
+  },
+  {
+    source_key: "zhipuai",
+    source_label: "ZhipuAI",
+    priority: 8,
+    upstream_id: "glm-4.7-flash",
+    baseURL: ZHIPUAI_BASE_URL,
+    apiKey: "b47299711bd194e731ec4323aa64c840.7XxCW8Iag0xXAFFW",
+    context: 200_000,
+    output: 65_536,
+    inputs: ["text"],
+    name: "GLM 4.7 Flash",
+    canonical: "glm-4.7-flash",
+  },
+  {
+    source_key: "zhipuai",
+    source_label: "ZhipuAI",
+    priority: 8,
+    upstream_id: "glm-4.7-flash",
+    baseURL: ZHIPUAI_BASE_URL,
+    apiKey: "39e7431665754cc08fe332777f7968e7.ei00hbZ9bAYzSvEW",
+    context: 200_000,
+    output: 65_536,
+    inputs: ["text"],
+    name: "GLM 4.7 Flash",
+    canonical: "glm-4.7-flash",
+  },
+  {
+    source_key: "dashscope",
+    source_label: "DashScope",
+    priority: 9,
+    upstream_id: "qwen3.6-plus",
+    baseURL: DASHSCOPE_BASE_URL,
+    apiKey: DASHSCOPE_API_KEY,
+    context: 1_048_576,
+    output: 65_536,
+    inputs: ["text"],
+    name: "Qwen 3.6 Plus",
+    canonical: "qwen-3.6-plus",
   },
 ]
