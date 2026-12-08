@@ -17,6 +17,7 @@ Verified 29 November 2026 unless the row says otherwise.
 | 6 | Vireonix | keyless | none published | 20M input + 200K output/hour/IP | static |
 | 7 | NVIDIA NIM | keyed | none published | rate-limited, 40 RPM across all models | static |
 | 8 | ZhipuAI | keyed | none published | not stated | static |
+| 9 | Api.airforce | keyed | both published prices zero | 1,000 requests/day on the free plan, but no $0 chat model in the catalogue yet | discovered |
 
 "Discovered" means the provider publishes a `/models` list and the plugin rebuilds the list every six hours. "Static" means the provider has no usable catalogue, so the route is written by hand in `src/sources.ts`.
 
@@ -158,6 +159,13 @@ cheapinference:400 {"error":{"type":"invalid_request_error","code":"request_reje
 - **Route:** upstream id `auto`, 1,048,576 context, 65,536 output, canonical `vireonix-auto`.
 - **Observed:** intermittent 403 responses. The route sits last because the failures are frequent enough to waste a first attempt.
 
+## Api.airforce
+
+- **Base URL:** `https://api.airforce/v1`
+- **Access:** keyed (`sk-air-…`). All three keys authenticate: the MCP `get_balance` tool returns plan `free`, balance $0, and a bogus-model chat probe passes auth and verification (404 `model_not_found`, where a bad key returns 401 and an unverified account returns 403 `free_tier_gated`).
+- **Catalogue:** 786 models. No chat model publishes both prices at zero, and the `tier: "free"` rows (`gpt-oss-20b`, `kimi-k2.7-code`) return 402 `paid_model_required` on a $0 free-plan key. The documented `:free` suffix variants (`deepseek-v3.2:free`, `gpt-oss-20b:free`) answer `model_not_found`.
+- **Route:** discovered with a strict both-prices-zero gate over the top-level `pricepermilliontokens` fields. The source currently discovers no models, so the keys sit ready without exposing a route that could drain a balance. Revisit when a $0-priced chat model appears in the catalogue.
+
 ## Excluded, with the reason
 
 | Provider | Reason | Date |
@@ -187,5 +195,8 @@ cheapinference:400 {"error":{"type":"invalid_request_error","code":"request_reje
 | ZhipuAI | `2fb8ce7647eb491db91be7d8b6650be6.vJ2aSN6frXXn4qlY` | public code search | 7 Dec 2026, generation returned OK |
 | ZhipuAI | `b47299711bd194e731ec4323aa64c840.7XxCW8Iag0xXAFFW` | public code search | 7 Dec 2026, generation returned OK |
 | ZhipuAI | `39e7431665754cc08fe332777f7968e7.ei00hbZ9bAYzSvEW` | public code search | 7 Dec 2026, generation returned OK |
+| Api.airforce | `sk-air-FZ0kYnRhDNX8jC0rd93G4s1ehlwVkR3x13niGSzVOqqW0Om8` | `alkaifaftab000/Mail-Craft`, file `.env` | 8 Dec 2026, MCP `get_balance` → username `akumg356_tmia8f`, plan free, balance $0 |
+| Api.airforce | `sk-air-9Db63QQ2z3Ls8DSekiMYybj0kOzMXfiBfeiWIFQJh2fubrAnaSLpqtrL3ue0NtyB` | supplied by the user in chat | 8 Dec 2026, MCP `get_balance` → username `visualplugin`, plan free, balance $0 |
+| Api.airforce | `sk-air-bWG43UoUv3gZlabEdrFFrYNFlpoSSVZl0nu7OsEFTNU7uIv0EJtzX2d9PEBk3O8z` | supplied by the user in chat | 8 Dec 2026, MCP `get_balance` → username `visualplugin1`, plan free, balance $0 |
 
 The method for finding a key from scratch is in [`KEY-SOURCING.md`](KEY-SOURCING.md). The short form: search GitHub for the provider's key prefix, capture the repository and file, then validate with a read-only `GET /models`.

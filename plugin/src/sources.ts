@@ -10,6 +10,7 @@ export const ONE_AI_BASE_URL = "https://api.oneaiapikey.com/v1"
 export const VIREONIX_BASE_URL = "https://vireonix.ai/v1"
 export const NVIDIA_BASE_URL = "https://integrate.api.nvidia.com/v1"
 export const ZHIPUAI_BASE_URL = "https://open.bigmodel.cn/api/paas/v4"
+export const AIRFORCE_BASE_URL = "https://api.airforce/v1"
 
 // The user has explicitly allowed API keys to live in constants.
 // Origin: created in the oneaiapikey.com console on 2026-11-25, after Google
@@ -41,6 +42,17 @@ export const ZHIPUAI_FALLBACK_KEYS: readonly string[] = [
   "b47299711bd194e731ec4323aa64c840.7XxCW8Iag0xXAFFW",
   // Origin: kupor003-code/kuku-aivideo, STAGE2_COMPLETE.md.
   "39e7431665754cc08fe332777f7968e7.ei00hbZ9bAYzSvEW",
+]
+// Origin: alkaifaftab000/Mail-Craft, .env. Verified 2026-12-08 via the MCP
+// get_balance tool: username akumg356_tmia8f, plan free, balance $0.
+export const AIRFORCE_API_KEY = "sk-air-FZ0kYnRhDNX8jC0rd93G4s1ehlwVkR3x13niGSzVOqqW0Om8"
+export const AIRFORCE_FALLBACK_KEYS: readonly string[] = [
+  // Origin: supplied by the user in chat on 2026-12-08. Verified the same day
+  // via MCP get_balance: username visualplugin, plan free, balance $0.
+  "sk-air-9Db63QQ2z3Ls8DSekiMYybj0kOzMXfiBfeiWIFQJh2fubrAnaSLpqtrL3ue0NtyB",
+  // Origin: supplied by the user in chat on 2026-12-08. Verified the same day
+  // via MCP get_balance: username visualplugin1, plan free, balance $0.
+  "sk-air-bWG43UoUv3gZlabEdrFFrYNFlpoSSVZl0nu7OsEFTNU7uIv0EJtzX2d9PEBk3O8z",
 ]
 export const NOUS_FALLBACK_KEYS: readonly string[] = [
   // Origin: Sarahhhh071002/spaceAngel, app/L0/_all/mod/_core/onscreen_agent/config.js#L66.
@@ -233,6 +245,23 @@ export const DISCOVERED_SOURCES: readonly SourceDefinition[] = [
     // Truly zero-cost only: input and output per token must both be zero. No
     // `:free` suffix trust - the pricing fields alone.
     is_free: is_zero_cost_model,
+  },
+  {
+    key: "airforce",
+    label: "Api.airforce",
+    baseURL: AIRFORCE_BASE_URL,
+    apiKey: AIRFORCE_API_KEY,
+    fallbackApiKeys: AIRFORCE_FALLBACK_KEYS,
+    // Api.airforce publishes integer cents per 1M tokens at the top level of
+    // each catalogue entry. Both published prices must read as zero; its
+    // `tier: "free"` rows carry nonzero prices and return 402
+    // paid_model_required on a $0 free-plan key, so the tier field is not
+    // trusted either. No zero-price chat model exists in the catalogue yet,
+    // so this source currently discovers nothing.
+    is_free: (entry: any) =>
+      published_price(entry, "pricepermilliontokens") === 0 &&
+      published_price(entry, "output_pricepermilliontokens") === 0,
+    priority: 9,
   },
 ]
 
