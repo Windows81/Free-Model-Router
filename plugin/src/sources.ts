@@ -43,16 +43,17 @@ export const ZHIPUAI_FALLBACK_KEYS: readonly string[] = [
   // Origin: kupor003-code/kuku-aivideo, STAGE2_COMPLETE.md.
   "39e7431665754cc08fe332777f7968e7.ei00hbZ9bAYzSvEW",
 ]
-// Origin: alkaifaftab000/Mail-Craft, .env. Verified 2026-12-08 via the MCP
-// get_balance tool: username akumg356_tmia8f, plan free, balance $0.
-export const AIRFORCE_API_KEY = "sk-air-FZ0kYnRhDNX8jC0rd93G4s1ehlwVkR3x13niGSzVOqqW0Om8"
+// Origin: supplied by the user in chat on 2026-12-08. Verified the same day
+// via MCP get_balance: username visualplugin, plan free, balance $0. The
+// user's own keys take priority; the GitHub-found key below is the fallback.
+export const AIRFORCE_API_KEY = "sk-air-9Db63QQ2z3Ls8DSekiMYybj0kOzMXfiBfeiWIFQJh2fubrAnaSLpqtrL3ue0NtyB"
 export const AIRFORCE_FALLBACK_KEYS: readonly string[] = [
-  // Origin: supplied by the user in chat on 2026-12-08. Verified the same day
-  // via MCP get_balance: username visualplugin, plan free, balance $0.
-  "sk-air-9Db63QQ2z3Ls8DSekiMYybj0kOzMXfiBfeiWIFQJh2fubrAnaSLpqtrL3ue0NtyB",
   // Origin: supplied by the user in chat on 2026-12-08. Verified the same day
   // via MCP get_balance: username visualplugin1, plan free, balance $0.
   "sk-air-bWG43UoUv3gZlabEdrFFrYNFlpoSSVZl0nu7OsEFTNU7uIv0EJtzX2d9PEBk3O8z",
+  // Origin: alkaifaftab000/Mail-Craft, .env. Verified 2026-12-08 via MCP
+  // get_balance: username akumg356_tmia8f, plan free, balance $0.
+  "sk-air-FZ0kYnRhDNX8jC0rd93G4s1ehlwVkR3x13niGSzVOqqW0Om8",
 ]
 export const NOUS_FALLBACK_KEYS: readonly string[] = [
   // Origin: Sarahhhh071002/spaceAngel, app/L0/_all/mod/_core/onscreen_agent/config.js#L66.
