@@ -3,7 +3,20 @@ import type { UpstreamRoute } from "../shared/openai-stream-model.js"
 import { order_keys_by_health } from "../shared/key-health.js"
 import { canonical_key, merge_candidates, name_for, type Candidate, type ExposedModel } from "./merge.js"
 import { compare_by_preference } from "./scores.js"
-import { DISCOVERED_SOURCES, STATIC_CANDIDATES, type SourceDefinition } from "./sources.js"
+import { DISCOVERED_SOURCES, STATIC_CANDIDATES } from "./sources.js"
+// Plain JS sources carry no type exports; define the shape here.
+type SourceDefinition = {
+  key: string
+  label: string
+  baseURL: string
+  apiKey?: string
+  fallbackApiKeys?: readonly string[]
+  extraBody?: Readonly<Record<string, unknown>>
+  adaptRequest?: (body: any) => any
+  retryOn400?: (body: any) => any
+  is_free: (entry: any) => boolean
+  priority: number
+}
 
 export type { UpstreamRoute } from "../shared/openai-stream-model.js"
 export type { ExposedModel } from "./merge.js"

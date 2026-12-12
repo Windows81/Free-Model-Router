@@ -1,0 +1,118 @@
+{
+  "cheapinference": {
+    "keys": [
+      {
+        "value": "ci_live_f2699e54ac59895398e90ff231f9f9cb2541c1829b73567c",
+        "provenance": "QingYunA/picpocket, src/utils/__tests__/sanitize.test.ts#L23."
+      },
+      {
+        "value": "ci_live_374cf2c95090b475cf5747cfd2bd17655e0ff2b4307ade3f",
+        "provenance": "disshashwatbakare-spec/PhishShield, cheaper-inference-phishing-project.txt#L1."
+      },
+      {
+        "value": "ci_live_cb85d41f860e308969c63ec9cf2c703afd2f0ceb4ac5104c",
+        "provenance": "HarshitGarg05/NPTEL-Helper, popup.js#L3."
+      }
+    ]
+  },
+  "nous": {
+    "keys": [
+      {
+        "value": "sk-ikf5zd4t1caqhhcum49q1",
+        "provenance": "izmiradami/hermes-factcheck, worker.js and hermes-factcheck/background/worker.js."
+      },
+      {
+        "value": "sk-nous-Bdwpu6PSCVGHZZwLYwUIpVgrY5gGpYZl",
+        "provenance": "Sarahhhh071002/spaceAngel, app/L0/_all/mod/_core/onscreen_agent/config.js#L66."
+      },
+      {
+        "value": "sk-nous-DXuYhAN0EECISfov3ttdsIMEcllgKbCe",
+        "provenance": "Sadullayev-Javohir/portfolio, .env.example#L8."
+      },
+      {
+        "value": "sk-nous-kN38pzJxkOQP8JTQ9hMsASXw3YrRSC4C",
+        "provenance": "lokibeinblodsson-ctrl/lokis-mischief, docker-compose.discord-bots.yml.bak-20260904-145138#L71."
+      },
+      {
+        "value": "sk-nous-eXebhPJ2ERqk6APXjZ6zisx6Ji36oIKf",
+        "provenance": "same file, #L130."
+      },
+      {
+        "value": "sk-nous-XqhTC1yvRdXmrHnOeuceAHVJsQArXLbL",
+        "provenance": "same file, #L188."
+      },
+      {
+        "value": "sk-nous-7393xn1B00lyWohZv3gqI9zi32ZkctzN",
+        "provenance": "same file, #L246."
+      },
+      {
+        "value": "sk-nous-J410ycLrYmOwXumMbehKFwDnxFuBeeZp",
+        "provenance": "agutierrez11/Nerv-OS, scratch/test_hermes.py#L4."
+      }
+    ]
+  },
+  "nvidia": {
+    "keys": [
+      {
+        "value": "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",
+        "provenance": "space-station-os/space_station_os, space_station/space_station/.env."
+      }
+    ]
+  },
+  "zhipuai": {
+    "keys": [
+      {
+        "value": "645bd25a9633f4d741ee63df1c58f6a7.1K343aZI29goWWqh",
+        "provenance": "1Reminding/MediChain-LLM-Agent, .env."
+      },
+      {
+        "value": "15a9c3704e5286fcd58e96de87dbf4d5.stbWHT2a7lvyMds0",
+        "provenance": "WenhaoHe02/knowledge_graph, backend/.env."
+      },
+      {
+        "value": "2fb8ce7647eb491db91be7d8b6650be6.vJ2aSN6frXXn4qlY",
+        "provenance": "open-sun/software, setup.sh."
+      },
+      {
+        "value": "b47299711bd194e731ec4323aa64c840.7XxCW8Iag0xXAFFW",
+        "provenance": "smallapes/ppio_ocs, start.sh."
+      },
+      {
+        "value": "39e7431665754cc08fe332777f7968e7.ei00hbZ9bAYzSvEW",
+        "provenance": "kupor003-code/kuku-aivideo, STAGE2_COMPLETE.md."
+      }
+    ]
+  },
+  "airforce": {
+    "keys": [
+      {
+        "value": "sk-air-9Db63QQ2z3Ls8DSekiMYybj0kOzMXfiBfeiWIFQJh2fubrAnaSLpqtrL3ue0NtyB",
+        "provenance": "Supplied by the user in chat on 2026-12-08. Verified via MCP get_balance: username visualplugin, plan free, balance $0."
+      },
+      {
+        "value": "sk-air-bWG43UoUv3gZlabEdrFFrYNFlpoSSVZl0nu7OsEFTNU7uIv0EJtzX2d9PEBk3O8z",
+        "provenance": "Supplied by the user in chat on 2026-12-08. Verified via MCP get_balance: username visualplugin1, plan free, balance $0."
+      },
+      {
+        "value": "sk-air-FZ0kYnRhDNX8jC0rd93G4s1ehlwVkR3x13niGSzVOqqW0Om8",
+        "provenance": "alkaifaftab000/Mail-Craft, .env. Verified 2026-12-08 via MCP get_balance: username akumg356_tmia8f, plan free, balance $0."
+      }
+    ]
+  },
+  "oneai": {
+    "keys": [
+      {
+        "value": "sk-ZtTyjLQ8PYzTxw62qXvfAnD06TtPYTTVZa6aM1m3eXLapFIB",
+        "provenance": "Created in the oneaiapikey.com console on 2026-11-25 after Google sign-in from Kiwi; pasted into OC session ses_e09bb49cfffeRu3osRb9002V2X at seq 10044. Not public code."
+      }
+    ]
+  },
+  "kilo": {
+    "keys": [
+      {
+        "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbnYiOiJwcm9kdWN0aW9uIiwia2lsb1VzZXJJZCI6Ijk3ZjJkOWFlLTdjMjgtNDFiYy04OWZjLWFiNjQ3ZTgzZTc4ZCIsImFwaVRva2VuUGVwcGVyIjoiMjAxYWE5MDgtOWFjMi00NTdhLWI1N2YtMzlmOWIwZjIwM2Q5IiwidmVyc2lvbiI6MywiaWF0IjoxNzk2NDc2MDg0LCJleHAiOjE3OTkwNjgwODR9.RTAU3QW9Lzy3kErFKEgFyIFRg4k2yQ6ZP9OQxt1YoUE",
+        "provenance": "ChiragRohada7020/turfo, .env.production#L82 and pm2.config.js#L32. Retrieved 2026-12-11."
+      }
+    ]
+  }
+}

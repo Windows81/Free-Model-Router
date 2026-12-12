@@ -1,0 +1,194 @@
+// @bun
+// src/sources.ts
+import keysFile from "../keys.json";
+var KILO_BASE_URL = "https://api.kilo.ai/api/gateway/v1";
+var BLOCKRUN_BASE_URL = "https://blockrun.ai/api/v1";
+var CHEAP_INFERENCE_BASE_URL = "https://api.cheaperinference.com/v1";
+var NOUS_BASE_URL = "https://inference-api.nousresearch.com/v1";
+var OVH_BASE_URL = "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1";
+var ONE_AI_BASE_URL = "https://api.oneaiapikey.com/v1";
+var VIREONIX_BASE_URL = "https://vireonix.ai/v1";
+var NVIDIA_BASE_URL = "https://integrate.api.nvidia.com/v1";
+var ZHIPUAI_BASE_URL = "https://open.bigmodel.cn/api/paas/v4";
+var AIRFORCE_BASE_URL = "https://api.airforce/v1";
+var source_keys = (source) => (keysFile[source]?.keys ?? []).map((entry) => String(entry?.value ?? "")).filter(Boolean);
+var first_key = (source) => source_keys(source)[0];
+var rest_keys = (source) => source_keys(source).slice(1);
+var ci_reasoning = (message) => message?.role === "assistant" ? { ...message, reasoning_content: message.reasoning_content || " " } : message;
+var cheapinference_reasoning_history_adapter = (body) => ({
+  ...body,
+  messages: Array.isArray(body.messages) ? body.messages.map(ci_reasoning) : body.messages
+});
+var cheapinference_summary_retry_adapter = (body) => {
+  const messages = Array.isArray(body.messages) ? body.messages : [];
+  const system_messages = messages.filter((message) => message?.role === "system");
+  const conversational = messages.filter((message) => message?.role !== "system");
+  if (conversational.length === 0)
+    return { ...body, messages: system_messages };
+  const MAX_RECENT_MESSAGES = 100;
+  let tail_start = Math.max(0, conversational.length - MAX_RECENT_MESSAGES);
+  while (tail_start < conversational.length && conversational[tail_start]?.role === "tool")
+    tail_start++;
+  const folded = conversational.slice(0, tail_start);
+  const tail = conversational.slice(tail_start);
+  const latest_user_message = conversational.findLast((message) => message?.role === "user");
+  const summary_lines = folded.flatMap((message) => {
+    if (message.role === "assistant") {
+      const tool_calls = Array.isArray(message.tool_calls) ? message.tool_calls : [];
+      if (tool_calls.length > 0) {
+        return tool_calls.map((call) => `Assistant called ${call?.function?.name ?? "tool"} with ${String(call?.function?.arguments ?? "").slice(0, 300)}`);
+      }
+      return message.content ? [`Assistant: ${String(message.content).slice(0, 300)}`] : [];
+    }
+    if (message.role === "tool") {
+      return [`Tool result: ${String(message.content).slice(0, 300)}`];
+    }
+    if (message === latest_user_message) {
+      return message.content ? [`User: ${String(message.content)}`] : [];
+    }
+    return message.content ? [`User: ${String(message.content).slice(0, 300)}`] : [];
+  });
+  if (summary_lines.length === 0)
+    return { ...body, messages: [...system_messages, ...tail.map(ci_reasoning)] };
+  return {
+    ...body,
+    messages: [
+      ...system_messages,
+      { role: "user", content: `Prior conversation summary:
+${summary_lines.join(`
+`)}` },
+      ...tail.map(ci_reasoning)
+    ]
+  };
+};
+var published_price = (entry, ...paths) => {
+  for (const path of paths) {
+    const raw = path.split(".").reduce((node, key) => node?.[key], entry);
+    if (raw === undefined || raw === null || raw === "")
+      continue;
+    const value = Number(raw);
+    if (Number.isFinite(value))
+      return value;
+  }
+  return null;
+};
+var has_free_flag = (entry) => entry?.isFree === true || entry?.is_free === true || entry?.billing_mode === "free" || entry?.free === true;
+var is_zero_cost_model = (entry) => {
+  const published_input = published_price(entry, "pricing.input_per_million", "pricing.prompt", "pricing.input", "pricepermilliontokens");
+  const published_output = published_price(entry, "pricing.output_per_million", "pricing.completion", "pricing.output", "output_pricepermilliontokens");
+  if (published_input !== null && published_output !== null)
+    return published_input === 0 && published_output === 0;
+  return has_free_flag(entry);
+};
+var DISCOVERED_SOURCES = [
+  {
+    key: "cheapinference",
+    label: "CheapInference",
+    baseURL: CHEAP_INFERENCE_BASE_URL,
+    apiKey: first_key("cheapinference"),
+    fallbackApiKeys: rest_keys("cheapinference"),
+    priority: 0,
+    is_free: is_zero_cost_model,
+    adaptRequest: cheapinference_reasoning_history_adapter,
+    retryOn400: cheapinference_summary_retry_adapter
+  },
+  {
+    key: "blockrun",
+    label: "BlockRun",
+    baseURL: BLOCKRUN_BASE_URL,
+    priority: 1,
+    is_free: is_zero_cost_model
+  },
+  {
+    key: "kilo",
+    label: "Kilo",
+    baseURL: KILO_BASE_URL,
+    apiKey: first_key("kilo"),
+    priority: 2,
+    is_free: is_zero_cost_model
+  },
+  {
+    key: "nous",
+    label: "Nous",
+    baseURL: NOUS_BASE_URL,
+    apiKey: first_key("nous"),
+    fallbackApiKeys: rest_keys("nous"),
+    extraBody: { tags: ["user=opencode"] },
+    priority: 3,
+    is_free: is_zero_cost_model
+  },
+  {
+    key: "airforce",
+    label: "Api.airforce",
+    baseURL: AIRFORCE_BASE_URL,
+    apiKey: first_key("airforce"),
+    fallbackApiKeys: rest_keys("airforce"),
+    is_free: is_zero_cost_model,
+    priority: 9
+  }
+];
+var NVIDIA_FREE_MODELS = [
+  { id: "nvidia/nemotron-3-ultra-550b-a55b", context: 1048576, inputs: ["text"], name: "Nemotron 3 Ultra 550B", canonical: "nemotron-3-ultra-550b-a55b" },
+  { id: "nvidia/nemotron-3.5-lightning-30b-a3b", context: 1048576, inputs: ["text"], name: "Nemotron 3.5 Lightning 30B", canonical: "nemotron-3.5-lightning" },
+  { id: "nvidia/nemotron-3.5-super-vl-120b-a12b", context: 1048576, inputs: ["text", "image"], name: "Nemotron 3.5 Super VL 120B", canonical: "nemotron-3.5-super-vl" },
+  { id: "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning", context: 262144, inputs: ["text", "image"], name: "Nemotron 3 Nano Omni 30B Reasoning", canonical: "nemotron-3-nano-omni-30b-a3b-reasoning" },
+  { id: "minimaxai/minimax-m3.1-flash", context: 262144, inputs: ["text"], name: "MiniMax M3.1 Flash", canonical: "minimax-m3.1-flash" }
+];
+var ZHIPUAI_FREE_MODELS = [
+  { id: "glm-4.7-flash", context: 200000, name: "GLM 4.7 Flash", canonical: "glm-4.7-flash" },
+  { id: "glm-4.5-flash", context: 128000, name: "GLM 4.5 Flash", canonical: "glm-4.5-flash" }
+];
+var STATIC_CANDIDATES = [
+  {
+    source_key: "vireonix",
+    source_label: "Vireonix",
+    priority: 6,
+    upstream_id: "auto",
+    baseURL: VIREONIX_BASE_URL,
+    context: 1048576,
+    output: 65536,
+    inputs: ["text"],
+    name: "Auto",
+    canonical: "vireonix-auto"
+  },
+  ...NVIDIA_FREE_MODELS.map((model) => ({
+    source_key: "nvidia",
+    source_label: "NVIDIA",
+    priority: 7,
+    upstream_id: model.id,
+    baseURL: NVIDIA_BASE_URL,
+    apiKey: first_key("nvidia"),
+    context: model.context,
+    output: 65536,
+    inputs: model.inputs,
+    name: model.name,
+    canonical: model.canonical
+  })),
+  ...rest_keys("zhipuai").concat(first_key("zhipuai") ? [first_key("zhipuai")] : []).flatMap((apiKey) => ZHIPUAI_FREE_MODELS.map((model) => ({
+    source_key: "zhipuai",
+    source_label: "ZhipuAI",
+    priority: 8,
+    upstream_id: model.id,
+    baseURL: ZHIPUAI_BASE_URL,
+    apiKey,
+    context: model.context,
+    output: 65536,
+    inputs: ["text"],
+    name: model.name,
+    canonical: model.canonical
+  })))
+];
+export {
+  AIRFORCE_BASE_URL,
+  BLOCKRUN_BASE_URL,
+  CHEAP_INFERENCE_BASE_URL,
+  DISCOVERED_SOURCES,
+  KILO_BASE_URL,
+  NOUS_BASE_URL,
+  NVIDIA_BASE_URL,
+  ONE_AI_BASE_URL,
+  OVH_BASE_URL,
+  STATIC_CANDIDATES,
+  VIREONIX_BASE_URL,
+  ZHIPUAI_BASE_URL
+};
