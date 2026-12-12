@@ -80,24 +80,29 @@ export default Plugin.define({
     )
     console.log(`[free-model-catalog] primed with ${active_model_list().length} models`)
 
-    void (async () => {
-      try {
-        const sweeps = await refresh_catalog()
-        const refreshed = active_model_list()
-        await ctx.provider.transform((editor) => {
-          editor.models.set(provider_id, build_model_infos(provider_id, refreshed))
-        })
-        await ctx.provider.reload()
-        for (const sweep of sweeps) {
-          console.log(
-            `[free-model-catalog] ${sweep.source} ${sweep.origin}: ${sweep.count} free models` +
-              (sweep.fetched_at ? ` (fetched ${sweep.fetched_at})` : ""),
-          )
+    // Detach the network sweep so the host never waits on it: disk paint above
+    // is enough for any short-lived command, and the TUI keeps running anyway.
+    const refresh_timer = setTimeout(() => {
+      void (async () => {
+        try {
+          const sweeps = await refresh_catalog()
+          const refreshed = active_model_list()
+          await ctx.provider.transform((editor) => {
+            editor.models.set(provider_id, build_model_infos(provider_id, refreshed))
+          })
+          await ctx.provider.reload()
+          for (const sweep of sweeps) {
+            console.log(
+              `[free-model-catalog] ${sweep.source} ${sweep.origin}: ${sweep.count} free models` +
+                (sweep.fetched_at ? ` (fetched ${sweep.fetched_at})` : ""),
+            )
+          }
+          console.log(`[free-model-catalog] refreshed to ${refreshed.length} models`)
+        } catch (error) {
+          console.log(`[free-model-catalog] background refresh failed: ${error instanceof Error ? error.message : String(error)}`)
         }
-        console.log(`[free-model-catalog] refreshed to ${refreshed.length} models`)
-      } catch (error) {
-        console.log(`[free-model-catalog] background refresh failed: ${error instanceof Error ? error.message : String(error)}`)
-      }
-    })()
+      })()
+    }, 0)
+    refresh_timer.unref()
   },
 })

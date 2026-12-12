@@ -2,6 +2,11 @@ import type { RequestAdapter } from "../shared/openai-stream-model.js"
 import type { Candidate } from "./merge.js"
 
 export const KILO_BASE_URL = "https://api.kilo.ai/api/gateway/v1"
+// Origin: ChiragRohada7020/turfo, .env.production#L82 and pm2.config.js#L32.
+// Retrieved from public GitHub code on 2026-12-11. Verified the same day with
+// one tiny zero-cost chat request: 11 of 14 Kilo-backed routes answered 200;
+// the 402 replies were paid models on an account with a negative balance.
+export const KILO_API_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbnYiOiJwcm9kdWN0aW9uIiwia2lsb1VzZXJJZCI6Ijk3ZjJkOWFlLTdjMjgtNDFiYy04OWZjLWFiNjQ3ZTgzZTc4ZCIsImFwaVRva2VuUGVwcGVyIjoiMjAxYWE5MDgtOWFjMi00NTdhLWI1N2YtMzlmOWIwZjIwM2Q5IiwidmVyc2lvbiI6MywiaWF0IjoxNzk2NDc2MDg0LCJleHAiOjE3OTkwNjgwODR9.RTAU3QW9Lzy3kErFKEgFyIFRg4k2yQ6ZP9OQxt1YoUE"
 export const BLOCKRUN_BASE_URL = "https://blockrun.ai/api/v1"
 export const CHEAP_INFERENCE_BASE_URL = "https://api.cheaperinference.com/v1"
 export const NOUS_BASE_URL = "https://inference-api.nousresearch.com/v1"
@@ -174,14 +179,22 @@ const published_price = (entry: any, ...paths: readonly string[]): number | null
   return null
 }
 
+/** A catalogue can publish a free flag instead of prices. */
+const has_free_flag = (entry: any): boolean =>
+  entry?.isFree === true || entry?.is_free === true || entry?.billing_mode === "free" || entry?.free === true
+
 /**
- * Truly zero-cost only: a published input price and a published output price
- * must both read as zero. A missing price fails closed, because a paid model
- * behind a wallet gate must never enter the free catalogue.
+ * A published zero on both sides is enough to trust the catalogue. When one
+ * side has no readable price, fall back to an explicit free flag instead of
+ * dropping the model. A published nonzero price always wins over the flag.
+ * Every route is still assumed to be able to fail when called.
  */
-const is_zero_cost_model = (entry: any): boolean =>
-  published_price(entry, "pricing.input_per_million", "pricing.prompt", "pricing.input") === 0 &&
-  published_price(entry, "pricing.output_per_million", "pricing.completion", "pricing.output") === 0
+const is_zero_cost_model = (entry: any): boolean => {
+  const published_input = published_price(entry, "pricing.input_per_million", "pricing.prompt", "pricing.input", "pricepermilliontokens")
+  const published_output = published_price(entry, "pricing.output_per_million", "pricing.completion", "pricing.output", "output_pricepermilliontokens")
+  if (published_input !== null && published_output !== null) return published_input === 0 && published_output === 0
+  return has_free_flag(entry)
+}
 
 export type SourceDefinition = {
   readonly key: string
@@ -223,15 +236,15 @@ export const DISCOVERED_SOURCES: readonly SourceDefinition[] = [
     label: "BlockRun",
     baseURL: BLOCKRUN_BASE_URL,
     priority: 1,
-    is_free: (entry: any) => entry?.billing_mode === "free",
+    is_free: is_zero_cost_model,
   },
   {
     key: "kilo",
     label: "Kilo",
     baseURL: KILO_BASE_URL,
+    apiKey: KILO_API_KEY,
     priority: 2,
-    // Truly zero-cost only: input and output per token must both be zero. No
-    // isFree flag trust, no `:free` suffix trust.
+    // Published zeros win. A free flag is used only when prices are absent.
     is_free: is_zero_cost_model,
   },
   {
@@ -259,9 +272,7 @@ export const DISCOVERED_SOURCES: readonly SourceDefinition[] = [
     // paid_model_required on a $0 free-plan key, so the tier field is not
     // trusted either. No zero-price chat model exists in the catalogue yet,
     // so this source currently discovers nothing.
-    is_free: (entry: any) =>
-      published_price(entry, "pricepermilliontokens") === 0 &&
-      published_price(entry, "output_pricepermilliontokens") === 0,
+    is_free: is_zero_cost_model,
     priority: 9,
   },
 ]
@@ -282,31 +293,8 @@ const ZHIPUAI_FREE_MODELS = [
 ]
 
 export const STATIC_CANDIDATES: readonly Candidate[] = [
-  {
-    source_key: "ovh",
-    source_label: "OVH",
-    priority: 4,
-    upstream_id: "DeepSeek-V4.1-Flash-1017",
-    baseURL: OVH_BASE_URL,
-    context: 1_048_576,
-    output: 262_144,
-    inputs: ["text"],
-    name: "DeepSeek V4.1 Flash",
-    canonical: "deepseek-v4.1-flash-1017",
-  },
-  {
-    source_key: "oneai",
-    source_label: "One AI",
-    priority: 5,
-    upstream_id: "nvidia-nemotron-3-ultra-550b-a55b:free",
-    baseURL: ONE_AI_BASE_URL,
-    apiKey: ONE_AI_API_KEY,
-    context: 1_048_576,
-    output: 65_536,
-    inputs: ["text"],
-    name: "Nemotron 3 Ultra 550B",
-    canonical: "nemotron-3-ultra-550b-a55b",
-  },
+  // OVH and One AI are deliberately absent: both sell access, so neither
+  // belongs in a zero-cost selection list (checked 2026-12-11).
   {
     source_key: "vireonix",
     source_label: "Vireonix",

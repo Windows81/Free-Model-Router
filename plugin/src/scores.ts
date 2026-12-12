@@ -17,6 +17,9 @@ const QUALITY_NOTES: Record<string, QualityNote> = {
   "ernie-5.5-flash-preview": { score: 31.3, ttft_seconds: null },
   "minimax-m3.1-flash": { score: 29, ttft_seconds: 56.66 },
   beam: { score: 17.7, ttft_seconds: 0.69 },
+  // The free successor of the old `beam` route; inherits its score until
+  // a fresh Artificial Analysis reading is available.
+  "beam-contributor": { score: 17.7, ttft_seconds: 0.69 },
   "step-3.7-flash": { score: 42.6, ttft_seconds: 10.46 },
   "solar-mini4": { score: 13.7, ttft_seconds: 2.73 },
   "nemotron-3.5-super-vl": { score: 14, ttft_seconds: null },
