@@ -134,7 +134,7 @@ type GuardedStream = {
 
 
 /** Env-gated debug probe. Set FREE_MODELS_TRACE_TIMING=/tmp/... to log. */
-const trace_timing = (event: string, extra: Record<string, unknown> = {}) => {
+export const trace_timing = (event: string, extra: Record<string, unknown> = {}) => {
   const path = process.env.FREE_MODELS_TRACE_TIMING
   if (!path) return
   try {

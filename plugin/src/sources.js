@@ -86,16 +86,18 @@ var has_free_flag = (entry) => entry?.isFree === true || entry?.is_free === true
 var is_zero_cost_model = (entry) => {
   const published_input = published_price(entry, "pricing.input_per_million", "pricing.prompt", "pricing.input", "pricepermilliontokens");
   const published_output = published_price(entry, "pricing.output_per_million", "pricing.completion", "pricing.output", "output_pricepermilliontokens");
+  let zero_cost;
   if (published_input !== null && published_output !== null)
-    return published_input === 0 && published_output === 0;
-  return has_free_flag(entry);
+    zero_cost = published_input === 0 && published_output === 0;
+  else
+    zero_cost = has_free_flag(entry);
+  if (!zero_cost) return false;
+  // Some providers (xKiro) publish zero-price models that still need a paid
+  // plan. Honour an explicit access.available gate when one is present.
+  if (entry?.access && typeof entry.access.available === "boolean")
+    return entry.access.available === true;
+  return true;
 };
-// xKiro publishes zero-price models that still need a paid plan. Only models
-// whose access block says available are callable on the free tier.
-var xkiro_free_and_enabled = (entry) =>
-  entry?.access?.available === true &&
-  published_price(entry, "pricing.input", "pricing.prompt", "pricing.input_per_million") === 0 &&
-  published_price(entry, "pricing.output", "pricing.completion", "pricing.output_per_million") === 0;
 var DISCOVERED_SOURCES = [
   {
     key: "cheapinference",
@@ -182,7 +184,7 @@ var DISCOVERED_SOURCES = [
     apiKey: first_key("xkiro"),
     fallbackApiKeys: rest_keys("xkiro"),
     models_url: "https://api.xkiro.com/v1/models",
-    is_free: xkiro_free_and_enabled,
+    is_free: is_zero_cost_model,
     priority: 13,
     min_context: 200000,
     ttl_hours: 6

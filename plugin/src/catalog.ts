@@ -1,8 +1,8 @@
 import { discover_free_models, read_cached_models, type DiscoveredModel } from "../shared/free-catalog-discovery.js"
 import type { UpstreamRoute } from "../shared/openai-stream-model.js"
+import { trace_timing } from "../shared/openai-stream-model.js"
 import { order_keys_by_health } from "../shared/key-health.js"
 import { canonical_key, merge_candidates, name_for, type Candidate, type ExposedModel } from "./merge.js"
-import { appendFileSync } from "node:fs"
 import { compare_by_preference } from "./scores.js"
 import { DISCOVERED_SOURCES, STATIC_CANDIDATES } from "./sources.js"
 // Plain JS sources carry no type exports; define the shape here.
@@ -138,7 +138,13 @@ export const prime_catalog = async () => {
   const per_source = await Promise.all(
     DISCOVERED_SOURCES.map(async (source) => {
       const result = await read_cached_models(discovery_config(source))
-      return result.models.flatMap((model) => candidates_for(source, model))
+      const candidates = result.models.flatMap((model) => candidates_for(source, model))
+      trace_timing("prime_source", {
+        source: source.key, origin: result.source, count: result.models.length,
+        candidates: candidates.length,
+        has_beam: result.models.some((model) => model.id.includes("beam")),
+      })
+      return candidates
     }),
   )
   active_models = with_best_provider_models(merge_candidates([...per_source.flat(), ...STATIC_CANDIDATES]))
@@ -184,13 +190,10 @@ export const routes_for_model = (model_id: string): readonly UpstreamRoute[] => 
     )
   }
   const selected = active_models.find((model) => model.id === model_id)
-  if (process.env.FREE_MODELS_TRACE_TIMING) {
-    appendFileSync(process.env.FREE_MODELS_TRACE_TIMING, JSON.stringify({
-      at: Date.now(), event: "routes_for_model", model_id,
-      found: Boolean(selected),
-      labels: selected ? [...new Set(selected.routes.map((route) => route.label))] : [],
-      count: selected ? selected.routes.length : -1,
-    }) + "\n")
-  }
+  trace_timing("routes_for_model", {
+    model_id, found: Boolean(selected),
+    labels: selected ? [...new Set(selected.routes.map((route) => route.label))] : [],
+    count: selected ? selected.routes.length : -1,
+  })
   return order_routes_by_health(selected ? selected.routes : active_models.flatMap((model) => model.routes))
 }
