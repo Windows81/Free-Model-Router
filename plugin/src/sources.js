@@ -19,6 +19,7 @@ var KITANI_FREE_IDS = new Set([
   "qwen/qwen4-35b-a3b-abliterated",
   "qwen/qwen3.8-27b-uncensored"
 ]);
+var XKIRO_BASE_URL = "https://api.xkiro.com/v1";
 var MYRIKKO_BASE_URL = "https://myrikko.ai/v1";
 var source_keys = (source) => (keysFile[source]?.keys ?? []).map((entry) => String(entry?.value ?? "")).filter(Boolean);
 var first_key = (source) => source_keys(source)[0];
@@ -89,6 +90,12 @@ var is_zero_cost_model = (entry) => {
     return published_input === 0 && published_output === 0;
   return has_free_flag(entry);
 };
+// xKiro publishes zero-price models that still need a paid plan. Only models
+// whose access block says available are callable on the free tier.
+var xkiro_free_and_enabled = (entry) =>
+  entry?.access?.available === true &&
+  published_price(entry, "pricing.input", "pricing.prompt", "pricing.input_per_million") === 0 &&
+  published_price(entry, "pricing.output", "pricing.completion", "pricing.output_per_million") === 0;
 var DISCOVERED_SOURCES = [
   {
     key: "cheapinference",
@@ -167,6 +174,18 @@ var DISCOVERED_SOURCES = [
     priority: 12,
     min_context: 200000,
     ttl_hours: 6
+  },
+  {
+    key: "xkiro",
+    label: "xKiro",
+    baseURL: XKIRO_BASE_URL,
+    apiKey: first_key("xkiro"),
+    fallbackApiKeys: rest_keys("xkiro"),
+    models_url: "https://api.xkiro.com/v1/models",
+    is_free: xkiro_free_and_enabled,
+    priority: 13,
+    min_context: 200000,
+    ttl_hours: 6
   }
 ];
 var NVIDIA_FREE_MODELS = [
@@ -234,5 +253,6 @@ export {
   OVH_BASE_URL,
   STATIC_CANDIDATES,
   VIREONIX_BASE_URL,
+  XKIRO_BASE_URL,
   ZHIPUAI_BASE_URL
 };

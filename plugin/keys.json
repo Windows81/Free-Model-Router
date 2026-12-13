@@ -134,5 +134,46 @@
         "provenance": "Supplied by the user on 2026-12-13. Verified: /v1/models 200, chat completions 200 on qwen/qwen4-35b-a3b."
       }
     ]
+  },
+  "xkiro": {
+    "base_url": "https://api.xkiro.com/v1",
+    "keys": [
+      {
+        "label": "VedantA2006/Autonomus-Research-Engine- adaptive_research_engine.py",
+        "value": "sk-xt-00b928822bbc9b071b70f397cb2058c67a30365cc0c8b4e7"
+      },
+      {
+        "label": "VedantA2006/Autonomus-Research-Engine- adaptive_research_engine.py",
+        "value": "sk-xt-1dc973494821225078a9998e3b94c3f7f2bf888a89902d96"
+      },
+      {
+        "label": "kartheekbvs/Entropy.agent .env",
+        "value": "sk-xt-5d29ad3119b8dda5ae803290e5a55f5efc3288bbbebd6e8e"
+      },
+      {
+        "label": "edwinnchtrs/skripsi backend/.env",
+        "value": "sk-xt-695501a4fe307eddaa6a74122bc5f6676257b3f6ea56c99a"
+      },
+      {
+        "label": "satya-rajbhar-coder/Chanakya-AI test.ipynb",
+        "value": "sk-xt-6c0aafcf4ae37389b599a0af50fb326b155b0ead578d2800"
+      },
+      {
+        "label": "khairulAi/live_transcriber modules/config.py",
+        "value": "sk-xt-79ddcb7b718865fed0bdcef15d2c2794e0c313cdc7511bc2"
+      },
+      {
+        "label": "akhsandev/modulai bot.html",
+        "value": "sk-xt-a66786d1d3cfac66c72645b1f77a8719abf64f54fc3a109d"
+      },
+      {
+        "label": "VedantA2006/Autonomus-Research-Engine- adaptive_research_engine.py",
+        "value": "sk-xt-db57df6327cdc2a4d56905505b0956731d2be0727225d77c"
+      },
+      {
+        "label": "ridz883/bot plugin/cekweb.js",
+        "value": "sk-xt-f8c8a9432ddccf472ad7210961813d6d62f1a28e98f4440b"
+      }
+    ]
   }
 }
