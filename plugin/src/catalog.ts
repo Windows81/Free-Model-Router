@@ -83,22 +83,25 @@ const source_labels = new Map<string, string>([
 ])
 
 const order_routes_by_health = (routes: readonly UpstreamRoute[]): readonly UpstreamRoute[] => {
-  const groups = new Map<string, UpstreamRoute[]>()
-  routes.forEach((route) => {
+  // Group the routes that reach the same upstream model, remembering each
+  // route's real position, then reorder the keys inside that group only.
+  // Using a fresh 0..n-1 slot list here would write the group's routes over
+  // the first n entries of the whole list and delete other providers.
+  const groups = new Map<string, { route: UpstreamRoute; index: number }[]>()
+  routes.forEach((route, index) => {
     const key = `${route.label}|${route.baseURL}|${route.modelID}`
     const group = groups.get(key) ?? []
-    group.push(route)
+    group.push({ route, index })
     groups.set(key, group)
   })
   const ordered = [...routes]
   for (const group of groups.values()) {
     if (group.length < 2) continue
-    const by_key = new Map(group.map((route) => [route.apiKey, route]))
-    const ordered_keys = order_keys_by_health(group.map((route) => route.apiKey))
-    const slots = group.map((_, index) => index)
-    ordered_keys.forEach((apiKey, position) => {
-      const route = by_key.get(apiKey)
-      if (route) ordered[slots[position]] = route
+    const by_key = new Map(group.map((entry) => [entry.route.apiKey, entry.route]))
+    const ordered_keys = order_keys_by_health(group.map((entry) => entry.route.apiKey))
+    group.forEach((entry, position) => {
+      const route = by_key.get(ordered_keys[position])
+      if (route) ordered[entry.index] = route
     })
   }
   return ordered
