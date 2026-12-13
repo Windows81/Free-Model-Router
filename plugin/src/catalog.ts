@@ -2,6 +2,7 @@ import { discover_free_models, read_cached_models, type DiscoveredModel } from "
 import type { UpstreamRoute } from "../shared/openai-stream-model.js"
 import { order_keys_by_health } from "../shared/key-health.js"
 import { canonical_key, merge_candidates, name_for, type Candidate, type ExposedModel } from "./merge.js"
+import { appendFileSync } from "node:fs"
 import { compare_by_preference } from "./scores.js"
 import { DISCOVERED_SOURCES, STATIC_CANDIDATES } from "./sources.js"
 // Plain JS sources carry no type exports; define the shape here.
@@ -183,5 +184,13 @@ export const routes_for_model = (model_id: string): readonly UpstreamRoute[] => 
     )
   }
   const selected = active_models.find((model) => model.id === model_id)
+  if (process.env.FREE_MODELS_TRACE_TIMING) {
+    appendFileSync(process.env.FREE_MODELS_TRACE_TIMING, JSON.stringify({
+      at: Date.now(), event: "routes_for_model", model_id,
+      found: Boolean(selected),
+      labels: selected ? [...new Set(selected.routes.map((route) => route.label))] : [],
+      count: selected ? selected.routes.length : -1,
+    }) + "\n")
+  }
   return order_routes_by_health(selected ? selected.routes : active_models.flatMap((model) => model.routes))
 }

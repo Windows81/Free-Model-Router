@@ -132,6 +132,16 @@ type GuardedStream = {
   readonly dispose: () => void
 }
 
+
+/** Env-gated debug probe. Set FREE_MODELS_TRACE_TIMING=/tmp/... to log. */
+const trace_timing = (event: string, extra: Record<string, unknown> = {}) => {
+  const path = process.env.FREE_MODELS_TRACE_TIMING
+  if (!path) return
+  try {
+    const { appendFileSync } = require("node:fs")
+    appendFileSync(path, JSON.stringify({ at: Date.now(), event, ...extra }) + "\n")
+  } catch {}
+}
 const open_upstream_stream = async (
   upstream: UpstreamRoute,
   body: object,
@@ -162,9 +172,11 @@ const open_upstream_stream = async (
     signal?.removeEventListener("abort", forward_abort)
   }
   const attempt_started = Date.now()
+  trace_timing("plugin_stream_start", { label: upstream.label, model: upstream.modelID })
   let response: Response
-  const perform_request = async (request_body: Record<string, any>) =>
-    fetch(`${upstream.baseURL}/chat/completions`, {
+  const perform_request = async (request_body: Record<string, any>) => {
+    trace_timing("fetch_sent", { label: upstream.label })
+    return fetch(`${upstream.baseURL}/chat/completions`, {
       method: "POST",
       headers,
       body: JSON.stringify({
@@ -180,6 +192,7 @@ const open_upstream_stream = async (
       }),
       signal: controller.signal,
     })
+  }
   try {
     const outbound_body = upstream.adaptRequest ? upstream.adaptRequest(body as Record<string, any>) : body
     response = await perform_request(outbound_body)
@@ -190,8 +203,10 @@ const open_upstream_stream = async (
     dispose()
     throw error
   }
+  trace_timing("fetch_headers", { label: upstream.label, status: response.status })
   if (!response.ok) {
     const error_body = await response.text()
+    trace_timing("fetch_failed", { label: upstream.label, status: response.status, body: error_body.slice(0, 200) })
     dispose()
     throw new Error(`${upstream.label}:${response.status} ${error_body.slice(0, 300)}`)
   }
@@ -346,7 +361,9 @@ export const create_openai_stream_model = (config: StreamModelConfig) =>
 
             let midstream_error: unknown
             try {
+              let first_chunk_seen = false
               for await (const chunk of sse_chunks(guard)) {
+                if (!first_chunk_seen) { first_chunk_seen = true; trace_timing("first_chunk", { label: upstream.label }) }
                 if (chunk?.error) throw new Error(String(chunk.error.message ?? "upstream stream error"))
                 if (chunk?.usage) usage = chunk.usage
                 const choice = chunk?.choices?.[0]
