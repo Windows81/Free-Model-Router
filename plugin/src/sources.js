@@ -11,6 +11,7 @@ var VIREONIX_BASE_URL = "https://vireonix.ai/v1";
 var NVIDIA_BASE_URL = "https://integrate.api.nvidia.com/v1";
 var ZHIPUAI_BASE_URL = "https://open.bigmodel.cn/api/paas/v4";
 var AIRFORCE_BASE_URL = "https://api.airforce/v1";
+var MYRIKKO_BASE_URL = "https://myrikko.ai/v1";
 var source_keys = (source) => (keysFile[source]?.keys ?? []).map((entry) => String(entry?.value ?? "")).filter(Boolean);
 var first_key = (source) => source_keys(source)[0];
 var rest_keys = (source) => source_keys(source).slice(1);
@@ -138,6 +139,10 @@ var ZHIPUAI_FREE_MODELS = [
   { id: "glm-4.7-flash", context: 200000, name: "GLM 4.7 Flash", canonical: "glm-4.7-flash" },
   { id: "glm-4.5-flash", context: 128000, name: "GLM 4.5 Flash", canonical: "glm-4.5-flash" }
 ];
+var MYRIKKO_FREE_MODELS = [
+  { id: "phai-a1", context: 1048576, inputs: ["text"], name: "Phai A1", canonical: "phai-a1" },
+  { id: "deepseek-v4.1-flash-1017", context: 1048576, inputs: ["text"], name: "DeepSeek V4.1 Flash", canonical: "deepseek-v4.1-flash-1017" }
+];
 var STATIC_CANDIDATES = [
   {
     source_key: "vireonix",
@@ -176,6 +181,19 @@ var STATIC_CANDIDATES = [
     inputs: ["text"],
     name: model.name,
     canonical: model.canonical
+  }))),
+  ...rest_keys("myrikko").concat(first_key("myrikko") ? [first_key("myrikko")] : []).flatMap((apiKey) => MYRIKKO_FREE_MODELS.map((model) => ({
+    source_key: "myrikko",
+    source_label: "Myrikko",
+    priority: 10,
+    upstream_id: model.id,
+    baseURL: MYRIKKO_BASE_URL,
+    apiKey,
+    context: model.context,
+    output: 65536,
+    inputs: model.inputs,
+    name: model.name,
+    canonical: model.canonical
   })))
 ];
 export {
@@ -185,6 +203,7 @@ export {
   DISCOVERED_SOURCES,
   KILO_BASE_URL,
   NOUS_BASE_URL,
+  MYRIKKO_BASE_URL,
   NVIDIA_BASE_URL,
   ONE_AI_BASE_URL,
   OVH_BASE_URL,

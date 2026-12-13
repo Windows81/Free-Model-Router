@@ -114,5 +114,17 @@
         "provenance": "ChiragRohada7020/turfo, .env.production#L82 and pm2.config.js#L32. Retrieved 2026-12-11."
       }
     ]
+  },
+  "myrikko": {
+    "keys": [
+      {
+        "value": "sk-mRVYVMB8z1j9UoaH9l4WhCffA0f53itcbn9TYdejTQqCaNYF",
+        "provenance": "Supplied by the user in chat on 2026-12-13."
+      },
+      {
+        "value": "sk-fx3MHAks4t3RsVa2awi5BSwNOedEbMVe4HxJdgY91Qj2XRsa",
+        "provenance": "Supplied by the user in chat on 2026-12-13."
+      }
+    ]
   }
 }
