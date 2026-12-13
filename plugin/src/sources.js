@@ -11,6 +11,7 @@ var VIREONIX_BASE_URL = "https://vireonix.ai/v1";
 var NVIDIA_BASE_URL = "https://integrate.api.nvidia.com/v1";
 var ZHIPUAI_BASE_URL = "https://open.bigmodel.cn/api/paas/v4";
 var AIRFORCE_BASE_URL = "https://api.airforce/v1";
+var GREXLabs_BASE_URL = "https://www.grexlabs.in/api/v1";
 var MYRIKKO_BASE_URL = "https://myrikko.ai/v1";
 var source_keys = (source) => (keysFile[source]?.keys ?? []).map((entry) => String(entry?.value ?? "")).filter(Boolean);
 var first_key = (source) => source_keys(source)[0];
@@ -138,6 +139,15 @@ var DISCOVERED_SOURCES = [
     priority: 10,
     min_context: 200000,
     ttl_hours: 6
+  },
+  {
+    key: "grexlabs",
+    label: "GrexLabs",
+    baseURL: GREXLabs_BASE_URL,
+    priority: 11,
+    is_free: is_zero_cost_model,
+    min_context: 200000,
+    ttl_hours: 6
   }
 ];
 var NVIDIA_FREE_MODELS = [
@@ -198,6 +208,7 @@ export {
   DISCOVERED_SOURCES,
   KILO_BASE_URL,
   NOUS_BASE_URL,
+  GREXLabs_BASE_URL,
   MYRIKKO_BASE_URL,
   NVIDIA_BASE_URL,
   ONE_AI_BASE_URL,
