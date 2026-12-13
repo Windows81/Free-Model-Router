@@ -73,7 +73,7 @@ var published_price = (entry, ...paths) => {
   }
   return null;
 };
-var has_free_flag = (entry) => entry?.isFree === true || entry?.is_free === true || entry?.billing_mode === "free" || entry?.free === true;
+var has_free_flag = (entry) => entry?.isFree === true || entry?.is_free === true || entry?.is_free_model === true || entry?.billing_mode === "free" || entry?.free === true;
 var is_zero_cost_model = (entry) => {
   const published_input = published_price(entry, "pricing.input_per_million", "pricing.prompt", "pricing.input", "pricepermilliontokens");
   const published_output = published_price(entry, "pricing.output_per_million", "pricing.completion", "pricing.output", "output_pricepermilliontokens");
@@ -126,6 +126,18 @@ var DISCOVERED_SOURCES = [
     fallbackApiKeys: rest_keys("airforce"),
     is_free: is_zero_cost_model,
     priority: 9
+  },
+  {
+    key: "myrikko",
+    label: "Myrikko",
+    baseURL: MYRIKKO_BASE_URL,
+    apiKey: first_key("myrikko"),
+    fallbackApiKeys: rest_keys("myrikko"),
+    models_url: "https://myrikko.ai/api/v2/pricing",
+    is_free: is_zero_cost_model,
+    priority: 10,
+    min_context: 200000,
+    ttl_hours: 6
   }
 ];
 var NVIDIA_FREE_MODELS = [
@@ -138,10 +150,6 @@ var NVIDIA_FREE_MODELS = [
 var ZHIPUAI_FREE_MODELS = [
   { id: "glm-4.7-flash", context: 200000, name: "GLM 4.7 Flash", canonical: "glm-4.7-flash" },
   { id: "glm-4.5-flash", context: 128000, name: "GLM 4.5 Flash", canonical: "glm-4.5-flash" }
-];
-var MYRIKKO_FREE_MODELS = [
-  { id: "phai-a1", context: 1048576, inputs: ["text"], name: "Phai A1", canonical: "phai-a1" },
-  { id: "deepseek-v4.1-flash-1017", context: 1048576, inputs: ["text"], name: "DeepSeek V4.1 Flash", canonical: "deepseek-v4.1-flash-1017" }
 ];
 var STATIC_CANDIDATES = [
   {
@@ -182,19 +190,6 @@ var STATIC_CANDIDATES = [
     name: model.name,
     canonical: model.canonical
   }))),
-  ...rest_keys("myrikko").concat(first_key("myrikko") ? [first_key("myrikko")] : []).flatMap((apiKey) => MYRIKKO_FREE_MODELS.map((model) => ({
-    source_key: "myrikko",
-    source_label: "Myrikko",
-    priority: 10,
-    upstream_id: model.id,
-    baseURL: MYRIKKO_BASE_URL,
-    apiKey,
-    context: model.context,
-    output: 65536,
-    inputs: model.inputs,
-    name: model.name,
-    canonical: model.canonical
-  })))
 ];
 export {
   AIRFORCE_BASE_URL,

@@ -9,6 +9,7 @@ type SourceDefinition = {
   key: string
   label: string
   baseURL: string
+  models_url?: string
   apiKey?: string
   fallbackApiKeys?: readonly string[]
   extraBody?: Readonly<Record<string, unknown>>
@@ -65,7 +66,7 @@ const discovery_config = (source: SourceDefinition) => {
   const apiKey = healthiest_key(source)
   return {
     provider_id: `${PROVIDER_ID}-${source.key}`,
-    models_url: `${source.baseURL}/models`,
+    models_url: source.models_url ?? `${source.baseURL}/models`,
     headers: {
       ...(apiKey ? { Authorization: `Bearer ${apiKey}` } : {}),
       "User-Agent": "Mozilla/5.0",

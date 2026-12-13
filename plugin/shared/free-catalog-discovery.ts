@@ -36,8 +36,8 @@ const first_positive_number = (values: readonly unknown[]): number => {
   return 0
 }
 
-const read_context = (entry: any): number =>
-  first_positive_number([
+const read_context = (entry: any): number => {
+  const found = first_positive_number([
     entry?.context_length,
     entry?.context_window,
     entry?.context,
@@ -46,6 +46,11 @@ const read_context = (entry: any): number =>
     entry?.top_provider?.context_length,
     entry?.limits?.context,
   ])
+  // Some free catalogues publish no context. Trust an explicit free flag and
+  // fall back to a large default rather than dropping the model.
+  if (found === 0 && (entry?.is_free === true || entry?.is_free_model === true || entry?.free === true)) return 1_048_576
+  return found
+}
 
 const read_output = (entry: any): number =>
   first_positive_number([
@@ -64,7 +69,7 @@ const read_entries = (payload: any): any[] => {
 }
 
 const read_input_modalities = (entry: any): readonly string[] => {
-  const declared = entry?.architecture?.input_modalities
+  const declared = entry?.architecture?.input_modalities ?? entry?.input_modalities
   if (Array.isArray(declared)) {
     const supported = declared.filter((modality) => modality === "text" || modality === "image")
     if (supported.length > 0) return supported
@@ -104,7 +109,7 @@ const read_variants = (entry: any): readonly Record<string, unknown>[] | undefin
 }
 
 const to_discovered = (entry: any, config: DiscoveryConfig): DiscoveredModel | null => {
-  const id = String(entry?.id ?? entry?.model ?? "").trim()
+  const id = String(entry?.id ?? entry?.model ?? entry?.model_name ?? "").trim()
   if (!id) return null
   const context = read_context(entry)
   if (context < config.min_context) return null
