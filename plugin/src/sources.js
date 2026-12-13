@@ -12,6 +12,13 @@ var NVIDIA_BASE_URL = "https://integrate.api.nvidia.com/v1";
 var ZHIPUAI_BASE_URL = "https://open.bigmodel.cn/api/paas/v4";
 var AIRFORCE_BASE_URL = "https://api.airforce/v1";
 var GREXLABS_BASE_URL = "https://www.grexlabs.in/api/v1";
+var KITANI_BASE_URL = "https://api.kitani.ai/v1";
+var KITANI_FREE_IDS = new Set([
+  "qwen/qwen4-35b-a3b",
+  "qwen/qwen4-35b-a3b-uncensored",
+  "qwen/qwen4-35b-a3b-abliterated",
+  "qwen/qwen3.8-27b-uncensored"
+]);
 var MYRIKKO_BASE_URL = "https://myrikko.ai/v1";
 var source_keys = (source) => (keysFile[source]?.keys ?? []).map((entry) => String(entry?.value ?? "")).filter(Boolean);
 var first_key = (source) => source_keys(source)[0];
@@ -146,6 +153,18 @@ var DISCOVERED_SOURCES = [
     baseURL: GREXLABS_BASE_URL,
     priority: 11,
     is_free: is_zero_cost_model,
+    min_context: 200000,
+    ttl_hours: 6
+  },
+  {
+    key: "kitani",
+    label: "Kitani",
+    baseURL: KITANI_BASE_URL,
+    apiKey: first_key("kitani"),
+    fallbackApiKeys: rest_keys("kitani"),
+    models_url: "https://api.kitani.ai/v1/models",
+    is_free: (entry) => KITANI_FREE_IDS.has(String(entry?.id ?? "").trim()),
+    priority: 12,
     min_context: 200000,
     ttl_hours: 6
   }

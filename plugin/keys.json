@@ -126,5 +126,13 @@
         "provenance": "Supplied by the user in chat on 2026-12-13."
       }
     ]
+  },
+  "kitani": {
+    "keys": [
+      {
+        "value": "sk_kitani_chMAJUflBed3PW53HS-kjKfpANcOEOXmWoDnoFdtfhM",
+        "provenance": "Supplied by the user on 2026-12-13. Verified: /v1/models 200, chat completions 200 on qwen/qwen4-35b-a3b."
+      }
+    ]
   }
 }
