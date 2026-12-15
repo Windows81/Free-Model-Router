@@ -16,6 +16,7 @@ type SourceDefinition = {
   extraBody?: Readonly<Record<string, unknown>>
   adaptRequest?: (body: any) => any
   retryOn400?: (body: any) => any
+  variant_efforts?: readonly string[]
   is_free: (entry: any) => boolean
   priority: number
 }
@@ -52,7 +53,9 @@ const candidates_for = (source: SourceDefinition, model: DiscoveredModel): Candi
     inputs: model.inputs,
     name: name_for(model.id, canonical),
     canonical,
-    variants: model.variants,
+    variants: model.variants ?? (source.variant_efforts
+      ? source.variant_efforts.map((effort) => ({ id: effort, settings: { reasoningEffort: effort } }))
+      : undefined),
   }))
 }
 

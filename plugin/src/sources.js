@@ -103,6 +103,7 @@ var DISCOVERED_SOURCES = [
     key: "cheapinference",
     label: "CheapInference",
     baseURL: CHEAP_INFERENCE_BASE_URL,
+    variant_efforts: ["low", "medium", "high", "max"],
     apiKey: first_key("cheapinference"),
     fallbackApiKeys: rest_keys("cheapinference"),
     priority: 0,
