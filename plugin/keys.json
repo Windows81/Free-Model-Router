@@ -179,5 +179,13 @@
         "value": "sk-xt-99b0c95c87e19fd5750c14527f1fe242ed3bb21ee4f8224c"
       }
     ]
+  },
+  "bansos": {
+    "keys": [
+      {
+        "value": "sk-0Ty5ElNCEjlH7N5L5zJxp6W8Kq4OP7gAECEDpjGDxW3kPfLz",
+        "provenance": "Abyandzk/bb-kit, tools/pr_farmer.py. Free-unlimited-tokens gateway (bansos.gratis)."
+      }
+    ]
   }
 }

@@ -21,6 +21,7 @@ var KITANI_FREE_IDS = new Set([
 ]);
 var XKIRO_BASE_URL = "https://api.xkiro.com/v1";
 var MYRIKKO_BASE_URL = "https://myrikko.ai/v1";
+var BANSOS_BASE_URL = "https://bansos.gratis/v1";
 var source_keys = (source) => (keysFile[source]?.keys ?? []).map((entry) => String(entry?.value ?? "")).filter(Boolean);
 var first_key = (source) => source_keys(source)[0];
 var rest_keys = (source) => source_keys(source).slice(1);
@@ -189,6 +190,19 @@ var DISCOVERED_SOURCES = [
     priority: 13,
     min_context: 200000,
     ttl_hours: 6
+  },
+  {
+    key: "bansos",
+    label: "Bansos",
+    baseURL: BANSOS_BASE_URL,
+    apiKey: first_key("bansos"),
+    fallbackApiKeys: rest_keys("bansos"),
+    models_url: "https://bansos.gratis/v1/models",
+    is_free: () => true,
+    default_context: 200000,
+    priority: 14,
+    min_context: 200000,
+    ttl_hours: 6
   }
 ];
 var NVIDIA_FREE_MODELS = [
@@ -244,6 +258,7 @@ var STATIC_CANDIDATES = [
 ];
 export {
   AIRFORCE_BASE_URL,
+  BANSOS_BASE_URL,
   BLOCKRUN_BASE_URL,
   CHEAP_INFERENCE_BASE_URL,
   DISCOVERED_SOURCES,

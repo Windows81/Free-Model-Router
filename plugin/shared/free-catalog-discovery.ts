@@ -16,6 +16,7 @@ export type DiscoveryConfig = {
   readonly headers: Record<string, string>
   readonly is_free: (entry: any) => boolean
   readonly min_context: number
+  readonly default_context?: number
   readonly ttl_hours?: number
 }
 
@@ -111,7 +112,9 @@ const read_variants = (entry: any): readonly Record<string, unknown>[] | undefin
 const to_discovered = (entry: any, config: DiscoveryConfig): DiscoveredModel | null => {
   const id = String(entry?.id ?? entry?.model ?? entry?.model_name ?? "").trim()
   if (!id) return null
-  const context = read_context(entry)
+  // Some gateways (bansos.gratis) expose only model IDs, so a provider can
+  // supply a conservative context floor when the catalogue omits it.
+  const context = read_context(entry) || config.default_context || 0
   if (context < config.min_context) return null
   // Some catalogues publish an output cap equal to the whole context window.
   // Sending that as max_tokens leaves no room for the prompt, so keep a quarter.

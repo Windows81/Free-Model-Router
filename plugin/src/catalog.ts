@@ -18,6 +18,7 @@ type SourceDefinition = {
   retryOn400?: (body: any) => any
   variant_efforts?: readonly string[]
   is_free: (entry: any) => boolean
+  default_context?: number
   priority: number
 }
 
@@ -77,6 +78,7 @@ const discovery_config = (source: SourceDefinition) => {
     },
     is_free: source.is_free,
     min_context: CONTEXT_GATE,
+    default_context: source.default_context,
     ttl_hours: 6,
   }
 }
