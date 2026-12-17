@@ -22,6 +22,15 @@ var KITANI_FREE_IDS = new Set([
 var XKIRO_BASE_URL = "https://api.xkiro.com/v1";
 var MYRIKKO_BASE_URL = "https://myrikko.ai/v1";
 var BANSOS_BASE_URL = "https://bansos.gratis/v1";
+var FRAUNHOFER_BASE_URL = "https://ollama.fit.fraunhofer.de/api";
+var FRAUNHOFER_CHAT_MODELS = new Set([
+  "deepseek/deepseek-v4-flash",
+  "google/gemma-4-31b-it",
+  "kolibri-1:q4_k_m-1m",
+  "qwen3.6:35b-a3b",
+  "qwen3.8:27b",
+  "qwen4:35b-a3b"
+]);
 var source_keys = (source) => (keysFile[source]?.keys ?? []).map((entry) => String(entry?.value ?? "")).filter(Boolean);
 var first_key = (source) => source_keys(source)[0];
 var rest_keys = (source) => source_keys(source).slice(1);
@@ -201,6 +210,19 @@ var DISCOVERED_SOURCES = [
     is_free: () => true,
     default_context: 200000,
     priority: 14,
+    min_context: 200000,
+    ttl_hours: 6
+  },
+  {
+    key: "fraunhofer",
+    label: "Fraunhofer Ollama",
+    baseURL: FRAUNHOFER_BASE_URL,
+    apiKey: first_key("fraunhofer"),
+    fallbackApiKeys: rest_keys("fraunhofer"),
+    models_url: "https://ollama.fit.fraunhofer.de/api/models",
+    is_free: (entry) => FRAUNHOFER_CHAT_MODELS.has(String(entry?.id ?? "")),
+    default_context: 200000,
+    priority: 15,
     min_context: 200000,
     ttl_hours: 6
   }

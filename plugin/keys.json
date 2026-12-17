@@ -187,5 +187,13 @@
         "provenance": "Abyandzk/bb-kit, tools/pr_farmer.py. Free-unlimited-tokens gateway (bansos.gratis)."
       }
     ]
+  },
+  "fraunhofer": {
+    "keys": [
+      {
+        "value": "sk-03ddcb07baff43b592e3300524b82b0f",
+        "provenance": "LeoH04/bachelor_thesis/commands.txt. Fraunhofer FIT internal Ollama endpoint (ollama.fit.fraunhofer.de/api), no billing."
+      }
+    ]
   }
 }
