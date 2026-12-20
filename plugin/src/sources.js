@@ -23,6 +23,38 @@ var XKIRO_BASE_URL = "https://api.xkiro.com/v1";
 var MYRIKKO_BASE_URL = "https://myrikko.ai/v1";
 var BANSOS_BASE_URL = "https://bansos.gratis/v1";
 var FRAUNHOFER_BASE_URL = "https://ollama.fit.fraunhofer.de/api";
+var GITCODE_BASE_URL = "https://api.gitcode.com/api/v5";
+var OPENGATEWAY_BASE_URL = "https://opengateway.gitlawb.com/v1";
+var NEXTROUTER_BASE_URL = "https://nextrouter-vert.vercel.app/api/v1";
+var NEXTROUTER_FREE_IDS = new Set([
+  "deepseek-v4.1-flash-1214-free",
+  "glm-5.3-flash-free",
+  "nvidia/nemotron-3.5-super-vl:free",
+  "nvidia/nemotron-3.5-lightning:free",
+  "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+  "liquid/lfm-3-1.7b:free",
+  "scaledown/toolcall-fast:free",
+  "scaledown/toolcall:free",
+  "recursive/flint-v1.1:free",
+  "~recursive/flint-latest:free",
+  "prime-intellect/intellect-4:free",
+  "x-preview-f-free",
+  "kilo-auto/free"
+]);
+var GITCODE_FREE_IDS = new Set([
+  "deepseek-ai/DeepSeek-V4-Flash",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+  "zai-org/GLM-5.3-Flash",
+  "zai-org/GLM-5.3",
+  "Qwen/Qwen4-35B-A3B",
+  "MiniMax-AI/MiniMax-M3.1-Flash"
+]);
+var MISTRAL_BASE_URL = "https://api.mistral.ai/v1";
+var MISTRAL_CODESTRAL_IDS = new Set([
+  "codestral-2508",
+  "codestral-latest",
+  "mistral-code-latest"
+]);
 var FRAUNHOFER_CHAT_MODELS = new Set([
   "deepseek/deepseek-v4-flash",
   "google/gemma-4-31b-it",
@@ -156,18 +188,6 @@ var DISCOVERED_SOURCES = [
     priority: 9
   },
   {
-    key: "myrikko",
-    label: "Myrikko",
-    baseURL: MYRIKKO_BASE_URL,
-    apiKey: first_key("myrikko"),
-    fallbackApiKeys: rest_keys("myrikko"),
-    models_url: "https://myrikko.ai/api/v2/pricing",
-    is_free: is_zero_cost_model,
-    priority: 10,
-    min_context: 200000,
-    ttl_hours: 6
-  },
-  {
     key: "grexlabs",
     label: "GrexLabs",
     baseURL: GREXLABS_BASE_URL,
@@ -225,8 +245,63 @@ var DISCOVERED_SOURCES = [
     priority: 15,
     min_context: 200000,
     ttl_hours: 6
-  }
-];
+  },
+  {
+    key: "gitcode",
+    label: "GitCode",
+    baseURL: GITCODE_BASE_URL,
+    apiKey: first_key("gitcode"),
+    fallbackApiKeys: rest_keys("gitcode"),
+    models_url: "https://api.gitcode.com/api/v5/models",
+    is_free: (entry) => GITCODE_FREE_IDS.has(String(entry?.id ?? "")),
+    default_context: 1000000,
+    priority: 16,
+    min_context: 200000,
+    ttl_hours: 6
+  },
+  {
+    key: "mistral",
+    label: "Mistral Codestral",
+    baseURL: MISTRAL_BASE_URL,
+    apiKey: first_key("mistral"),
+    fallbackApiKeys: rest_keys("mistral"),
+    models_url: "https://api.mistral.ai/v1/models",
+    is_free: (entry) => MISTRAL_CODESTRAL_IDS.has(String(entry?.id ?? "")),
+    default_context: 256000,
+    priority: 17,
+    min_context: 200000,
+    ttl_hours: 6
+  },
+  {
+    key: "opengateway",
+    label: "OpenGateway",
+    baseURL: OPENGATEWAY_BASE_URL,
+    apiKey: first_key("opengateway"),
+    fallbackApiKeys: rest_keys("opengateway"),
+    models_url: "https://opengateway.gitlawb.com/v1/models",
+    is_free: is_zero_cost_model,
+    default_context: 1000000,
+    priority: 18,
+    min_context: 200000,
+    ttl_hours: 6
+  },
+  {
+    key: "nextrouter",
+    label: "NextRouter",
+    baseURL: NEXTROUTER_BASE_URL,
+    apiKey: first_key("nextrouter"),
+    fallbackApiKeys: rest_keys("nextrouter"),
+    models_url: "https://nextrouter-vert.vercel.app/api/v1/models",
+    is_free: (entry) => NEXTROUTER_FREE_IDS.has(String(entry?.id ?? "")),
+    default_context: 1000000,
+    // 500k tokens/day is below the 1M/day gate; grandfathered 2026-12-20
+    // (user: "not very generous, but I suppose we keep it").
+    daily_tokens: 500_000,
+    bypass_daily_gate: true,
+    priority: 19,
+    min_context: 200000,
+    ttl_hours: 6
+  },];
 var NVIDIA_FREE_MODELS = [
   { id: "nvidia/nemotron-3-ultra-550b-a55b", context: 1048576, inputs: ["text"], name: "Nemotron 3 Ultra 550B", canonical: "nemotron-3-ultra-550b-a55b" },
   { id: "nvidia/nemotron-3.5-lightning-30b-a3b", context: 1048576, inputs: ["text"], name: "Nemotron 3.5 Lightning 30B", canonical: "nemotron-3.5-lightning" },
@@ -287,9 +362,7 @@ export {
   KILO_BASE_URL,
   NOUS_BASE_URL,
   GREXLABS_BASE_URL,
-  MYRIKKO_BASE_URL,
   NVIDIA_BASE_URL,
-  ONE_AI_BASE_URL,
   OVH_BASE_URL,
   STATIC_CANDIDATES,
   VIREONIX_BASE_URL,

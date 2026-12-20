@@ -21,39 +21,13 @@ opencode --version
 bun --version
 ```
 
-### 1. Download
+### Quick install
 
 ```
 git clone --depth 1 https://github.com/Windows81/Free-Model-Router frm
-```
-
-### 2. Put the plugin where OpenCode reads plugins
-
-```
 mkdir -p ~/.config/opencode/plugins
 cp -r frm/plugin ~/.config/opencode/plugins/free-model-catalog
 ```
-
-If `XDG_CONFIG_HOME` is set, the directory is `$XDG_CONFIG_HOME/opencode/plugins`. That is the only path difference on GNU/Linux. On Windows the same folder sits under `%USERPROFILE%\.config\opencode\plugins`.
-
-The copied folder should look like this:
-
-```
-~/.config/opencode/plugins/free-model-catalog/
-├── index.ts
-├── package.json
-├── src/
-│   ├── catalog.ts
-│   ├── client.ts
-│   ├── merge.ts
-│   ├── scores.ts
-│   └── sources.ts
-└── shared/
-    ├── free-catalog-discovery.ts
-    └── openai-stream-model.ts
-```
-
-### 3. Register the plugin
 
 Open `~/.config/opencode/opencode.json` and add the folder to the `plugins` array:
 
@@ -65,55 +39,23 @@ Open `~/.config/opencode/opencode.json` and add the folder to the `plugins` arra
 }
 ```
 
-Use the absolute path. A relative path resolves against whatever directory OpenCode happened to start in.
+Use the absolute path. Restart OpenCode. The TUI reads plugins once at start.
 
-### 4. Restart OpenCode
-
-The TUI reads plugins once at start.
-
-`opencode run --standalone` reads the plugin code on every call and does not need the restart, which makes the next step quick even before you reopen the TUI.
-
-### 5. Check that the models appear
+### Verify
 
 ```
 opencode models --standalone | grep freemodels
 ```
 
-A cold machine shows four lines at first, because only the three hand-written routes are on disk:
+A cold start shows four lines first (three hand-written routes). After the background sweep, the full catalogue appears. If the list stays at zero lines, check the absolute path in `opencode.json` first, then the startup line `[free-model-catalog] primed with 3 models`.
+
+### Recommended model
+
+As of 20 December 2026, we recommend **Beam Contributor** for unlimited AI. It offers the best balance of speed, context window, and reliability among all free providers tested. Pin it with:
 
 ```
-freemodels/auto
-freemodels/deepseek-v4.1-flash-1017
-freemodels/nemotron-3-ultra-550b-a55b
-freemodels/vireonix-auto
+opencode run --standalone --archived --model freemodels/beam 'Reply with exactly: OK'
 ```
-
-After the background sweep finishes, the same command prints the discovered catalogue:
-
-```
-freemodels/auto
-freemodels/beam
-freemodels/deepseek-v4.1-flash-1017
-freemodels/ernie-5.5-flash-preview
-freemodels/flint-v1.0
-freemodels/glyph-cluster
-freemodels/hy4-flash
-freemodels/kilo-auto-free
-freemodels/lfm-3-1.7b
-freemodels/minimax-m3.1-flash
-freemodels/nemotron-3-nano-omni-30b-a3b-reasoning
-freemodels/nemotron-3-ultra-550b-a55b
-freemodels/nemotron-3.5-lightning
-freemodels/nemotron-3.5-super-vl
-freemodels/particle-1
-freemodels/solar-mini4
-freemodels/step-3.7-flash
-freemodels/vireonix-auto
-```
-
-Eighteen lines was the count on 29 November 2026. The number moves as providers change, so read the shape, not the count.
-
-If the list stays at zero lines, the plugin did not load. Check the absolute path in `opencode.json` first, then the startup line `[free-model-catalog] primed with 3 models`.
 
 ## Usage
 
@@ -147,6 +89,8 @@ The label before the colon is the route that failed. The number after it is the 
 - No parallel calls. One upstream is opened, the response is consumed, and the next route is tried only after a failure.
 
 ## How the routes are chosen
+
+Run `bun run resolve-model.mjs "<model name>"` from `plugin/` to see the provider resolution order for a specific model, exactly as the router computes it: the merged provider chain in priority order, then the health-adjusted order the router actually tries. Example: `bun run resolve-model.mjs "deepseek v4 flash"`. Add `--refresh` to hit upstream model lists instead of the cache.
 
 ```mermaid
 flowchart TD

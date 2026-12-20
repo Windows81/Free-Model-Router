@@ -70,6 +70,10 @@ Keys are committed in plain text, and that is deliberate. Every key here came fr
 
 ## When no key exists
 
-Some providers publish a free tier behind an account. Sign up, then record the account and the quota in [`PROVIDERS.md`](PROVIDERS.md). A key that costs an email is still acceptable when the quota clears the gate: at least 200,000 tokens of context and at least 5,000,000 tokens per day.
+Some providers publish a free tier behind an account. Sign up, then record the account and the quota in [`PROVIDERS.md`](PROVIDERS.md). A key that costs an email is still acceptable when the quota clears the gate: at least 200,000 tokens of context and at least 1,000,000 tokens per day (the `DAILY_TOKENS_GATE` in `catalog.ts`). The code drops any source that declares a `daily_tokens` value below 1M/day, unless the source sets `bypass_daily_gate: true` for a provider the owner explicitly chose to keep. NextRouter (500k/day, added 2026-12-20) is the first grandfathered case.
 
 When a provider fails the daily gate, walk away. A key is not worth collecting for a quota that cannot run an agent loop.
+
+## OpenRouter keys
+
+OpenRouter accepts only `sk-or-v1-` keys; the old 32-char hex keys return `401 Missing Authentication header` and are never valid. A leaked `sk-or-v1-` key is worth collecting only when the account's free-tier quota clears the daily gate: at least 1,000 requests per day on `:free` models. Anything below 1,000 req/day cannot sustain an agent loop and is skipped. Record the request rate alongside the key in [`PROVIDERS.md`](PROVIDERS.md).

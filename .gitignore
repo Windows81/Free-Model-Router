@@ -1,3 +1,6 @@
 __pycache__/
 *.pyc
 node_modules/
+
+# Superseded local plugin, provenance only (holds a dead key file)
+legacy/

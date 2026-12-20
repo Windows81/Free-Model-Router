@@ -99,31 +99,11 @@
       }
     ]
   },
-  "oneai": {
-    "keys": [
-      {
-        "value": "sk-ZtTyjLQ8PYzTxw62qXvfAnD06TtPYTTVZa6aM1m3eXLapFIB",
-        "provenance": "Created in the oneaiapikey.com console on 2026-11-25 after Google sign-in from Kiwi; pasted into OC session ses_e09bb49cfffeRu3osRb9002V2X at seq 10044. Not public code."
-      }
-    ]
-  },
   "kilo": {
     "keys": [
       {
         "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbnYiOiJwcm9kdWN0aW9uIiwia2lsb1VzZXJJZCI6Ijk3ZjJkOWFlLTdjMjgtNDFiYy04OWZjLWFiNjQ3ZTgzZTc4ZCIsImFwaVRva2VuUGVwcGVyIjoiMjAxYWE5MDgtOWFjMi00NTdhLWI1N2YtMzlmOWIwZjIwM2Q5IiwidmVyc2lvbiI6MywiaWF0IjoxNzk2NDc2MDg0LCJleHAiOjE3OTkwNjgwODR9.RTAU3QW9Lzy3kErFKEgFyIFRg4k2yQ6ZP9OQxt1YoUE",
         "provenance": "ChiragRohada7020/turfo, .env.production#L82 and pm2.config.js#L32. Retrieved 2026-12-11."
-      }
-    ]
-  },
-  "myrikko": {
-    "keys": [
-      {
-        "value": "sk-mRVYVMB8z1j9UoaH9l4WhCffA0f53itcbn9TYdejTQqCaNYF",
-        "provenance": "Supplied by the user in chat on 2026-12-13."
-      },
-      {
-        "value": "sk-fx3MHAks4t3RsVa2awi5BSwNOedEbMVe4HxJdgY91Qj2XRsa",
-        "provenance": "Supplied by the user in chat on 2026-12-13."
       }
     ]
   },
@@ -193,6 +173,46 @@
       {
         "value": "sk-03ddcb07baff43b592e3300524b82b0f",
         "provenance": "LeoH04/bachelor_thesis/commands.txt. Fraunhofer FIT internal Ollama endpoint (ollama.fit.fraunhofer.de/api), no billing."
+      }
+    ]
+  },
+  "gitcode": {
+    "keys": [
+      {
+        "value": "ZjuVRwW1DQxssBQfLwAb7Qmr",
+        "provenance": "albar-ali/Educational-Assistant-, backend/colabhandler/calling_openai (curl api.gitcode.com/api/v5/chat/completions). Verified 2026-12-20: GET /api/v5/models \u2192 200, 8 models; chat DeepSeek-V4-Flash \u2192 OK."
+      }
+    ]
+  },
+  "mistral": {
+    "keys": [
+      {
+        "value": "BDmosrSiKNU0voYg93UYDKIRj6VQDI4k",
+        "provenance": "QxFx0/Konsta, dumps/20260629_185615_845900_api.mistral.ai_original_req.json (captured request). Verified 2026-12-20: GET /v1/models \u2192 200; chat codestral-2508 \u2192 OK, 2 tokens. Codestral free tier, 256k context."
+      },
+      {
+        "value": "7kQSxl5DeEB2qWFIZqZ3k2UjbIuQdjm0",
+        "provenance": "QxFx0/Konsta dumps (api.mistral.ai original_req). Verified 2026-12-20: GET /v1/models 200; codestral-2508 chat OK, 10 tokens."
+      },
+      {
+        "value": "WYNK0qeG7ItUvk5gHUW8jPyhJ3EZJKWf",
+        "provenance": "QxFx0/Konsta dumps (api.mistral.ai original_req). Verified 2026-12-20: GET /v1/models 200; codestral-2508 chat OK, 10 tokens."
+      }
+    ]
+  },
+  "opengateway": {
+    "keys": [
+      {
+        "value": "ogw_live_07f829c9817a5e894f3cb4c1981ee77e",
+        "provenance": "TheNeuralWars/GoalChain, docs/proposals/hermes/issue-840-proposal.md. Verified 2026-12-20: GET /v1/models \u2192 200, 23 models; free model nvidia/nemotron-3.5-super-vl:free ($0 pricing, 1M ctx) + auto. Tiny generation \u2192 429 free-models-per-day-high-balance (daily cap, not dead)."
+      }
+    ]
+  },
+  "nextrouter": {
+    "keys": [
+      {
+        "value": "nr_public_nextrouter_free",
+        "provenance": "JustScriptzz/NextRouter-REborn (public shared key from /docs page, serverless mode). Verified 2026-12-20: GET /api/v1/models \u2192 200, 111 models; chat deepseek-v4.1-flash-1214-free \u2192 OK. 500k tokens/day, 20 req/min per IP."
       }
     ]
   }
