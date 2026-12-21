@@ -173,6 +173,24 @@ docs/                   API map, ledger, recipes, verification, search playbook
 scripts/probe.py        the probe tool, standard library only
 ```
 
+## Development timeline
+
+The plugin went from a single provider to 25+ in about two weeks. Milestones are measured from the first commit that added JavaScript sources.
+
+| Date | Milestone |
+|---|---|
+| 8 Dec 2026 | First JS source: Api.airforce keys behind a strict zero-price gate |
+| 12 Dec 2026 | Kilo API key added; API keys moved into `keys.json`; sources converted to plain JavaScript |
+| 13 Dec 2026 | Myrikko, GrexLabs, Kitani and xKiro added as discovered free providers |
+| 14 Dec 2026 | Thinking variants exposed for CheapInference Beam |
+| 15 Dec 2026 | CheapInference thinking variants (low/medium/high/max) re-added |
+| 16 Dec 2026 | Bansos provider added; xKiro key refreshed |
+| 17 Dec 2026 | Fraunhofer Ollama added (6 models, up to 524K context) |
+| 20 Dec 2026 | Full conversion to plain JS; GitCode, Mistral, OpenGateway and NextRouter added |
+| 21 Dec 2026 | Major expansion: CrowLLM, LLMTR, Agnes AI, FreeInference, Mixlayer, SenseNova, LLM7, Cohere, NaraRouter, OpenPaths added; no-quota hunt completed |
+
+All dates are commit timestamps in UTC. The project is still active; new providers are added as they are verified.
+
 ## Caveats
 
 The plugin targets OpenCode 2.x and the AISDK hook surface of that generation. A different generation may need a different registration shape.
