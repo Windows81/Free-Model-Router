@@ -186,7 +186,7 @@ var DISCOVERED_SOURCES = [
     baseURL: OPENPATHS_BASE_URL,
     apiKey: first_key("openpaths"),
     fallbackApiKeys: rest_keys("openpaths"),
-    priority: 0,
+    priority: 1,
     is_free: is_zero_cost_model
   },
   {
