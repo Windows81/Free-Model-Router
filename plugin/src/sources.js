@@ -23,7 +23,7 @@ var XKIRO_BASE_URL = "https://api.xkiro.com/v1";
 var MYRIKKO_BASE_URL = "https://myrikko.ai/v1";
 var BANSOS_BASE_URL = "https://bansos.gratis/v1";
 var FRAUNHOFER_BASE_URL = "https://ollama.fit.fraunhofer.de/api";
-var GITCODE_BASE_URL = "https://api.gitcode.com/api/v5";
+var GITCODE_BASE_URL = "https://api-ai.gitcode.com/v1";
 var OPENGATEWAY_BASE_URL = "https://opengateway.gitlawb.com/v1";
 var NEXTROUTER_BASE_URL = "https://nextrouter-vert.vercel.app/api/v1";
 var NEXTROUTER_FREE_IDS = new Set([
@@ -157,7 +157,7 @@ var DISCOVERED_SOURCES = [
     key: "blockrun",
     label: "BlockRun",
     baseURL: BLOCKRUN_BASE_URL,
-    priority: 1,
+    priority: 2,
     is_free: is_zero_cost_model
   },
   {
@@ -165,7 +165,7 @@ var DISCOVERED_SOURCES = [
     label: "Kilo",
     baseURL: KILO_BASE_URL,
     apiKey: first_key("kilo"),
-    priority: 2,
+    priority: 3,
     is_free: is_zero_cost_model
   },
   {
@@ -175,7 +175,7 @@ var DISCOVERED_SOURCES = [
     apiKey: first_key("nous"),
     fallbackApiKeys: rest_keys("nous"),
     extraBody: { tags: ["user=opencode"] },
-    priority: 3,
+    priority: 4,
     is_free: is_zero_cost_model
   },
   {
@@ -185,13 +185,13 @@ var DISCOVERED_SOURCES = [
     apiKey: first_key("airforce"),
     fallbackApiKeys: rest_keys("airforce"),
     is_free: is_zero_cost_model,
-    priority: 9
+    priority: 15
   },
   {
     key: "grexlabs",
     label: "GrexLabs",
     baseURL: GREXLABS_BASE_URL,
-    priority: 11,
+    priority: 12,
     is_free: is_zero_cost_model,
     min_context: 200000,
     ttl_hours: 6
@@ -204,7 +204,7 @@ var DISCOVERED_SOURCES = [
     fallbackApiKeys: rest_keys("kitani"),
     models_url: "https://api.kitani.ai/v1/models",
     is_free: (entry) => KITANI_FREE_IDS.has(String(entry?.id ?? "").trim()),
-    priority: 12,
+    priority: 11,
     min_context: 200000,
     ttl_hours: 6
   },
@@ -216,7 +216,7 @@ var DISCOVERED_SOURCES = [
     fallbackApiKeys: rest_keys("xkiro"),
     models_url: "https://api.xkiro.com/v1/models",
     is_free: is_zero_cost_model,
-    priority: 13,
+    priority: 10,
     min_context: 200000,
     ttl_hours: 6
   },
@@ -229,7 +229,7 @@ var DISCOVERED_SOURCES = [
     models_url: "https://bansos.gratis/v1/models",
     is_free: () => true,
     default_context: 200000,
-    priority: 14,
+    priority: 9,
     min_context: 200000,
     ttl_hours: 6
   },
@@ -242,7 +242,7 @@ var DISCOVERED_SOURCES = [
     models_url: "https://ollama.fit.fraunhofer.de/api/models",
     is_free: (entry) => FRAUNHOFER_CHAT_MODELS.has(String(entry?.id ?? "")),
     default_context: 200000,
-    priority: 15,
+    priority: 1,
     min_context: 200000,
     ttl_hours: 6
   },
@@ -252,10 +252,10 @@ var DISCOVERED_SOURCES = [
     baseURL: GITCODE_BASE_URL,
     apiKey: first_key("gitcode"),
     fallbackApiKeys: rest_keys("gitcode"),
-    models_url: "https://api.gitcode.com/api/v5/models",
+    models_url: "https://api-ai.gitcode.com/v1/models",
     is_free: (entry) => GITCODE_FREE_IDS.has(String(entry?.id ?? "")),
     default_context: 1000000,
-    priority: 16,
+    priority: 6,
     min_context: 200000,
     ttl_hours: 6
   },
@@ -268,7 +268,7 @@ var DISCOVERED_SOURCES = [
     models_url: "https://api.mistral.ai/v1/models",
     is_free: (entry) => MISTRAL_CODESTRAL_IDS.has(String(entry?.id ?? "")),
     default_context: 256000,
-    priority: 17,
+    priority: 13,
     min_context: 200000,
     ttl_hours: 6
   },
@@ -281,7 +281,7 @@ var DISCOVERED_SOURCES = [
     models_url: "https://opengateway.gitlawb.com/v1/models",
     is_free: is_zero_cost_model,
     default_context: 1000000,
-    priority: 18,
+    priority: 14,
     min_context: 200000,
     ttl_hours: 6
   },
@@ -298,7 +298,7 @@ var DISCOVERED_SOURCES = [
     // (user: "not very generous, but I suppose we keep it").
     daily_tokens: 500_000,
     bypass_daily_gate: true,
-    priority: 19,
+    priority: 16,
     min_context: 200000,
     ttl_hours: 6
   },];
@@ -317,7 +317,7 @@ var STATIC_CANDIDATES = [
   {
     source_key: "vireonix",
     source_label: "Vireonix",
-    priority: 6,
+    priority: 5,
     upstream_id: "auto",
     baseURL: VIREONIX_BASE_URL,
     context: 1048576,

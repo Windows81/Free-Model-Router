@@ -12,6 +12,14 @@
       {
         "value": "ci_live_cb85d41f860e308969c63ec9cf2c703afd2f0ceb4ac5104c",
         "provenance": "HarshitGarg05/NPTEL-Helper, popup.js#L3."
+      },
+      {
+        "value": "ci_live_314bca3fa6e3cd0538be8e8c5b6ba70465d7477a982e062b",
+        "provenance": "GSM2017PMK-OSV/main-trunk, The Path to Perfection/7_Spied_neighbor(lazy)/cheaper-inference-vasilisa.json. Verified 2026-12-21, GET /v1/models -> 200, 764 models."
+      },
+      {
+        "value": "ci_live_5454f4587719a4fc786ed9b45c78b6e7ba2e8bb5c97f489b",
+        "provenance": "gukiya123-ship-it/saytext, app.js. Verified 2026-12-21, GET /v1/models -> 200, 765 models."
       }
     ]
   },
@@ -178,6 +186,10 @@
   },
   "gitcode": {
     "keys": [
+      {
+        "value": "MYpSXWK927WKNvRBur5xf19m",
+        "provenance": "ai.atomgit.com dashboard, created 21 Dec 2026. Free API key for api-ai.gitcode.com/v1. Verified 2026-12-21, GET /v1/models -> 200, 8 models, chat completion works with reasoning_content."
+      },
       {
         "value": "ZjuVRwW1DQxssBQfLwAb7Qmr",
         "provenance": "albar-ali/Educational-Assistant-, backend/colabhandler/calling_openai (curl api.gitcode.com/api/v5/chat/completions). Verified 2026-12-20: GET /api/v5/models \u2192 200, 8 models; chat DeepSeek-V4-Flash \u2192 OK."

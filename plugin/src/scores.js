@@ -3,6 +3,7 @@ const QUALITY_NOTES = {
     "hy4-flash": { score: 34.6, ttft_seconds: 2.88 },
     "glm-4.7-flash": { score: 30, ttft_seconds: 2.18 },
     "deepseek-v4.1-flash-1017": { score: 32.4, ttft_seconds: 1.11 },
+    "deepseek-v4-flash": { score: 32.4, ttft_seconds: 2.07 },
     "ernie-5.5-flash-preview": { score: 31.3, ttft_seconds: null },
     "minimax-m3.1-flash": { score: 29, ttft_seconds: 56.66 },
     beam: { score: 17.7, ttft_seconds: 0.69 },

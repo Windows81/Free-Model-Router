@@ -187,6 +187,8 @@ cheapinference:400 {"error":{"type":"invalid_request_error","code":"request_reje
 | CheapInference | `ci_live_f2699e54ac59895398e90ff231f9f9cb2541c1829b73567c` | committed constant; provenance not recorded before this ledger | 29 Nov 2026, `GET /v1/models` → 200, 564 models |
 | CheapInference | `ci_live_374cf2c95090b475cf5747cfd2bd17655e0ff2b4307ade3f` | `disshashwatbakare-spec/PhishShield`, file `cheaper-inference-phishing-project.txt` | 29 Nov 2026, `GET /v1/models` → 200, 564 models |
 | CheapInference | `ci_live_cb85d41f860e308969c63ec9cf2c703afd2f0ceb4ac5104c` | `HarshitGarg05/NPTEL-Helper`, file `popup.js` | 29 Nov 2026, `GET /v1/models` → 200, 564 models |
+| CheapInference | `ci_live_314bca3fa6e3cd0538be8e` (full key in `/tmp/opencode/ci_sweep_keys.json`) | `GSM2017PMK-OSV/main-trunk`, file `The Path to Perfection/7_Spied_neighbor(lazy)/cheaper-inference-vasilisa.json` | 21 Dec 2026, `GET /v1/models` → 200, 764 models |
+| CheapInference | `ci_live_5454f4587719a4fc786ed9` (full key in `/tmp/opencode/ci_sweep_keys.json`) | `gukiya123-ship-it/saytext`, file `app.js` | 21 Dec 2026, `GET /v1/models` → 200, 765 models |
 | Nous | `sk-ikf5zd4t1caqhhcum49q1` | committed constant; provenance not recorded before this ledger | 29 Nov 2026, `GET /v1/models` → 200, 410 models |
 | One AI | `sk-ZtTyjLQ8PYzTxw62qXvfAnD06TtPYTTVZa6aM1m3eXLapFIB` | created in the oneaiapikey.com console on 25 Nov 2026 after Google sign-in from Kiwi (OC session `ses_e09bb49cfffeRu3osRb9002V2X`, seq 10044); not public code | 29 Nov 2026, `GET /v1/models` → 200, 45 models |
 | NVIDIA | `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` | public code search | 7 Dec 2026, `GET /v1/models` → 200, 32 models, generation returned OK |
