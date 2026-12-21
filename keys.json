@@ -334,6 +334,10 @@
       {
         "value": "sk-op-a8156c54c8fb4f3a618a49d0655918eea109194193d67e4a91883c5086cea138",
         "provenance": "User-provided 2026-12-21. Verified: GET /v1/models -> 200 (469 models), chat completion -> 200, no rate-limit headers in response. Free models bill $0/token. Rate limits are best-effort/unpublished."
+      },
+      {
+        "value": "sk-op-b489b002e09141e769abf0c655dc0419ba2339d1884bd49cfc4e09b3326a637c",
+        "provenance": "User-provided 2026-12-21 (second key). Verified: GET /v1/models -> 200, chat completion -> 200, no rate-limit headers. Fallback key."
       }
     ]
   },
