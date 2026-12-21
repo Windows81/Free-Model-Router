@@ -61,6 +61,7 @@ var LLMTR_BASE_URL = "https://llmtr.com/v1";
 var AGNES_BASE_URL = "https://apihub.agnes-ai.com/v1";
 var FREEINFERENCE_BASE_URL = "https://freeinference.org/v1";
 var MIXLAYER_BASE_URL = "https://mixlayer.ai/v1";
+var NARA_BASE_URL = "https://router.bynara.id/v1";
 var SENSENOVA_BASE_URL = "https://token.sensenova.cn/v1";
 var LLM7_BASE_URL = "https://api.llm7.io/v1";
 var COHERE_BASE_URL = "https://api.cohere.ai/compatibility/v1";
@@ -74,6 +75,7 @@ var SENSENOVA_FREE_IDS = new Set([
   "sensenova-6.8-flash-lite"
 ]);
 var LLM7_FREE_IDS = new Set(["gemma4:31b", "gpt-oss:20b"]);
+var NARA_FREE_IDS = new Set(["glm-5.3-flash-free", "mistral-medium-free"]);
 var FREEINFERENCE_FREE_IDS = new Set([
   "glm-5.3-flash",
   "qwen3.6-35b",
@@ -409,6 +411,19 @@ var DISCOVERED_SOURCES = [
     priority: 23,
     min_context: 200000,
     ttl_hours: 6
+  },
+  {
+    key: "nararouter",
+    label: "NaraRouter",
+    baseURL: NARA_BASE_URL,
+    apiKey: first_key("nararouter"),
+    models_url: "https://router.bynara.id/v1/models",
+    is_free: (entry) => NARA_FREE_IDS.has(String(entry?.id ?? "")),
+    default_context: 256000,
+    daily_tokens: 3_000_000,
+    priority: 24,
+    min_context: 200000,
+    ttl_hours: 6
   },];
 var NVIDIA_FREE_MODELS = [
   { id: "nvidia/nemotron-3-ultra-550b-a55b", context: 1048576, inputs: ["text"], name: "Nemotron 3 Ultra 550B", canonical: "nemotron-3-ultra-550b-a55b" },
@@ -487,6 +502,7 @@ export {
   CHEAP_INFERENCE_BASE_URL,
   DISCOVERED_SOURCES,
   KILO_BASE_URL,
+  NARA_BASE_URL,
   NOUS_BASE_URL,
   GREXLABS_BASE_URL,
   NVIDIA_BASE_URL,

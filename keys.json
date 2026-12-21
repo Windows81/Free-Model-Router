@@ -320,5 +320,13 @@
         "provenance": "BlakkTyger/fantasy-cricket-chatbot/.env.defaults. Verified 2026-12-21: command-a-plus-05-2026 (436K ctx) and command-a-03-2025 (288K) return 200 via https://api.cohere.ai/compatibility/v1. Trial caps x-endpoint-monthly-call-limit 1000, x-trial-endpoint-call-limit 40."
       }
     ]
+  },
+  "nararouter": {
+    "keys": [
+      {
+        "value": "sk-nry-x24jZWKM9yB50MGXE2tftLnz6OVeC6ep8XDY4_3I7-k",
+        "provenance": "User-supplied 2026-12-21 via Google signup at router.bynara.id. Verified: glm-5.3-flash-free and mistral-medium-free return 200, a 208,426-token prompt returned 200. Daily limit 3M tokens."
+      }
+    ]
   }
 }
