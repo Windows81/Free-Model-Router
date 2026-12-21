@@ -1,7 +1,7 @@
 // Converted from TypeScript to plain JS (types erased).
-import { discover_free_models, read_cached_models } from "../shared/free-catalog-discovery.js";
-import { trace_timing } from "../shared/openai-stream-model.js";
-import { order_keys_by_health } from "../shared/key-health.js";
+import { discover_free_models, read_cached_models } from "../../shared/free-catalog-discovery.js";
+import { trace_timing } from "../../shared/openai-stream-model.js";
+import { order_keys_by_health } from "../../shared/key-health.js";
 import { canonical_key, merge_candidates, name_for, order_routes_by_health } from "./merge.js";
 import { compare_by_preference } from "./scores.js";
 import { DISCOVERED_SOURCES, STATIC_CANDIDATES } from "./sources.js";
@@ -9,16 +9,6 @@ export const PROVIDER_ID = "freemodels";
 export const SDK_PACKAGE = "@opencode/free-model-catalog";
 export const AUTO_MODEL_ID = "auto";
 const CONTEXT_GATE = 200_000;
-/** A free provider must be able to run an agent loop: at least 1M tokens/day. */
-const DAILY_TOKENS_GATE = 1_000_000;
-/** A source whose declared daily allowance is below the gate is dropped. */
-const passes_daily_gate = (source) => {
-    if (source.bypass_daily_gate)
-        return true;
-    if (typeof source.daily_tokens !== "number")
-        return true;
-    return source.daily_tokens >= DAILY_TOKENS_GATE;
-};
 const candidates_for = (source, model) => {
     const canonical = canonical_key(model.id);
     const provided_keys = [source.apiKey, ...(source.fallbackApiKeys ?? [])].filter((key) => typeof key === "string" && key.length > 0);
@@ -32,9 +22,12 @@ const candidates_for = (source, model) => {
         upstream_id: model.id,
         baseURL: source.baseURL,
         apiKey,
+        apiKeySupplier: source.apiKeySupplier,
         extraBody: source.extraBody,
         adaptRequest: source.adaptRequest,
         retryOn400: source.retryOn400,
+        headers: source.headers,
+        onDispose: source.onDispose,
         context: model.context,
         output: model.output,
         inputs: model.inputs,
@@ -51,9 +44,20 @@ const discovery_config = (source) => {
     return {
         provider_id: `${PROVIDER_ID}-${source.key}`,
         models_url: source.models_url ?? `${source.baseURL}/models`,
-        headers: {
-            ...(apiKey ? { Authorization: `Bearer ${apiKey}` } : {}),
-            "User-Agent": "Mozilla/5.0",
+        headers: async () => {
+            let key = apiKey;
+            if (source.apiKeySupplier) {
+                try {
+                    key = (await source.apiKeySupplier()) ?? apiKey;
+                }
+                catch {
+                    // A stale session falls back to the cached key or a keyless call.
+                }
+            }
+            return {
+                ...(key ? { Authorization: `Bearer ${key}` } : {}),
+                "User-Agent": "Mozilla/5.0",
+            };
         },
         is_free: source.is_free,
         min_context: CONTEXT_GATE,
@@ -91,7 +95,7 @@ let active_models = with_best_provider_models(merge_candidates(STATIC_CANDIDATES
 export const active_model_list = () => active_models;
 /** Register from disk only, so a slow upstream cannot delay plugin startup. */
 export const prime_catalog = async () => {
-    const per_source = await Promise.all(DISCOVERED_SOURCES.filter(passes_daily_gate).map(async (source) => {
+    const per_source = await Promise.all(DISCOVERED_SOURCES.map(async (source) => {
         const result = await read_cached_models(discovery_config(source));
         const candidates = result.models.flatMap((model) => candidates_for(source, model));
         trace_timing("prime_source", {
@@ -105,7 +109,7 @@ export const prime_catalog = async () => {
     return active_models;
 };
 export const refresh_catalog = async () => {
-    const sweeps = await Promise.all(DISCOVERED_SOURCES.filter(passes_daily_gate).map(async (source) => {
+    const sweeps = await Promise.all(DISCOVERED_SOURCES.map(async (source) => {
         const result = await discover_free_models(discovery_config(source));
         return {
             source: source.key,

@@ -184,6 +184,23 @@
       }
     ]
   },
+  "reflection": {
+    "session_cookie": "__Host-reflection_prod_usc1_platform_session=rfas_b50a22f3-586e-4818-87a8-603247259b19.1797709021.platform.7PAKVzmxBrmVS6YDjFkW8KfCKNIo5aOs2vta08nR9Kc",
+    "organization_id": "618cd3fc-3764-444c-adee-7929761fed69",
+    "project_id": "dcd6056d-7cb7-4622-9b4a-3f0d16e96cc4",
+    "admin_key": "rfl_admin_WPfEvMlUK_dCe3B7fR5FtSUt2bYKpZZ8JdX7Ck2ufWg",
+    "deprecated": true,
+    "provenance": "User-provided playwright HAR and admin key, 2026-12-18. Deprecated 2026-12-20: paid balance and playground limits make it unusable."
+  },
+  "codebuff": {
+    "base_url": "http://127.0.0.1:3457/v1",
+    "keys": [
+      {
+        "value": "42741ebe-68b9-4080-8d50-b7b2f6cc9461",
+        "provenance": "User-provided Codebuff session token, 2026-12-20."
+      }
+    ]
+  },
   "gitcode": {
     "keys": [
       {

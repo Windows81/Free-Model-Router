@@ -1,5 +1,5 @@
 // Converted from TypeScript to plain JS (types erased).
-import { order_keys_by_health } from "../shared/key-health.js";
+import { order_keys_by_health } from "../../shared/key-health.js";
 /** Upstream ids that name the same model under a shorter suffix. */
 const CANONICAL_ALIASES = {
     "nemotron-3-ultra-550b": "nemotron-3-ultra-550b-a55b",
@@ -66,9 +66,12 @@ export const merge_candidates = (candidates) => {
                 baseURL: candidate.baseURL,
                 modelID: candidate.upstream_id,
                 apiKey: candidate.apiKey,
+                apiKeySupplier: candidate.apiKeySupplier,
                 extraBody: candidate.extraBody,
                 adaptRequest: candidate.adaptRequest,
                 retryOn400: candidate.retryOn400,
+                headers: candidate.headers,
+                onDispose: candidate.onDispose,
                 maxOutputTokens: candidate.output,
             })),
         });

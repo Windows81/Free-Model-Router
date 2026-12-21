@@ -1,12 +1,13 @@
 // @bun
 // src/sources.ts
 import keysFile from "../keys.json";
+import { reasoning_history_adapter } from "./reasoning-history-adapter.js";
+import * as codebuff_adapter from "./codebuff-adapter.js";
 var KILO_BASE_URL = "https://api.kilo.ai/api/gateway/v1";
 var BLOCKRUN_BASE_URL = "https://blockrun.ai/api/v1";
 var CHEAP_INFERENCE_BASE_URL = "https://api.cheaperinference.com/v1";
 var NOUS_BASE_URL = "https://inference-api.nousresearch.com/v1";
 var OVH_BASE_URL = "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1";
-var ONE_AI_BASE_URL = "https://api.oneaiapikey.com/v1";
 var VIREONIX_BASE_URL = "https://vireonix.ai/v1";
 var NVIDIA_BASE_URL = "https://integrate.api.nvidia.com/v1";
 var ZHIPUAI_BASE_URL = "https://open.bigmodel.cn/api/paas/v4";
@@ -20,7 +21,6 @@ var KITANI_FREE_IDS = new Set([
   "qwen/qwen3.8-27b-uncensored"
 ]);
 var XKIRO_BASE_URL = "https://api.xkiro.com/v1";
-var MYRIKKO_BASE_URL = "https://myrikko.ai/v1";
 var BANSOS_BASE_URL = "https://bansos.gratis/v1";
 var FRAUNHOFER_BASE_URL = "https://ollama.fit.fraunhofer.de/api";
 var GITCODE_BASE_URL = "https://api-ai.gitcode.com/v1";
@@ -55,6 +55,8 @@ var MISTRAL_CODESTRAL_IDS = new Set([
   "codestral-latest",
   "mistral-code-latest"
 ]);
+var CODEBUFF_BASE_URL = "https://www.codebuff.com/api/v1";
+var REFLECTION_BASE_URL = "https://api.reflection.ai/openai/v1";
 var FRAUNHOFER_CHAT_MODELS = new Set([
   "deepseek/deepseek-v4-flash",
   "google/gemma-4-31b-it",
@@ -66,11 +68,7 @@ var FRAUNHOFER_CHAT_MODELS = new Set([
 var source_keys = (source) => (keysFile[source]?.keys ?? []).map((entry) => String(entry?.value ?? "")).filter(Boolean);
 var first_key = (source) => source_keys(source)[0];
 var rest_keys = (source) => source_keys(source).slice(1);
-var ci_reasoning = (message) => message?.role === "assistant" ? { ...message, reasoning_content: message.reasoning_content || " " } : message;
-var cheapinference_reasoning_history_adapter = (body) => ({
-  ...body,
-  messages: Array.isArray(body.messages) ? body.messages.map(ci_reasoning) : body.messages
-});
+// reasoning_history_adapter is imported from reasoning-history-adapter.js
 var cheapinference_summary_retry_adapter = (body) => {
   const messages = Array.isArray(body.messages) ? body.messages : [];
   const system_messages = messages.filter((message) => message?.role === "system");
@@ -150,7 +148,7 @@ var DISCOVERED_SOURCES = [
     fallbackApiKeys: rest_keys("cheapinference"),
     priority: 0,
     is_free: is_zero_cost_model,
-    adaptRequest: cheapinference_reasoning_history_adapter,
+    adaptRequest: reasoning_history_adapter,
     retryOn400: cheapinference_summary_retry_adapter
   },
   {
@@ -233,6 +231,7 @@ var DISCOVERED_SOURCES = [
     min_context: 200000,
     ttl_hours: 6
   },
+
   {
     key: "fraunhofer",
     label: "Fraunhofer Ollama",
@@ -246,6 +245,7 @@ var DISCOVERED_SOURCES = [
     min_context: 200000,
     ttl_hours: 6
   },
+
   {
     key: "gitcode",
     label: "GitCode",
@@ -259,6 +259,7 @@ var DISCOVERED_SOURCES = [
     min_context: 200000,
     ttl_hours: 6
   },
+
   {
     key: "mistral",
     label: "Mistral Codestral",
@@ -272,6 +273,7 @@ var DISCOVERED_SOURCES = [
     min_context: 200000,
     ttl_hours: 6
   },
+
   {
     key: "opengateway",
     label: "OpenGateway",
@@ -285,6 +287,7 @@ var DISCOVERED_SOURCES = [
     min_context: 200000,
     ttl_hours: 6
   },
+
   {
     key: "nextrouter",
     label: "NextRouter",
@@ -339,23 +342,28 @@ var STATIC_CANDIDATES = [
     name: model.name,
     canonical: model.canonical
   })),
-  ...rest_keys("zhipuai").concat(first_key("zhipuai") ? [first_key("zhipuai")] : []).flatMap((apiKey) => ZHIPUAI_FREE_MODELS.map((model) => ({
-    source_key: "zhipuai",
-    source_label: "ZhipuAI",
-    priority: 8,
-    upstream_id: model.id,
-    baseURL: ZHIPUAI_BASE_URL,
-    apiKey,
-    context: model.context,
+  ...["deepseek/deepseek-v4-pro", "deepseek/deepseek-v4-flash", "minimax/minimax-m3", "openai/gpt-5.6-luna", "mimo/mimo-v2.5", "z-ai/glm-5.2", "poolside/laguna-s-2.1", "openrouter/poolside/laguna-s-2.1", "inclusionai/ling-3.0-flash:free", "crof/greg-2-ultra", "crof/greg-2-super", "anthropic/claude-fable-5", "google/gemini-2.5-flash-lite", "google/gemini-3.1-flash-lite", "google/gemini-3.5-flash-lite"].map((mid) => ({
+    source_key: "codebuff",
+    source_label: "Codebuff",
+    priority: 16,
+    upstream_id: mid,
+    baseURL: CODEBUFF_BASE_URL,
+    apiKey: first_key("codebuff"),
+    context: 200000,
     output: 65536,
     inputs: ["text"],
-    name: model.name,
-    canonical: model.canonical
-  }))),
+    name: mid,
+    canonical: mid,
+    adaptRequest: codebuff_adapter.adaptRequest,
+    onDispose: codebuff_adapter.releaseCurrent,
+    headers: codebuff_adapter.headers,
+  })),
 ];
+codebuff_adapter.configure(first_key("codebuff"), "3bb1a503-e66c-4120-af28-282b132d5619");
 export {
   AIRFORCE_BASE_URL,
   BANSOS_BASE_URL,
+  CODEBUFF_BASE_URL,
   BLOCKRUN_BASE_URL,
   CHEAP_INFERENCE_BASE_URL,
   DISCOVERED_SOURCES,

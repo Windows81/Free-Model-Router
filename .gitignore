@@ -4,3 +4,7 @@ node_modules/
 
 # Superseded local plugin, provenance only (holds a dead key file)
 legacy/
+
+# Generated files
+index.normalized.mjs
+index.normalized.mjs.hash
