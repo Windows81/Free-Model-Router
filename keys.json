@@ -336,5 +336,13 @@
         "provenance": "User-provided 2026-12-21. Verified: GET /v1/models -> 200 (469 models), chat completion -> 200, no rate-limit headers in response. Free models bill $0/token. Rate limits are best-effort/unpublished."
       }
     ]
+  },
+  "felo": {
+    "keys": [
+      {
+        "value": "fk-6M2CZarbAblhT4nb8aDIhj5UEQYiX7OR9CvpPqfbTWOHkeHU",
+        "provenance": "User-provided 2026-12-21. Chat probe 200 on paid models (ergo-1.0). Free :free models hit KEY_QUOTA_EXCEEDED spend limit and upstream 429. Kept as fallback per user request."
+      }
+    ]
   }
 }
