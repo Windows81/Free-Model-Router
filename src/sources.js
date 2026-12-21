@@ -6,6 +6,8 @@ import * as codebuff_adapter from "./codebuff-adapter.js";
 var KILO_BASE_URL = "https://api.kilo.ai/api/gateway/v1";
 var BLOCKRUN_BASE_URL = "https://blockrun.ai/api/v1";
 var CHEAP_INFERENCE_BASE_URL = "https://api.cheaperinference.com/v1";
+var FELO_BASE_URL = "https://openapi.felo.ai/api/v1";
+var OPENPATHS_BASE_URL = "https://openpaths.io/v1";
 var NOUS_BASE_URL = "https://inference-api.nousresearch.com/v1";
 var OVH_BASE_URL = "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1";
 var VIREONIX_BASE_URL = "https://vireonix.ai/v1";
@@ -164,7 +166,29 @@ var is_zero_cost_model = (entry) => {
     return entry.access.available === true;
   return true;
 };
+var is_felo_free = (entry) => {
+  const id = String(entry?.id ?? "");
+  return id.endsWith(":free") || id.endsWith("-free");
+};
 var DISCOVERED_SOURCES = [
+  {
+    key: "felo",
+    label: "Felo",
+    baseURL: FELO_BASE_URL,
+    apiKey: first_key("felo"),
+    fallbackApiKeys: rest_keys("felo"),
+    priority: 0,
+    is_free: is_felo_free
+  },
+  {
+    key: "openpaths",
+    label: "OpenPaths",
+    baseURL: OPENPATHS_BASE_URL,
+    apiKey: first_key("openpaths"),
+    fallbackApiKeys: rest_keys("openpaths"),
+    priority: 0,
+    is_free: is_zero_cost_model
+  },
   {
     key: "cheapinference",
     label: "CheapInference",
@@ -506,6 +530,8 @@ export {
   NOUS_BASE_URL,
   GREXLABS_BASE_URL,
   NVIDIA_BASE_URL,
+  FELO_BASE_URL,
+  OPENPATHS_BASE_URL,
   OVH_BASE_URL,
   STATIC_CANDIDATES,
   VIREONIX_BASE_URL,
