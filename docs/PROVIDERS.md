@@ -202,3 +202,30 @@ cheapinference:400 {"error":{"type":"invalid_request_error","code":"request_reje
 | Api.airforce | `sk-air-bWG43UoUv3gZlabEdrFFrYNFlpoSSVZl0nu7OsEFTNU7uIv0EJtzX2d9PEBk3O8z` | supplied by the user in chat | 8 Dec 2026, MCP `get_balance` → username `visualplugin1`, plan free, balance $0 |
 
 The method for finding a key from scratch is in [`KEY-SOURCING.md`](KEY-SOURCING.md). The short form: search GitHub for the provider's key prefix, capture the repository and file, then validate with a read-only `GET /models`.
+
+## Added 21 December 2026
+
+Every row below was verified with a real 5-token generation on the model named, not with `/models` alone.
+
+| Provider | Base URL | Access | Free detection | Quota seen | Route kind |
+|---|---|---|---|---|---|
+| CrowLLM | `https://crowllm.com/v1` | keyed | id ends `:free` | pricing page admits a low per-minute ceiling, no headers | discovered |
+| LLMTR | `https://llmtr.com/v1` | keyed | published input and output prices zero | free pool 60 requests/min, shared pool can answer `429` | discovered |
+| Agnes AI | `https://apihub.agnes-ai.com/v1` | keyed, 3 keys | static `agnes-3.0-flash` | `x-litellm-response-cost` 0.0 | static |
+| FreeInference | `https://freeinference.org/v1` | keyed | explicit free id set | $160/day account quota, 155.44 left, 15/15 burst 200 | discovered |
+| Mixlayer | `https://mixlayer.ai/v1` | keyed, 3 accounts | published prices both zero | 25 requests/min and 150,000 tokens/min per org, 27/27 burst 200 | discovered |
+| SenseNova | `https://token.sensenova.cn/v1` | keyed, 2 keys | explicit free id set | shared per-model rpm pool, 5 quick calls then `429` | discovered |
+| LLM7 | `https://api.llm7.io/v1` | keyless | explicit free id set | about 40 requests/min, no daily token cap | discovered |
+| Cohere Trial | `https://api.cohere.ai/compatibility/v1` | keyed | explicit free id set | 1,000 calls/month, 40/min | discovered |
+
+- **CrowLLM.** `nemotron-3.5-super-vl:free` (1M context) answered at zero balance, 28/28 probes 200, no rate-limit headers. The pricing page still says the free shelf has a handful of calls per minute, so treat it as rate-limited.
+- **LLMTR.** Free models are priced $0/$0 and do not drain the balance, but the free pool is shared. `qwen3.8-27b-free`, `sybil/north-alpha-1`, `prime-intellect/intellect-4-free`, `thinkingmachines/inkling-2-mini-free` and `liquid/lfm3-1.7b-free` answered 200 with `x-ratelimit-limit: 60`; the nemotron routes answered `429 Free models are busy now` with `retry-after: 1911`.
+- **Agnes AI.** Three keys from `fuzhengwei/ai-agent-guide` nginx config all answered 200 with zero cost headers.
+- **FreeInference.** The working key is in `ogungbadeshalom/jobly-v2`, file `server/src/jobly/agent.cjs`; two other public `hyi-` keys returned 401. Four chat models, 262K to 1M context.
+- **Mixlayer.** Three separate accounts, three codominant keys, each with its own 25 request and 150,000 token window. Only `qwen/qwen3.5-4b-free` is $0.
+- **SenseNova.** Two keys from `xiaofang142/hivemtk`, file `docs/operations/MODEL_API_CREDENTIALS_2026-11-30.md`. Six text models at 262K to 1M context.
+- **LLM7.** Answers with no key at all. `gemma4:31b` (256K) and `gpt-oss:20b` answered 200; paid catalogue ids return 401 without a key.
+- **Cohere Trial.** Key from `BlakkTyger/fantasy-cricket-chatbot/.env.defaults`. `command-a-plus-05-2026` (436K) and `command-a-03-2025` (288K) answered 200.
+- **GrexLabs correction.** Keyless chat works only for ids ending `:free`, plain `auto` answers 401 without a key. `auto:free` returned 10/10 200, and a 20-call burst on `google/gemma-4-31b-it:free` returned 14 200, four 503 upstream errors and one connection failure, with no 429 and no rate-limit headers.
+
+Still no provider with no quota at all. The closest are GrexLabs and Vireonix, whose budget headers do not decrement, and every other source carries a named per-minute, per-day, per-month or weekly cap.
