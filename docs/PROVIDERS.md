@@ -10,7 +10,6 @@ Verified 29 November 2026 unless the row says otherwise.
 |---|---|---|---|---|---|
 | 0 | CheapInference | key | `is_free === true` or id ends `:free` | no per-minute throttle seen in 50 concurrent probes | discovered |
 | 0 | OpenPaths | key | published price 0 per token | best-effort rate limits, tokens/day unspecified, no published fixed quota | discovered |
-| 0 | Felo | key | model id ends `:free` | tokens/day not published, no rate-limit headers observed | discovered |
 | 1 | BlockRun | keyless | `billing_mode === "free"` | 300 requests/hour/IP | discovered |
 | 2 | Kilo | keyless | `isFree === true` or id ends `:free` | 200 requests/hour/IP | discovered |
 | 3 | Nous Portal | key | id ends `:free` | 400 requests/min, 16,800/hour, 2M tokens/min | discovered |

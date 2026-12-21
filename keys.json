@@ -336,13 +336,5 @@
         "provenance": "User-provided 2026-12-21. Verified: GET /v1/models -> 200 (469 models), chat completion -> 200, no rate-limit headers in response. Free models bill $0/token. Rate limits are best-effort/unpublished."
       }
     ]
-  },
-  "felo": {
-    "keys": [
-      {
-        "value": "fk-6M2CZarbAblhT4nb8aDIhj5UEQYiX7OR9CvpPqfbTWOHkeHU",
-        "provenance": "User-provided 2026-12-21. Verified: GET /v1/models -> 200 (239 models), chat completion -> 200, no rate-limit headers. 23 models with :free suffix, several with 200K+ context. Tokens/day not published."
-      }
-    ]
   }
 }
