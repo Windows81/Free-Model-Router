@@ -63,6 +63,8 @@ var FREEINFERENCE_BASE_URL = "https://freeinference.org/v1";
 var MIXLAYER_BASE_URL = "https://mixlayer.ai/v1";
 var SENSENOVA_BASE_URL = "https://token.sensenova.cn/v1";
 var LLM7_BASE_URL = "https://api.llm7.io/v1";
+var COHERE_BASE_URL = "https://api.cohere.ai/compatibility/v1";
+var COHERE_FREE_IDS = new Set(["command-a-plus-05-2026", "command-a-03-2025"]);
 var SENSENOVA_FREE_IDS = new Set([
   "kimi-k3",
   "deepseek-flash",
@@ -393,6 +395,18 @@ var DISCOVERED_SOURCES = [
     is_free: (entry) => LLM7_FREE_IDS.has(String(entry?.id ?? "")),
     default_context: 256000,
     priority: 22,
+    min_context: 200000,
+    ttl_hours: 6
+  },
+  {
+    key: "cohere",
+    label: "Cohere Trial",
+    baseURL: COHERE_BASE_URL,
+    apiKey: first_key("cohere"),
+    models_url: "https://api.cohere.ai/compatibility/v1/models",
+    is_free: (entry) => COHERE_FREE_IDS.has(String(entry?.id ?? "")),
+    default_context: 436000,
+    priority: 23,
     min_context: 200000,
     ttl_hours: 6
   },];

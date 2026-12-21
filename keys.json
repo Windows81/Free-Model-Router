@@ -312,5 +312,13 @@
         "provenance": "same document, API Key 2. Verified 2026-12-21: 200 while Key 1 was rpm exhausted. Shared per-model resource pool."
       }
     ]
+  },
+  "cohere": {
+    "keys": [
+      {
+        "value": "ImZLlll10FZDiqWEKZRlXNBTvS9uv7H51Oqfy3P9",
+        "provenance": "BlakkTyger/fantasy-cricket-chatbot/.env.defaults. Verified 2026-12-21: command-a-plus-05-2026 (436K ctx) and command-a-03-2025 (288K) return 200 via https://api.cohere.ai/compatibility/v1. Trial caps x-endpoint-monthly-call-limit 1000, x-trial-endpoint-call-limit 40."
+      }
+    ]
   }
 }
