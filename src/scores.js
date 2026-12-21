@@ -15,6 +15,16 @@ const QUALITY_NOTES = {
     "nemotron-3.5-super-vl": { score: 14, ttft_seconds: null },
     "nemotron-3-ultra-550b-a55b": { score: 12, ttft_seconds: null },
     "nemotron-3.5-lightning": { score: 6, ttft_seconds: null },
+    // Fresh Artificial Analysis Intelligence Index readings, 2026-12-21.
+    // GLM-5.3-Flash: #12/16, 26 (benchmark TTFT 85.35 s, so no gateway TTFT
+    // reading yet — leave null until a measured first-token time exists).
+    "glm-5.3-flash": { score: 26, ttft_seconds: null },
+    // Step 5 (StepFun): #43/62, 36 (benchmark TTFT 25.92 s).
+    "step-5": { score: 36, ttft_seconds: null },
+    "step-5-preview": { score: 36, ttft_seconds: null },
+    // Not yet measured by Artificial Analysis as of 2026-12-21: minimax-m2.7
+    // (deprecated, N/A), intellect-4 (absent), agnes-3.0-flash (custom),
+    // deepseek-v4-flash-0731 (N/A). Unscored models rank below every scored one.
 };
 /**
  * Above this, the wait before the first answer token outweighs any quality
