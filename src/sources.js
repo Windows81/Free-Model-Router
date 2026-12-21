@@ -353,6 +353,7 @@ var DISCOVERED_SOURCES = [
     label: "Mixlayer",
     baseURL: MIXLAYER_BASE_URL,
     apiKey: first_key("mixlayer"),
+    fallbackApiKeys: rest_keys("mixlayer"),
     models_url: "https://mixlayer.ai/v1/models",
     is_free: is_zero_cost_model,
     default_context: 262144,
