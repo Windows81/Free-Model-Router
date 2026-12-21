@@ -227,5 +227,6 @@ Every row below was verified with a real 5-token generation on the model named, 
 - **LLM7.** Answers with no key at all. `gemma4:31b` (256K) and `gpt-oss:20b` answered 200; paid catalogue ids return 401 without a key.
 - **Cohere Trial.** Key from `BlakkTyger/fantasy-cricket-chatbot/.env.defaults`. `command-a-plus-05-2026` (436K) and `command-a-03-2025` (288K) answered 200.
 - **GrexLabs correction.** Keyless chat works only for ids ending `:free`, plain `auto` answers 401 without a key. `auto:free` returned 10/10 200, and a 20-call burst on `google/gemma-4-31b-it:free` returned 14 200, four 503 upstream errors and one connection failure, with no 429 and no rate-limit headers.
+- **GrexLabs long-prompt limit.** The declared 262,144 context is not usable in practice. On `google/gemma-4-31b-it:free`, a 10-word prompt answered 200 with `prompt_tokens: 132`, while 1,000, 4,000, 16,000 and 40,000-word unique prompts all answered 503 with upstream `413`/`402`/`403` attempts. Treat GrexLabs as short-prompt only until a real long-context reply is observed.
 
 Still no provider with no quota at all. The closest are GrexLabs and Vireonix, whose budget headers do not decrement, and every other source carries a named per-minute, per-day, per-month or weekly cap.
