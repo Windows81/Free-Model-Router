@@ -294,6 +294,10 @@
       {
         "value": "sk_mxl_phIeqSCd_uZXf_QdSxVCremwW0gAt6cxEXCQEtO6KurU0WRAnWic",
         "provenance": "Second Mixlayer account, user-supplied 2026-12-21. Verified: qwen/qwen3.5-4b-free 200, independent 25-req/150K-token rate-limit window."
+      },
+      {
+        "value": "sk_mxl_W8T6t4F1_xyyj_ZreTAB2Nu6HCC7vo5FrfWdRpndKd-D31dzwN0w",
+        "provenance": "Third Mixlayer account, user-supplied 2026-12-21. Verified: qwen/qwen3.5-4b-free 200, fresh independent 25-req/150K-token window."
       }
     ]
   }
