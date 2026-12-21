@@ -60,6 +60,7 @@ var CROWLLM_BASE_URL = "https://crowllm.com/v1";
 var LLMTR_BASE_URL = "https://llmtr.com/v1";
 var AGNES_BASE_URL = "https://apihub.agnes-ai.com/v1";
 var FREEINFERENCE_BASE_URL = "https://freeinference.org/v1";
+var MIXLAYER_BASE_URL = "https://mixlayer.ai/v1";
 var FREEINFERENCE_FREE_IDS = new Set([
   "glm-5.3-flash",
   "qwen3.6-35b",
@@ -344,6 +345,18 @@ var DISCOVERED_SOURCES = [
     is_free: (entry) => FREEINFERENCE_FREE_IDS.has(String(entry?.id ?? "")),
     default_context: 262144,
     priority: 8,
+    min_context: 200000,
+    ttl_hours: 6
+  },
+  {
+    key: "mixlayer",
+    label: "Mixlayer",
+    baseURL: MIXLAYER_BASE_URL,
+    apiKey: first_key("mixlayer"),
+    models_url: "https://mixlayer.ai/v1/models",
+    is_free: is_zero_cost_model,
+    default_context: 262144,
+    priority: 20,
     min_context: 200000,
     ttl_hours: 6
   },];

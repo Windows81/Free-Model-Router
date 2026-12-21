@@ -284,5 +284,13 @@
         "provenance": "ogungbadeshalom/jobly-v2, server/src/jobly/agent.cjs. Verified 2026-12-21: 4 chat models 200, $160/day account quota, $155.44 remaining, 15/15 burst 200, no rate-limit headers."
       }
     ]
+  },
+  "mixlayer": {
+    "keys": [
+      {
+        "value": "sk_mxl_MW0bJbmA_YmaEaAFfaYF_5Hkq6vfYl4KjWJkvta3VVBAt5wNjBCg",
+        "provenance": "User-supplied 2026-12-21. Verified: qwen/qwen3.5-4b-free (262144 ctx, $0/$0) returns 200, 27/27 burst 200. Headers show x-ratelimit-limit-requests 25 and x-ratelimit-limit-tokens 150000. Only zero-price model in the catalog."
+      }
+    ]
   }
 }
