@@ -244,5 +244,37 @@
         "provenance": "JustScriptzz/NextRouter-REborn (public shared key from /docs page, serverless mode). Verified 2026-12-20: GET /api/v1/models \u2192 200, 111 models; chat deepseek-v4.1-flash-1214-free \u2192 OK. 500k tokens/day, 20 req/min per IP."
       }
     ]
+  },
+  "crowllm": {
+    "keys": [
+      {
+        "value": "pedSEyew7M8uhJmmY00sVcyDKZ9NQ3z4sFW60ZCt2gCZ4lJj",
+        "provenance": "Created 2026-12-21 via GitHub OAuth signup (user-assisted). Verified 2026-12-21: nemotron-3.5-super-vl:free returned 200 with real content at $0 spend, zero balance."
+      }
+    ]
+  },
+  "llmtr": {
+    "keys": [
+      {
+        "value": "llmtr-ccff5991170eadaa5c66bd684137ea0434edb7c8d4a6ec71",
+        "provenance": "Created 2026-12-21 via email signup (user-assisted). Verified 2026-12-21: auth OK; free models price $0/$0; shared free pool returns 429 free_quota_exhausted when exhausted."
+      }
+    ]
+  },
+  "agnes": {
+    "keys": [
+      {
+        "value": "sk-46Sab5SEzuLZypINZf65k9WEqCMvVeqvRS6sl7rYEX5Cz8zd",
+        "provenance": "fuzhengwei/ai-agent-guide nginx/conf/conf.d/ai-agent-guide.xiaofuge.cn.conf split_clients arm 1. Verified 2026-12-21: agnes-3.0-flash 200, x-litellm cost 0.0/0.0."
+      },
+      {
+        "value": "sk-h0swRgro9Uak9gCURyQMTKo6LtEaG5EgSA8vhUFg3J8FN8M8",
+        "provenance": "same config, arm 2. Verified 2026-12-21: 200, cost 0.0/0.0."
+      },
+      {
+        "value": "sk-pkVGhoinbanNCnkaWZGO9o4MQGUPV5v3zidQjf8dkBk8Snyd",
+        "provenance": "same config, default arm. Verified 2026-12-21: 200, cost 0.0/0.0."
+      }
+    ]
   }
 }

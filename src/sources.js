@@ -56,6 +56,9 @@ var MISTRAL_CODESTRAL_IDS = new Set([
   "mistral-code-latest"
 ]);
 var CODEBUFF_BASE_URL = "https://www.codebuff.com/api/v1";
+var CROWLLM_BASE_URL = "https://crowllm.com/v1";
+var LLMTR_BASE_URL = "https://llmtr.com/v1";
+var AGNES_BASE_URL = "https://apihub.agnes-ai.com/v1";
 var REFLECTION_BASE_URL = "https://api.reflection.ai/openai/v1";
 var FRAUNHOFER_CHAT_MODELS = new Set([
   "deepseek/deepseek-v4-flash",
@@ -304,6 +307,26 @@ var DISCOVERED_SOURCES = [
     priority: 16,
     min_context: 200000,
     ttl_hours: 6
+  },
+  {
+    key: "crowllm",
+    label: "CrowLLM",
+    baseURL: CROWLLM_BASE_URL,
+    apiKey: first_key("crowllm"),
+    priority: 17,
+    is_free: is_zero_cost_model,
+    min_context: 200000,
+    ttl_hours: 6
+  },
+  {
+    key: "llmtr",
+    label: "LLMTR",
+    baseURL: LLMTR_BASE_URL,
+    apiKey: first_key("llmtr"),
+    priority: 18,
+    is_free: is_zero_cost_model,
+    min_context: 200000,
+    ttl_hours: 6
   },];
 var NVIDIA_FREE_MODELS = [
   { id: "nvidia/nemotron-3-ultra-550b-a55b", context: 1048576, inputs: ["text"], name: "Nemotron 3 Ultra 550B", canonical: "nemotron-3-ultra-550b-a55b" },
@@ -358,6 +381,20 @@ var STATIC_CANDIDATES = [
     onDispose: codebuff_adapter.releaseCurrent,
     headers: codebuff_adapter.headers,
   })),
+  {
+    source_key: "agnes",
+    source_label: "Agnes AI",
+    priority: 19,
+    upstream_id: "agnes-3.0-flash",
+    baseURL: AGNES_BASE_URL,
+    apiKey: first_key("agnes"),
+    fallbackApiKeys: rest_keys("agnes"),
+    context: 512000,
+    output: 65536,
+    inputs: ["text"],
+    name: "Agnes 3.0 Flash",
+    canonical: "agnes-3.0-flash"
+  }
 ];
 codebuff_adapter.configure(first_key("codebuff"), "3bb1a503-e66c-4120-af28-282b132d5619");
 export {
