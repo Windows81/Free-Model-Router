@@ -177,7 +177,7 @@ var DISCOVERED_SOURCES = [
     baseURL: FELO_BASE_URL,
     apiKey: first_key("felo"),
     fallbackApiKeys: rest_keys("felo"),
-    priority: 0,
+    priority: 25,
     is_free: is_felo_free
   },
   {
