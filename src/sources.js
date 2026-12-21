@@ -61,6 +61,17 @@ var LLMTR_BASE_URL = "https://llmtr.com/v1";
 var AGNES_BASE_URL = "https://apihub.agnes-ai.com/v1";
 var FREEINFERENCE_BASE_URL = "https://freeinference.org/v1";
 var MIXLAYER_BASE_URL = "https://mixlayer.ai/v1";
+var SENSENOVA_BASE_URL = "https://token.sensenova.cn/v1";
+var LLM7_BASE_URL = "https://api.llm7.io/v1";
+var SENSENOVA_FREE_IDS = new Set([
+  "kimi-k3",
+  "deepseek-flash",
+  "sensenova-6.8-flash",
+  "glm-5.3",
+  "sensenova-6.9-flash",
+  "sensenova-6.8-flash-lite"
+]);
+var LLM7_FREE_IDS = new Set(["gemma4:31b", "gpt-oss:20b"]);
 var FREEINFERENCE_FREE_IDS = new Set([
   "glm-5.3-flash",
   "qwen3.6-35b",
@@ -201,7 +212,7 @@ var DISCOVERED_SOURCES = [
     label: "GrexLabs",
     baseURL: GREXLABS_BASE_URL,
     priority: 12,
-    is_free: is_zero_cost_model,
+    is_free: (entry) => String(entry?.id ?? "").endsWith(":free"),
     min_context: 200000,
     ttl_hours: 6
   },
@@ -358,6 +369,30 @@ var DISCOVERED_SOURCES = [
     is_free: is_zero_cost_model,
     default_context: 262144,
     priority: 20,
+    min_context: 200000,
+    ttl_hours: 6
+  },
+  {
+    key: "sensenova",
+    label: "SenseNova",
+    baseURL: SENSENOVA_BASE_URL,
+    apiKey: first_key("sensenova"),
+    fallbackApiKeys: rest_keys("sensenova"),
+    models_url: "https://token.sensenova.cn/v1/models",
+    is_free: (entry) => SENSENOVA_FREE_IDS.has(String(entry?.id ?? "")),
+    default_context: 1048576,
+    priority: 21,
+    min_context: 200000,
+    ttl_hours: 6
+  },
+  {
+    key: "llm7",
+    label: "LLM7",
+    baseURL: LLM7_BASE_URL,
+    models_url: "https://api.llm7.io/v1/models",
+    is_free: (entry) => LLM7_FREE_IDS.has(String(entry?.id ?? "")),
+    default_context: 256000,
+    priority: 22,
     min_context: 200000,
     ttl_hours: 6
   },];
