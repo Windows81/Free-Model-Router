@@ -59,6 +59,13 @@ var CODEBUFF_BASE_URL = "https://www.codebuff.com/api/v1";
 var CROWLLM_BASE_URL = "https://crowllm.com/v1";
 var LLMTR_BASE_URL = "https://llmtr.com/v1";
 var AGNES_BASE_URL = "https://apihub.agnes-ai.com/v1";
+var FREEINFERENCE_BASE_URL = "https://freeinference.org/v1";
+var FREEINFERENCE_FREE_IDS = new Set([
+  "glm-5.3-flash",
+  "qwen3.6-35b",
+  "qwen4-35b-a3b",
+  "deepseek-v4-flash"
+]);
 var REFLECTION_BASE_URL = "https://api.reflection.ai/openai/v1";
 var FRAUNHOFER_CHAT_MODELS = new Set([
   "deepseek/deepseek-v4-flash",
@@ -325,6 +332,18 @@ var DISCOVERED_SOURCES = [
     apiKey: first_key("llmtr"),
     priority: 18,
     is_free: is_zero_cost_model,
+    min_context: 200000,
+    ttl_hours: 6
+  },
+  {
+    key: "freeinference",
+    label: "FreeInference",
+    baseURL: FREEINFERENCE_BASE_URL,
+    apiKey: first_key("freeinference"),
+    models_url: "https://freeinference.org/v1/models",
+    is_free: (entry) => FREEINFERENCE_FREE_IDS.has(String(entry?.id ?? "")),
+    default_context: 262144,
+    priority: 8,
     min_context: 200000,
     ttl_hours: 6
   },];
