@@ -163,6 +163,15 @@
     "free_remaining": 615220
    },
    {
+    "label": "user's own key (VisualPlugin), supplied 2026-12-22",
+    "value": "sk-xt-08e164239cdf6ccc710ee94a5b1cc0069512e694c81086e3",
+    "account": "VisualPlugin",
+    "email": "aboshadi.n.ahmed@gmail.com",
+    "free_used_today": 0,
+    "free_limit_today": 500000,
+    "free_remaining": 500000
+   },
+   {
     "label": "VedantA2006/Autonomus-Research-Engine- adaptive_research_engine.py",
     "value": "sk-xt-1dc973494821225078a9998e3b94c3f7f2bf888a89902d96",
     "account": "SAMEET PISAL",
