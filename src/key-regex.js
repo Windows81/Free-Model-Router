@@ -118,28 +118,30 @@ export const ALL = [...STRICT, ...LOOSE];
 
 /**
  * GitHub code search export. The web UI's regex engine (RE2) rejects
- * look-around and backreferences, so boundaries and the placeholder guard
- * cannot cross over. These are the same 13 shapes with guards stripped.
- * Run the guarded suite (scan) on downloaded files to re-apply precision.
+ * look-around and backreferences, so the local boundaries cannot cross over.
+ * RE2 does accept \b, so every shape keeps its word-boundary anchors here —
+ * an unanchored [A-Za-z0-9]{32} matches inside any URL or base64 blob. The
+ * placeholder guard is dropped (needs backreference); the guarded suite
+ * (scan) re-applies it on downloaded files.
  */
 export const GH = [
-  ["sk-dashed", /sk-[a-z]+-[A-Za-z0-9_-]{30,64}/],
-  ["sk-underscored", /sk_[a-z]+_[A-Za-z0-9_-]{40,64}/],
-  ["dashed-token", /[a-z]{2,8}-[A-Za-z0-9_-]{40,80}/],
-  ["underscore-token", /[a-z]{2,8}_[A-Za-z0-9_-]{30,80}/],
-  ["word_live_hex", /[a-z]{2,8}_live_[0-9a-f]{32,64}/],
-  ["word_public", /[a-z]{2,8}_public_[a-z0-9_]{10,30}/],
-  ["nvapi", /nvapi-[A-Za-z0-9_-]{50,70}/],
-  ["hex32-dot-alnum16", /[0-9a-f]{32}\.[A-Za-z0-9]{16}/],
-  ["sk-hex32", /sk-[0-9a-f]{32}/],
-  ["sk-short", /sk-[A-Za-z0-9]{18,24}/],
-  ["sk-32to48", /sk-[A-Za-z0-9]{32,48}/],
-  ["bare-24", /[A-Za-z0-9]{24}/],
-  ["bare-32", /[A-Za-z0-9]{32}/],
-  ["bare-40", /[A-Za-z0-9]{40}/],
-  ["bare-48", /[A-Za-z0-9]{48}/],
-  ["uuid", /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/],
-  ["jwt", /eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}/],
+  ["sk-dashed", /\bsk-[a-z]+-[A-Za-z0-9_-]{30,64}/],
+  ["sk-underscored", /\bsk_[a-z]+_[A-Za-z0-9_-]{40,64}/],
+  ["dashed-token", /\b[a-z]{2,8}-[A-Za-z0-9_-]{40,80}/],
+  ["underscore-token", /\b[a-z]{2,8}_[A-Za-z0-9_-]{30,80}/],
+  ["word_live_hex", /\b[a-z]{2,8}_live_[0-9a-f]{32,64}\b/],
+  ["word_public", /\b[a-z]{2,8}_public_[a-z0-9_]{10,30}/],
+  ["nvapi", /\bnvapi-[A-Za-z0-9_-]{50,70}/],
+  ["hex32-dot-alnum16", /\b[0-9a-f]{32}\.[A-Za-z0-9]{16}\b/],
+  ["sk-hex32", /\bsk-[0-9a-f]{32}\b/],
+  ["sk-short", /\bsk-[A-Za-z0-9]{18,24}\b/],
+  ["sk-32to48", /\bsk-[A-Za-z0-9]{32,48}\b/],
+  ["bare-24", /\b[A-Za-z0-9]{24}\b/],
+  ["bare-32", /\b[A-Za-z0-9]{32}\b/],
+  ["bare-40", /\b[A-Za-z0-9]{40}\b/],
+  ["bare-48", /\b[A-Za-z0-9]{48}\b/],
+  ["uuid", /\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/],
+  ["jwt", /\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}/],
 ];
 
 /** Build a GitHub code-search query from a GH shape regex. */
