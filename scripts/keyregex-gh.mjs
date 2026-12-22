@@ -49,20 +49,25 @@ const parseGhcs = (out) => {
   return rows;
 };
 
-// Host extractor: any URL in the file, plus any value that sits next to a
-// base-url-ish key name. Returns hostnames, most-plausible first.
+// Host extractor: pulls API-endpoint hosts out of a file. Generic url:/host:/
+// keys in markdown docs are NOT gateway hosts, so a candidate only counts
+// when the key name is API-ish OR the URL path is API-ish (/v1, /api,
+// chat/completions, /models, ollama, openai, /compatible-mode).
+const API_KEY = /(?:baseURL|base_url|baseUrl|apiUrl|api_url|api_base|endpoint|gateway|api_key|apiKey|openai|host_api|API_HOST)\b/i;
+const API_PATH = /\/v1\/?|\/api\/?|chat\/completions|\/models|ollama|compatible-mode|openai/i;
 const extractHosts = (text) => {
   const hosts = [];
-  const urlRe = /(?:baseURL|base_url|baseUrl|apiUrl|api_url|api|url|endpoint|host|domain|gateway)\s*[:=]\s*["'](?:https?:\/\/)?([a-z0-9.-]+\.[a-z]{2,}(?::\d+)?)["']/gi;
+  // Explicit URLs only: https://host/path or host:port. Bare dotted tokens
+  // like sys.path.append or json.stringify are code, not hosts.
+  const urlRe = /https?:\/\/([a-z0-9.-]+\.[a-z]{2,}(?::\d+)?)(\/[^\s"')\]]*)?|\b([a-z0-9-]+\.[a-z]{2,}):\d{2,5}(\/[^\s"')\]]*)?/gi;
   let m;
   while ((m = urlRe.exec(text))) {
-    const h = m[1].toLowerCase().replace(/\/.*$/, "");
-    if (h.includes(".") && !h.includes("localhost") && !hosts.includes(h)) hosts.push(h);
-  }
-  // bare https:// hosts not already caught
-  for (const m of text.matchAll(/https?:\/\/([a-z0-9.-]+\.[a-z]{2,}(?::\d+)?)/gi)) {
-    const h = m[1].toLowerCase().replace(/\/.*$/, "");
-    if (h.includes(".") && !h.includes("localhost") && !hosts.includes(h)) hosts.push(h);
+    const host = (m[1] ?? m[3]).toLowerCase().replace(/\/.*$/, "");
+    const path = m[2] ?? m[4] ?? "";
+    if (!host.includes(".") || host.includes("localhost")) continue;
+    const before = text.slice(Math.max(0, m.index - 40), m.index);
+    if (!API_PATH.test(path) && !API_KEY.test(before)) continue;
+    if (!hosts.includes(host)) hosts.push(host);
   }
   return hosts;
 };
@@ -76,19 +81,53 @@ const probeHost = async (host, key) => {
         signal: AbortSignal.timeout(12000),
       });
       if (models.ok) {
-        const list = (await models.json().catch(() => ({})))?.data;
-        const n = Array.isArray(list) ? list.length : "?";
+        const body = await models.json().catch(() => null);
+        // ALIVE requires an OpenAI-shaped list: data[] of objects with id.
+        const list = Array.isArray(body?.data) ? body.data.filter((m) => typeof m?.id === "string") : [];
+        if (list.length === 0) return { status: models.status, models: 0, chat: "no-model-list" };
         const chat = await fetch(`${base}/chat/completions`, {
           method: "POST",
           headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-          body: JSON.stringify({ model: list?.[0]?.id ?? "auto", messages: [{ role: "user", content: "hi" }], max_tokens: 5 }),
+          body: JSON.stringify({ model: list[0].id, messages: [{ role: "user", content: "hi" }], max_tokens: 5 }),
           signal: AbortSignal.timeout(20000),
         });
-        return { status: chat.status, models: n, chat: chat.ok ? "200" : `${chat.status}` };
+        const chatBody = await chat.json().catch(() => null);
+        const real = chat.ok && Array.isArray(chatBody?.choices) && chatBody.choices.length > 0;
+        return { status: chat.status, models: list.length, chat: real ? "200-real" : `${chat.status}-no-choices` };
       }
     } catch {}
   }
   return null;
+};
+
+// Disjoint first-char buckets for piecewise enumeration. GitHub code search
+// samples broad queries (result_count caps at ~100+ and stops), so splitting
+// a shape's first variable character into disjoint buckets turns one capped
+// query into several complete ones. Every token lands in exactly one bucket.
+// Recipe from the GitHub skill: split by the first variable character, not
+// the whole prefix (shpat_[0-9a-f] -> 16 buckets summing to the real total).
+const BUCKETS = ["0-9", "a-f", "g-z", "A-F", "G-Z"];
+
+/** Replace the first alnum char class in a regex source with a bucket. */
+const bucketSource = (source, bucket) => {
+  const m = source.match(/\[([A-Za-z0-9_^\]-]+)\]/);
+  if (!m) return source;
+  return source.replace(m[0], `[${bucket}]`);
+};
+
+/** Expand a GH shape into piecewise queries when it is broad enough. */
+const splitQueries = (shape, re) => {
+  // Only shapes whose first class spans the full alnum range benefit; hex-only
+  // or dot-anchored shapes are already narrow enough to enumerate.
+  const m = re.source.match(/\[([A-Za-z0-9_-]+)\]/);
+  const first = m ? m[1] : "";
+  if (!/A-Za-z0-9|0-9A-Za-z/.test(first.replace(/-/g, ""))) {
+    return [{ label: shape, query: gh_query(shape) }];
+  }
+  return BUCKETS.map((b) => ({
+    label: `${shape}[${b}]`,
+    query: `content:/(?-i)${bucketSource(re.source, b)}/`,
+  }));
 };
 
 const findings = [];
@@ -99,14 +138,19 @@ const appendFinding = (f) => {
   fs.appendFileSync(findingsPath, JSON.stringify(f) + "\n");
 };
 
+const SPLIT = process.argv.includes("--split");
+
 for (const [shape, re] of GH) {
-  const query = gh_query(shape);
-  const { stdout } = await spawn("ghcs", ["--limit", "10", query]);
-  const countMatch = stdout.match(/result_count=(\d+)/);
-  const count = countMatch ? countMatch[1] : "?";
-  console.log(`\n=== ${shape}: ${count} results`);
-  const rows = parseGhcs(stdout);
-  if (!rows.length) { console.log("  (no rows)"); continue; }
+  const queries = SPLIT ? splitQueries(shape, re) : [{ label: shape, query: gh_query(shape) }];
+  let shapeTotal = 0;
+  for (const { label, query } of queries) {
+    const { stdout } = await spawn("ghcs", ["--limit", "10", query]);
+    const countMatch = stdout.match(/result_count=(\d+)/);
+    const count = countMatch ? countMatch[1] : "?";
+    if (queries.length > 1) shapeTotal += Number(count) || 0;
+    console.log(`\n=== ${label}: ${count} results`);
+    const rows = parseGhcs(stdout);
+    if (!rows.length) { console.log("  (no rows)"); continue; }
   for (const row of rows.slice(0, LIMIT)) {
     const path = row.path ?? "";
     // No file-type filter: GitHub code search only returns textual files, so
@@ -134,7 +178,9 @@ for (const [shape, re] of GH) {
     }
     findings.push({ shape, repo: row.repo, path, shapes: guarded.map((h) => h.shape), keys, hosts, newHosts, count });
     appendFinding(findings[findings.length - 1]);
+    }
   }
+  if (queries.length > 1) console.log(`  -- ${shape} piecewise total: ${shapeTotal}`);
 }
 
 if (PROBE) {
