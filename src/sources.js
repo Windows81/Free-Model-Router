@@ -233,6 +233,12 @@ var DISCOVERED_SOURCES = [
     apiKey: first_key("folkrouter"),
     fallbackApiKeys: rest_keys("folkrouter"),
     priority: 4,
+    // Confirmed dead upstreams (2026-12-22 serial probes): hy4-flash,
+    // solar-mini4, step37-flash, qwen4-max, ernie-5.5-flash, particle-1,
+    // beam-free and ling-flash all return 504/timeout; minimax-m3-flash is a
+    // 404. Only nemotron-lightning, nemotron-ultra and deepseek-v4-flash-0731
+    // consistently answer 200, so exclude everything that does not.
+    exclude_pattern: /^(hy4-flash|solar-mini4|step37-flash|qwen4-max|ernie-5\.5-flash|particle-1|beam-free|ling-flash|minimax-m3-flash)$/,
     // FolkRouter's /models payload carries no pricing field at all: every
     // model it exposes routes to a free upstream, and the x_router header on
     // each response reports a 10,000 requests/day allowance. Accept the whole
@@ -523,14 +529,14 @@ var DISCOVERED_SOURCES = [
   },];
 var NVIDIA_FREE_MODELS = [
   { id: "nvidia/nemotron-3-ultra-550b-a55b", context: 1048576, inputs: ["text"], name: "Nemotron 3 Ultra 550B", canonical: "nemotron-3-ultra-550b-a55b" },
-  { id: "nvidia/nemotron-3.5-lightning-30b-a3b", context: 1048576, inputs: ["text"], name: "Nemotron 3.5 Lightning 30B", canonical: "nemotron-3.5-lightning" },
-  { id: "nvidia/nemotron-3.5-super-vl-120b-a12b", context: 1048576, inputs: ["text", "image"], name: "Nemotron 3.5 Super VL 120B", canonical: "nemotron-3.5-super-vl" },
+  { id: "nvidia/nemotron-3.5-lightning-30b-a3b", context: 1048576, inputs: ["text"], name: "Nemotron 3.5 Lightning 30B", canonical: "nemotron-3-5-lightning" },
+  { id: "nvidia/nemotron-3.5-super-vl-120b-a12b", context: 1048576, inputs: ["text", "image"], name: "Nemotron 3.5 Super VL 120B", canonical: "nemotron-3-5-super-vl" },
   { id: "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning", context: 262144, inputs: ["text", "image"], name: "Nemotron 3 Nano Omni 30B Reasoning", canonical: "nemotron-3-nano-omni-30b-a3b-reasoning" },
-  { id: "minimaxai/minimax-m3.1-flash", context: 262144, inputs: ["text"], name: "MiniMax M3.1 Flash", canonical: "minimax-m3.1-flash" }
+  { id: "minimaxai/minimax-m3.1-flash", context: 262144, inputs: ["text"], name: "MiniMax M3.1 Flash", canonical: "minimax-m3-1-flash" }
 ];
 var ZHIPUAI_FREE_MODELS = [
-  { id: "glm-4.7-flash", context: 200000, name: "GLM 4.7 Flash", canonical: "glm-4.7-flash" },
-  { id: "glm-4.5-flash", context: 128000, name: "GLM 4.5 Flash", canonical: "glm-4.5-flash" }
+  { id: "glm-4.7-flash", context: 200000, name: "GLM 4.7 Flash", canonical: "glm-4-7-flash" },
+  { id: "glm-4.5-flash", context: 128000, name: "GLM 4.5 Flash", canonical: "glm-4-5-flash" }
 ];
 var STATIC_CANDIDATES = [
   {
@@ -586,7 +592,7 @@ var STATIC_CANDIDATES = [
     output: 65536,
     inputs: ["text"],
     name: "Agnes 3.0 Flash",
-    canonical: "agnes-3.0-flash"
+    canonical: "agnes-3-0-flash"
   }
 ];
 codebuff_adapter.configure(first_key("codebuff"), "3bb1a503-e66c-4120-af28-282b132d5619");

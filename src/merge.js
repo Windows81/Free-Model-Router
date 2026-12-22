@@ -25,7 +25,13 @@ const model_tail = (upstream_id) => {
     return without_free_suffix.split("/").pop() ?? without_free_suffix;
 };
 export const canonical_key = (upstream_id) => {
-    const slugged = slug(model_tail(upstream_id).replace(/-free$/i, ""));
+    let slugged = slug(model_tail(upstream_id));
+    // Version dots become dashes so v4.1 and v4-1 name the same model.
+    slugged = slugged.replace(/(\d)\.(\d)/g, "$1-$2");
+    // :nitro and :free lanes are the same model, faster or free.
+    slugged = slugged.replace(/-nitro$/, "").replace(/-free$/, "");
+    // Release-date suffixes (0731, 1017, 1214) are snapshots, not models.
+    slugged = slugged.replace(/-\d{4}$/, "");
     return CANONICAL_ALIASES[slugged] ?? slugged;
 };
 /** A bare `/free` or `/auto` id names a router, not a model. */

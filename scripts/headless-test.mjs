@@ -37,13 +37,13 @@ console.log("=== Headless Plugin Tests ===\n");
 // --- Test 1: Pure functions ---
 console.log("--- Pure functions ---");
 
-check("canonical_key strips :free suffix", () => {
-  assert(canonical_key("deepseek/deepseek-v4.1-flash:free") === "deepseek-v4.1-flash", `got ${canonical_key("deepseek/deepseek-v4.1-flash:free")}`);
+check("canonical_key normalises version dots and strips :free", () => {
+  assert(canonical_key("deepseek/deepseek-v4.1-flash:free") === "deepseek-v4-1-flash", `got ${canonical_key("deepseek/deepseek-v4.1-flash:free")}`);
 });
 
-check("canonical_key handles nested paths", () => {
+check("canonical_key handles nested paths and free suffix", () => {
   const r = canonical_key("z-ai/glm-5.3-flash:free");
-  assert(r === "glm-5.3-flash", `got ${r}`);
+  assert(r === "glm-5-3-flash", `got ${r}`);
 });
 
 check("reasoning_history_adapter adds reasoning_content to missing assistant messages", () => {
