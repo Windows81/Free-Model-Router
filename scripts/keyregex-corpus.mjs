@@ -90,6 +90,11 @@ console.log(`positive: ${ok} fetched, ${miss} missed, ${noPath} had no path (use
 // --- negative corpus: written locally, no network ---
 const foreign = {
   "placeholder_dotenv.env": "OPENAI_API_KEY=sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nANTHROPIC_API_KEY=sk-ant-xxxxxxxx\n",
+  "placeholder_seq_digits.env": "API_KEY=sk-12345678901234567890123456789012\n",
+  "placeholder_seq_alpha.env": "API_KEY=sk-abcdefghijklmnopqrstuvwxyzabcdefgh\n",
+  "placeholder_seq_rev.env": "API_KEY=sk-ZYXWVUTSRQPONMLKJIHGFEDCBA98765432\n",
+  "placeholder_alt.env": "API_KEY=sk-a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6\n",
+  "placeholder_keyboard.env": "API_KEY=sk-q1w2e3r4t5y6u7i8o9p0a1s2d3f4g5h6j7\n",
   "google_format.env": "GEMINI_API_KEY=AIzaSyDP38x7w6v5u4t3s2r1q0p9o8n7m6l5k4j3h2g1f0e\n",
   "masked_dashscope.json": '{"value": "Bearer sk-8365f48a47b84500b69512312h131"}',
   "masked_dashscope2.json": '{"value": "Bearer sk-8365f48a47b8450012312noin3213"}',

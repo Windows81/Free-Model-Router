@@ -12,9 +12,27 @@
 // Anti-placeholder guard: any token made of 8+ identical characters
 // (sk-xxxxx..., aaaaaaaa) is rejected as a placeholder.
 
-// Reject placeholders: an 8+ run of one repeated character inside the token.
+// Anti-placeholder guard: reject tokens that are obvious filler. Shapes:
+//   (1) an 8+ run of one repeated character (sk-xxxxx..., aaaaaaaa)
+//   (2) an 8+ sequential run of digits or letters, either direction and case
+//       (1234567890, abcdefgh, ZYXWVUTS)
+//   (3) a 10+ alternating letter-digit run, either direction (a1b2c3d4e5,
+//       1a2b3c4d5e, q1w2e3r4 — the keyboard-walk filler)
 // Placed BEFORE the token class so it scans the whole token, never per-char.
-const NO_REPEAT = (tokenClass) => `(?![${tokenClass}]*([A-Za-z0-9])\\1{7,})`;
+const ALPHABET = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const WINDOW = 8;
+const SEQ_WINDOWS = new Set();
+{
+  const fwd = ALPHABET;
+  const rev = [...ALPHABET].reverse().join("");
+  for (let i = 0; i + WINDOW <= ALPHABET.length; i++) {
+    SEQ_WINDOWS.add(fwd.slice(i, i + WINDOW));
+    SEQ_WINDOWS.add(rev.slice(i, i + WINDOW));
+  }
+}
+const SEQ_ALT = [...SEQ_WINDOWS].join("|");
+const NO_REPEAT = (tokenClass) =>
+  `(?![${tokenClass}]*([A-Za-z0-9])\\1{7,})(?![${tokenClass}]*(?:${SEQ_ALT}))(?![${tokenClass}]*(?:(?:[A-Za-z]\\d){5,}|(?:\\d[A-Za-z]){5,}))`;
 // Bare-token boundary: match only standalone tokens, never substrings of a
 // longer alnum run. A 32-hex slice inside a 48-char base64 blob must not
 // match the bare-32 shape.
