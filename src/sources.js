@@ -12,6 +12,9 @@ var MERKIUM_BASE_URL = "https://chat.merkium.nl/api/v1";
 var CHEAPLLM_BASE_URL = "https://cheapllm.shop/v1";
 var FREEAI_BASE_URL = "https://www.freeai.com/api/v1";
 var WOWROUTER_BASE_URL = "https://api.wowrouter.org/v1";
+var WOWROUTER_EXCLUDE_IDS = new Set([
+  "moonshotai/kimi-k3.1-pro:free"
+]);
 var NOUS_BASE_URL = "https://inference-api.nousresearch.com/v1";
 var OVH_BASE_URL = "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1";
 var VIREONIX_BASE_URL = "https://vireonix.ai/v1";
@@ -221,7 +224,7 @@ var DISCOVERED_SOURCES = [
     apiKey: first_key("wowrouter"),
     fallbackApiKeys: rest_keys("wowrouter"),
     priority: 1,
-    is_free: is_zero_cost_model
+    is_free: (entry) => is_zero_cost_model(entry) && !WOWROUTER_EXCLUDE_IDS.has(String(entry?.id ?? "").trim())
   },
   {
     key: "cheapllm",
