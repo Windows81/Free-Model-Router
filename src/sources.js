@@ -8,6 +8,9 @@ var BLOCKRUN_BASE_URL = "https://blockrun.ai/api/v1";
 var CHEAP_INFERENCE_BASE_URL = "https://api.cheaperinference.com/v1";
 var FELO_BASE_URL = "https://openapi.felo.ai/api/v1";
 var OPENPATHS_BASE_URL = "https://openpaths.io/v1";
+var CHEAPLLM_BASE_URL = "https://cheapllm.shop/v1";
+var FREEAI_BASE_URL = "https://www.freeai.com/api/v1";
+var WOWROUTER_BASE_URL = "https://api.wowrouter.org/v1";
 var NOUS_BASE_URL = "https://inference-api.nousresearch.com/v1";
 var OVH_BASE_URL = "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1";
 var VIREONIX_BASE_URL = "https://vireonix.ai/v1";
@@ -21,6 +24,9 @@ var KITANI_FREE_IDS = new Set([
   "qwen/qwen4-35b-a3b-uncensored",
   "qwen/qwen4-35b-a3b-abliterated",
   "qwen/qwen3.8-27b-uncensored"
+]);
+var CHEAPLLM_FREE_IDS = new Set([
+  "qwen4-35b-a3b"
 ]);
 var XKIRO_BASE_URL = "https://api.xkiro.com/v1";
 var BANSOS_BASE_URL = "https://bansos.gratis/v1";
@@ -188,6 +194,33 @@ var DISCOVERED_SOURCES = [
     fallbackApiKeys: rest_keys("openpaths"),
     priority: 1,
     is_free: is_zero_cost_model
+  },
+  {
+    key: "freeai",
+    label: "FreeAI",
+    baseURL: FREEAI_BASE_URL,
+    apiKey: first_key("freeai"),
+    fallbackApiKeys: rest_keys("freeai"),
+    priority: 1,
+    is_free: is_zero_cost_model
+  },
+  {
+    key: "wowrouter",
+    label: "WowRouter",
+    baseURL: WOWROUTER_BASE_URL,
+    apiKey: first_key("wowrouter"),
+    fallbackApiKeys: rest_keys("wowrouter"),
+    priority: 2,
+    is_free: is_zero_cost_model
+  },
+  {
+    key: "cheapllm",
+    label: "CheapLLM",
+    baseURL: CHEAPLLM_BASE_URL,
+    apiKey: first_key("cheapllm"),
+    fallbackApiKeys: rest_keys("cheapllm"),
+    priority: 3,
+    is_free: (entry) => CHEAPLLM_FREE_IDS.has(String(entry?.id ?? "").trim())
   },
   {
     key: "cheapinference",
@@ -531,7 +564,10 @@ export {
   GREXLABS_BASE_URL,
   NVIDIA_BASE_URL,
   FELO_BASE_URL,
+  FREEAI_BASE_URL,
   OPENPATHS_BASE_URL,
+  CHEAPLLM_BASE_URL,
+  WOWROUTER_BASE_URL,
   OVH_BASE_URL,
   STATIC_CANDIDATES,
   VIREONIX_BASE_URL,

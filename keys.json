@@ -348,5 +348,29 @@
         "provenance": "User-provided 2026-12-21. Chat probe 200 on paid models (ergo-1.0). Free :free models hit KEY_QUOTA_EXCEEDED spend limit and upstream 429. Kept as fallback per user request."
       }
     ]
+  },
+  "freeai": {
+    "keys": [
+      {
+        "value": "fai_LfA3VJT_L7w9HX06qKvnLEGrwkA_Qxog",
+        "provenance": "Obtained via device-code OAuth flow (POST /api/cli/device -> browser auth -> POST /api/cli/token). Verified: 468K-token prompt completed at $0 cost, no rate-limit headers, 5 rapid requests all 200. Free models bill $0/token. Rate limits unpublished (no per-minute or daily request limits). Models prefixed with cheaperinference/ (up to 1M context)."
+      }
+    ]
+  },
+  "wowrouter": {
+    "keys": [
+      {
+        "value": "sk-ar-v1-aac06901df584513985aaa1c625bd46c56b5222665327f4f",
+        "provenance": "User-registered via wowrouter.org/register. Verified: chat completion HTTP 200 with cost $0, 54 free models with 200K+ context (up to 5M), no daily cap, no token-per-minute cap. 1,000 RPM rate limit (per-minute only). Spend stays at $0 for free models."
+      }
+    ]
+  },
+  "cheapllm": {
+    "keys": [
+      {
+        "value": "sk-cheap-YqyA7wiDzqUroxAVqjWFXtAnSwhyB3gZ",
+        "provenance": "User-registered via cheapllm.shop/signup (email + password, no card, no phone). Verified: chat completion HTTP 200 with qwen4-35b-a3b at $0 cost. Only one free model: qwen4-35b-a3b (256K context). deepseek-v4.1-flash-1017 requires credit ($0.06/M input). No per-minute rate limit, no hourly limit. Concurrency: 1 request at a time (429 on parallel). After beta: 5,000 input + 1,000 output tokens/hour per account."
+      }
+    ]
   }
 }

@@ -233,3 +233,17 @@ Every row below was verified with a real 5-token generation on the model named, 
 - **GrexLabs daily cap.** At 07:10 UTC on 21 December 2026 the keyless endpoint answered `429 {"message":"Daily IP request limit reached (10/day). Try again in 60631s."}`. So GrexLabs is 10 requests per day per IP, not fair use without a counter. `meta/llama-4-maverick:free` did accept a 105,095-token prompt (200) and a 28,100-token prompt (200) before the cap, and rejected a 210K-token prompt with 503.
 
 Still no provider with no quota at all. The closest are GrexLabs and Vireonix, whose budget headers do not decrement, and every other source carries a named per-minute, per-day, per-month or weekly cap.
+
+## Added 22 December 2026
+
+Every row below was verified with real chat completions at zero cost, not with `/models` alone.
+
+| Provider | Base URL | Access | Free detection | Quota seen | Route kind |
+|---|---|---|---|---|---|
+| FreeAI | `https://www.freeai.com/api/v1` | keyed | published input and output prices zero | no per-minute or daily request limits (unpublished); 5 rapid requests all 200 | discovered |
+| WowRouter | `https://api.wowrouter.org/v1` | keyed | published input and output prices zero | 1,000 RPM (per-minute only), no daily cap, no token-per-minute cap | discovered |
+| CheapLLM | `https://cheapllm.shop/v1` | keyed | explicit free id set (only qwen4-35b-a3b) | no per-minute or hourly limit during beta; concurrency 1 request at a time (429 on parallel); after beta 5,000 input + 1,000 output tokens/hour/account | discovered |
+
+- **FreeAI.** Key obtained via device-code OAuth flow (POST /api/cli/device, browser auth, POST /api/cli/token). A 468K-token prompt completed at $0 cost, no rate-limit headers, 5 rapid requests all 200. Free models bill $0/token. Rate limits are unpublished. Models are prefixed with `cheaperinference/` (up to 1M context). `is_free` uses `is_zero_cost_model`, same as OpenPaths. Priority 1, right after CheapInference (0), alongside OpenPaths.
+- **WowRouter.** User-registered via wowrouter.org/register. Chat completion returned HTTP 200 with cost $0. 54 free models with 200K+ context (up to 5M). No daily cap, no token-per-minute cap. 1,000 RPM rate limit (per-minute only). Spend stays at $0 for free models. `is_free` uses `is_zero_cost_model`. Priority 2, after FreeAI and OpenPaths.
+- **CheapLLM.** User-registered via cheapllm.shop/signup (email + password, no card, no phone). Chat completion returned HTTP 200 with qwen4-35b-a3b at $0 cost. Only qwen4-35b-a3b is free; deepseek-v4.1-flash-1017 requires credit ($0.06/M input). No per-minute rate limit, no hourly limit during beta. Concurrency 1 request at a time (429 on parallel). After beta: 5,000 input + 1,000 output tokens/hour per account. `is_free` uses explicit free id set (CHEAPLLM_FREE_IDS). Priority 3, after WowRouter (2).
