@@ -222,7 +222,7 @@ var DISCOVERED_SOURCES = [
     fallbackApiKeys: rest_keys("wowrouter"),
     priority: 1,
     is_free: is_zero_cost_model,
-    exclude_pattern: /moonshotai\/kimi-k3\.1-pro:free|openrouter\/raven-1:free|nvidia\/nemotron-3\.5-lightning:free/
+    exclude_pattern: /moonshotai\/kimi-k3\.1-pro:free|openrouter\/raven-1:free|nvidia\/nemotron-3.5-lightning:free|stepfun\/step-5:free/
   },
   {
     key: "cheapllm",
