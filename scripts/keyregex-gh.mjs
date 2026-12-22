@@ -137,7 +137,7 @@ const splitQueries = (shape, re) => {
 };
 
 const findings = [];
-const newHostPairs = new Map(); // host -> { keys: Set, repos: Set }
+const newHostPairs = new Map(); // host -> { keys: Set, repos: Set, sound: bool }
 const findingsPath = `${OUT}/findings.jsonl`;
 const appendFinding = (f) => {
   findings.push(f);
@@ -177,7 +177,12 @@ for (const [shape, re] of GH) {
     const newHosts = hosts.filter((h) => !KNOWN_HOSTS.has(h));
     console.log(`  ${row.repo} ${path} | shapes=${[...new Set(guarded.map(h=>h.shape))].join(",") || "clean"} | keys=${keys.length} | hosts=${hosts.join(",") || "-"} | NEW=${newHosts.join(",") || "-"}`);
     for (const host of newHosts) {
-      const pair = newHostPairs.get(host) ?? { keys: new Set(), repos: new Set() };
+      const pair = newHostPairs.get(host) ?? { keys: new Set(), repos: new Set(), sound: false };
+      // A sound probe requires exactly one key AND one host in the file:
+      // the key and host then belong to the same provider with certainty.
+      // Multiple keys or hosts cannot be paired reliably, so the pair is
+      // marked unsound and never probed — it is a lead, not a verdict.
+      if (keys.length === 1 && hosts.length === 1) pair.sound = true;
       keys.forEach((k) => pair.keys.add(k));
       pair.repos.add(`${row.repo} ${path}`);
       newHostPairs.set(host, pair);
@@ -190,8 +195,10 @@ for (const [shape, re] of GH) {
 }
 
 if (PROBE) {
-  console.log(`\n=== probing ${newHostPairs.size} new hosts ===`);
-  for (const [host, pair] of newHostPairs) {
+  const sound = [...newHostPairs].filter(([, p]) => p.sound);
+  const unsound = [...newHostPairs].filter(([, p]) => !p.sound);
+  console.log(`\n=== probing ${sound.length} sound key+host pairs (${unsound.length} unsound skipped) ===`);
+  for (const [host, pair] of sound) {
     const key = [...pair.keys][0];
     const result = await probeHost(host, key);
     console.log(`  ${host} (${pair.repos.size} file(s)): ${result ? `ALIVE models=${result.models} chat=${result.chat}` : "dead/closed"}`);

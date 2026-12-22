@@ -77,6 +77,21 @@ key. A host is ALIVE only when `/v1/models` returns an OpenAI-shaped list
 (`data[]` of objects with `id`) AND the chat completion returns real `choices`
 — a Caddy stub answering empty 200s to every path is correctly rejected.
 
+### Sound pairing (design fix, 2026-12-22)
+
+An earlier sweep probed 157 NEW hosts and found zero alive — but the pairing
+logic was unsound. A file with 3 keys and 4 hosts produced one probe per host,
+always with the *first* key, which could belong to a different provider in the
+same file. Files with `keys=0` still contributed hosts, probed as
+`Bearer undefined`, guaranteed to fail. Only 8 of 157 hosts were ever
+legitimately probeable.
+
+The probe now requires a **sound pair**: exactly one key AND one host in the
+file, so the key and host belong to the same provider with certainty.
+Multiple-key or multiple-host files are recorded as leads, never probed as
+verdicts. A zero-alive result is only meaningful when every probed pair was
+sound.
+
 ### Piecewise enumeration (`--split`)
 
 GitHub samples broad queries: result counts cap at ~100+ and stop, so a single
