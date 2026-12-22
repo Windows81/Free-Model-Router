@@ -59,7 +59,18 @@ const discovery_config = (source) => {
                 "User-Agent": "Mozilla/5.0",
             };
         },
-        is_free: source.is_free,
+        is_free: (entry) => {
+            if (typeof source.is_free === "function" && !source.is_free(entry))
+                return false;
+            if (source.exclude_pattern) {
+                const pattern = source.exclude_pattern instanceof RegExp
+                    ? source.exclude_pattern
+                    : new RegExp(source.exclude_pattern);
+                if (pattern.test(String(entry?.id ?? "")))
+                    return false;
+            }
+            return true;
+        },
         min_context: CONTEXT_GATE,
         default_context: source.default_context,
         ttl_hours: 6,
