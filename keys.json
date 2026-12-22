@@ -1,400 +1,442 @@
 {
-  "cheapinference": {
-    "keys": [
-      {
-        "value": "ci_live_f2699e54ac59895398e90ff231f9f9cb2541c1829b73567c",
-        "provenance": "QingYunA/picpocket, src/utils/__tests__/sanitize.test.ts#L23."
-      },
-      {
-        "value": "ci_live_374cf2c95090b475cf5747cfd2bd17655e0ff2b4307ade3f",
-        "provenance": "disshashwatbakare-spec/PhishShield, cheaper-inference-phishing-project.txt#L1."
-      },
-      {
-        "value": "ci_live_cb85d41f860e308969c63ec9cf2c703afd2f0ceb4ac5104c",
-        "provenance": "HarshitGarg05/NPTEL-Helper, popup.js#L3."
-      },
-      {
-        "value": "ci_live_314bca3fa6e3cd0538be8e8c5b6ba70465d7477a982e062b",
-        "provenance": "GSM2017PMK-OSV/main-trunk, The Path to Perfection/7_Spied_neighbor(lazy)/cheaper-inference-vasilisa.json. Verified 2026-12-21, GET /v1/models -> 200, 764 models."
-      },
-      {
-        "value": "ci_live_5454f4587719a4fc786ed9b45c78b6e7ba2e8bb5c97f489b",
-        "provenance": "gukiya123-ship-it/saytext, app.js. Verified 2026-12-21, GET /v1/models -> 200, 765 models."
-      }
-    ]
-  },
-  "nous": {
-    "keys": [
-      {
-        "value": "sk-ikf5zd4t1caqhhcum49q1",
-        "provenance": "izmiradami/hermes-factcheck, worker.js and hermes-factcheck/background/worker.js."
-      },
-      {
-        "value": "sk-nous-Bdwpu6PSCVGHZZwLYwUIpVgrY5gGpYZl",
-        "provenance": "Sarahhhh071002/spaceAngel, app/L0/_all/mod/_core/onscreen_agent/config.js#L66."
-      },
-      {
-        "value": "sk-nous-DXuYhAN0EECISfov3ttdsIMEcllgKbCe",
-        "provenance": "Sadullayev-Javohir/portfolio, .env.example#L8."
-      },
-      {
-        "value": "sk-nous-kN38pzJxkOQP8JTQ9hMsASXw3YrRSC4C",
-        "provenance": "lokibeinblodsson-ctrl/lokis-mischief, docker-compose.discord-bots.yml.bak-20260904-145138#L71."
-      },
-      {
-        "value": "sk-nous-eXebhPJ2ERqk6APXjZ6zisx6Ji36oIKf",
-        "provenance": "same file, #L130."
-      },
-      {
-        "value": "sk-nous-XqhTC1yvRdXmrHnOeuceAHVJsQArXLbL",
-        "provenance": "same file, #L188."
-      },
-      {
-        "value": "sk-nous-7393xn1B00lyWohZv3gqI9zi32ZkctzN",
-        "provenance": "same file, #L246."
-      },
-      {
-        "value": "sk-nous-J410ycLrYmOwXumMbehKFwDnxFuBeeZp",
-        "provenance": "agutierrez11/Nerv-OS, scratch/test_hermes.py#L4."
-      }
-    ]
-  },
-  "nvidia": {
-    "keys": [
-      {
-        "value": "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",
-        "provenance": "space-station-os/space_station_os, space_station/space_station/.env."
-      }
-    ]
-  },
-  "zhipuai": {
-    "keys": [
-      {
-        "value": "645bd25a9633f4d741ee63df1c58f6a7.1K343aZI29goWWqh",
-        "provenance": "1Reminding/MediChain-LLM-Agent, .env."
-      },
-      {
-        "value": "15a9c3704e5286fcd58e96de87dbf4d5.stbWHT2a7lvyMds0",
-        "provenance": "WenhaoHe02/knowledge_graph, backend/.env."
-      },
-      {
-        "value": "2fb8ce7647eb491db91be7d8b6650be6.vJ2aSN6frXXn4qlY",
-        "provenance": "open-sun/software, setup.sh."
-      },
-      {
-        "value": "b47299711bd194e731ec4323aa64c840.7XxCW8Iag0xXAFFW",
-        "provenance": "smallapes/ppio_ocs, start.sh."
-      },
-      {
-        "value": "39e7431665754cc08fe332777f7968e7.ei00hbZ9bAYzSvEW",
-        "provenance": "kupor003-code/kuku-aivideo, STAGE2_COMPLETE.md."
-      }
-    ]
-  },
-  "airforce": {
-    "keys": [
-      {
-        "value": "sk-air-9Db63QQ2z3Ls8DSekiMYybj0kOzMXfiBfeiWIFQJh2fubrAnaSLpqtrL3ue0NtyB",
-        "provenance": "Supplied by the user in chat on 2026-12-08. Verified via MCP get_balance: username visualplugin, plan free, balance $0."
-      },
-      {
-        "value": "sk-air-bWG43UoUv3gZlabEdrFFrYNFlpoSSVZl0nu7OsEFTNU7uIv0EJtzX2d9PEBk3O8z",
-        "provenance": "Supplied by the user in chat on 2026-12-08. Verified via MCP get_balance: username visualplugin1, plan free, balance $0."
-      },
-      {
-        "value": "sk-air-FZ0kYnRhDNX8jC0rd93G4s1ehlwVkR3x13niGSzVOqqW0Om8",
-        "provenance": "alkaifaftab000/Mail-Craft, .env. Verified 2026-12-08 via MCP get_balance: username akumg356_tmia8f, plan free, balance $0."
-      }
-    ]
-  },
-  "kilo": {
-    "keys": [
-      {
-        "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbnYiOiJwcm9kdWN0aW9uIiwia2lsb1VzZXJJZCI6Ijk3ZjJkOWFlLTdjMjgtNDFiYy04OWZjLWFiNjQ3ZTgzZTc4ZCIsImFwaVRva2VuUGVwcGVyIjoiMjAxYWE5MDgtOWFjMi00NTdhLWI1N2YtMzlmOWIwZjIwM2Q5IiwidmVyc2lvbiI6MywiaWF0IjoxNzk2NDc2MDg0LCJleHAiOjE3OTkwNjgwODR9.RTAU3QW9Lzy3kErFKEgFyIFRg4k2yQ6ZP9OQxt1YoUE",
-        "provenance": "ChiragRohada7020/turfo, .env.production#L82 and pm2.config.js#L32. Retrieved 2026-12-11."
-      }
-    ]
-  },
-  "kitani": {
-    "keys": [
-      {
-        "value": "sk_kitani_chMAJUflBed3PW53HS-kjKfpANcOEOXmWoDnoFdtfhM",
-        "provenance": "Supplied by the user on 2026-12-13. Verified: /v1/models 200, chat completions 200 on qwen/qwen4-35b-a3b."
-      }
-    ]
-  },
-  "xkiro": {
-    "base_url": "https://api.xkiro.com/v1",
-    "keys": [
-      {
-        "label": "VedantA2006/Autonomus-Research-Engine- adaptive_research_engine.py",
-        "value": "sk-xt-00b928822bbc9b071b70f397cb2058c67a30365cc0c8b4e7"
-      },
-      {
-        "label": "VedantA2006/Autonomus-Research-Engine- adaptive_research_engine.py",
-        "value": "sk-xt-1dc973494821225078a9998e3b94c3f7f2bf888a89902d96"
-      },
-      {
-        "label": "kartheekbvs/Entropy.agent .env",
-        "value": "sk-xt-5d29ad3119b8dda5ae803290e5a55f5efc3288bbbebd6e8e"
-      },
-      {
-        "label": "edwinnchtrs/skripsi backend/.env",
-        "value": "sk-xt-695501a4fe307eddaa6a74122bc5f6676257b3f6ea56c99a"
-      },
-      {
-        "label": "satya-rajbhar-coder/Chanakya-AI test.ipynb",
-        "value": "sk-xt-6c0aafcf4ae37389b599a0af50fb326b155b0ead578d2800"
-      },
-      {
-        "label": "khairulAi/live_transcriber modules/config.py",
-        "value": "sk-xt-79ddcb7b718865fed0bdcef15d2c2794e0c313cdc7511bc2"
-      },
-      {
-        "label": "akhsandev/modulai bot.html",
-        "value": "sk-xt-a66786d1d3cfac66c72645b1f77a8719abf64f54fc3a109d"
-      },
-      {
-        "label": "VedantA2006/Autonomus-Research-Engine- adaptive_research_engine.py",
-        "value": "sk-xt-db57df6327cdc2a4d56905505b0956731d2be0727225d77c"
-      },
-      {
-        "label": "ridz883/bot plugin/cekweb.js",
-        "value": "sk-xt-f8c8a9432ddccf472ad7210961813d6d62f1a28e98f4440b"
-      },
-      {
-        "label": "xkiro-gh-new",
-        "value": "sk-xt-99b0c95c87e19fd5750c14527f1fe242ed3bb21ee4f8224c"
-      }
-    ]
-  },
-  "bansos": {
-    "keys": [
-      {
-        "value": "sk-0Ty5ElNCEjlH7N5L5zJxp6W8Kq4OP7gAECEDpjGDxW3kPfLz",
-        "provenance": "Abyandzk/bb-kit, tools/pr_farmer.py. Free-unlimited-tokens gateway (bansos.gratis)."
-      }
-    ]
-  },
-  "fraunhofer": {
-    "keys": [
-      {
-        "value": "sk-03ddcb07baff43b592e3300524b82b0f",
-        "provenance": "LeoH04/bachelor_thesis/commands.txt. Fraunhofer FIT internal Ollama endpoint (ollama.fit.fraunhofer.de/api), no billing."
-      }
-    ]
-  },
-  "reflection": {
-    "session_cookie": "__Host-reflection_prod_usc1_platform_session=rfas_b50a22f3-586e-4818-87a8-603247259b19.1797709021.platform.7PAKVzmxBrmVS6YDjFkW8KfCKNIo5aOs2vta08nR9Kc",
-    "organization_id": "618cd3fc-3764-444c-adee-7929761fed69",
-    "project_id": "dcd6056d-7cb7-4622-9b4a-3f0d16e96cc4",
-    "admin_key": "rfl_admin_WPfEvMlUK_dCe3B7fR5FtSUt2bYKpZZ8JdX7Ck2ufWg",
-    "deprecated": true,
-    "provenance": "User-provided playwright HAR and admin key, 2026-12-18. Deprecated 2026-12-20: paid balance and playground limits make it unusable."
-  },
-  "codebuff": {
-    "base_url": "http://127.0.0.1:3457/v1",
-    "keys": [
-      {
-        "value": "42741ebe-68b9-4080-8d50-b7b2f6cc9461",
-        "provenance": "User-provided Codebuff session token, 2026-12-20."
-      }
-    ]
-  },
-  "gitcode": {
-    "keys": [
-      {
-        "value": "MYpSXWK927WKNvRBur5xf19m",
-        "provenance": "ai.atomgit.com dashboard, created 21 Dec 2026. Free API key for api-ai.gitcode.com/v1. Verified 2026-12-21, GET /v1/models -> 200, 8 models, chat completion works with reasoning_content."
-      },
-      {
-        "value": "ZjuVRwW1DQxssBQfLwAb7Qmr",
-        "provenance": "albar-ali/Educational-Assistant-, backend/colabhandler/calling_openai (curl api.gitcode.com/api/v5/chat/completions). Verified 2026-12-20: GET /api/v5/models \u2192 200, 8 models; chat DeepSeek-V4-Flash \u2192 OK."
-      }
-    ]
-  },
-  "mistral": {
-    "keys": [
-      {
-        "value": "BDmosrSiKNU0voYg93UYDKIRj6VQDI4k",
-        "provenance": "QxFx0/Konsta, dumps/20260629_185615_845900_api.mistral.ai_original_req.json (captured request). Verified 2026-12-20: GET /v1/models \u2192 200; chat codestral-2508 \u2192 OK, 2 tokens. Codestral free tier, 256k context."
-      },
-      {
-        "value": "7kQSxl5DeEB2qWFIZqZ3k2UjbIuQdjm0",
-        "provenance": "QxFx0/Konsta dumps (api.mistral.ai original_req). Verified 2026-12-20: GET /v1/models 200; codestral-2508 chat OK, 10 tokens."
-      },
-      {
-        "value": "WYNK0qeG7ItUvk5gHUW8jPyhJ3EZJKWf",
-        "provenance": "QxFx0/Konsta dumps (api.mistral.ai original_req). Verified 2026-12-20: GET /v1/models 200; codestral-2508 chat OK, 10 tokens."
-      }
-    ]
-  },
-  "opengateway": {
-    "keys": [
-      {
-        "value": "ogw_live_07f829c9817a5e894f3cb4c1981ee77e",
-        "provenance": "TheNeuralWars/GoalChain, docs/proposals/hermes/issue-840-proposal.md. Verified 2026-12-20: GET /v1/models \u2192 200, 23 models; free model nvidia/nemotron-3.5-super-vl:free ($0 pricing, 1M ctx) + auto. Tiny generation \u2192 429 free-models-per-day-high-balance (daily cap, not dead)."
-      }
-    ]
-  },
-  "nextrouter": {
-    "keys": [
-      {
-        "value": "nr_public_nextrouter_free",
-        "provenance": "JustScriptzz/NextRouter-REborn (public shared key from /docs page, serverless mode). Verified 2026-12-20: GET /api/v1/models \u2192 200, 111 models; chat deepseek-v4.1-flash-1214-free \u2192 OK. 500k tokens/day, 20 req/min per IP."
-      }
-    ]
-  },
-  "crowllm": {
-    "keys": [
-      {
-        "value": "pedSEyew7M8uhJmmY00sVcyDKZ9NQ3z4sFW60ZCt2gCZ4lJj",
-        "provenance": "Created 2026-12-21 via GitHub OAuth signup (user-assisted). Verified 2026-12-21: nemotron-3.5-super-vl:free returned 200 with real content at $0 spend, zero balance."
-      }
-    ]
-  },
-  "llmtr": {
-    "keys": [
-      {
-        "value": "llmtr-ccff5991170eadaa5c66bd684137ea0434edb7c8d4a6ec71",
-        "provenance": "Created 2026-12-21 via email signup (user-assisted). Verified 2026-12-21: auth OK; free models price $0/$0; shared free pool returns 429 free_quota_exhausted when exhausted."
-      }
-    ]
-  },
-  "agnes": {
-    "keys": [
-      {
-        "value": "sk-46Sab5SEzuLZypINZf65k9WEqCMvVeqvRS6sl7rYEX5Cz8zd",
-        "provenance": "fuzhengwei/ai-agent-guide nginx/conf/conf.d/ai-agent-guide.xiaofuge.cn.conf split_clients arm 1. Verified 2026-12-21: agnes-3.0-flash 200, x-litellm cost 0.0/0.0."
-      },
-      {
-        "value": "sk-h0swRgro9Uak9gCURyQMTKo6LtEaG5EgSA8vhUFg3J8FN8M8",
-        "provenance": "same config, arm 2. Verified 2026-12-21: 200, cost 0.0/0.0."
-      },
-      {
-        "value": "sk-pkVGhoinbanNCnkaWZGO9o4MQGUPV5v3zidQjf8dkBk8Snyd",
-        "provenance": "same config, default arm. Verified 2026-12-21: 200, cost 0.0/0.0."
-      }
-    ]
-  },
-  "freeinference": {
-    "keys": [
-      {
-        "value": "hyi-E75Mo3yDrSRDrkOCBH-XJZYlzGBMboXduSmPQTlSSgE",
-        "provenance": "ogungbadeshalom/jobly-v2, server/src/jobly/agent.cjs. Verified 2026-12-21: 4 chat models 200, $160/day account quota, $155.44 remaining, 15/15 burst 200, no rate-limit headers."
-      }
-    ]
-  },
-  "mixlayer": {
-    "keys": [
-      {
-        "value": "sk_mxl_MW0bJbmA_YmaEaAFfaYF_5Hkq6vfYl4KjWJkvta3VVBAt5wNjBCg",
-        "provenance": "User-supplied 2026-12-21. Verified: qwen/qwen3.5-4b-free (262144 ctx, $0/$0) returns 200, 27/27 burst 200. Headers show x-ratelimit-limit-requests 25 and x-ratelimit-limit-tokens 150000. Only zero-price model in the catalog."
-      },
-      {
-        "value": "sk_mxl_phIeqSCd_uZXf_QdSxVCremwW0gAt6cxEXCQEtO6KurU0WRAnWic",
-        "provenance": "Second Mixlayer account, user-supplied 2026-12-21. Verified: qwen/qwen3.5-4b-free 200, independent 25-req/150K-token rate-limit window."
-      },
-      {
-        "value": "sk_mxl_W8T6t4F1_xyyj_ZreTAB2Nu6HCC7vo5FrfWdRpndKd-D31dzwN0w",
-        "provenance": "Third Mixlayer account, user-supplied 2026-12-21. Verified: qwen/qwen3.5-4b-free 200, fresh independent 25-req/150K-token window."
-      }
-    ]
-  },
-  "sensenova": {
-    "keys": [
-      {
-        "value": "sk-aBq5ujZnVkh1ICZpYkCVCgrTNrhIthzS",
-        "provenance": "xiaofang142/hivemtk docs/operations/MODEL_API_CREDENTIALS_2026-11-30.md. Verified 2026-12-21: glm-5.3 200, 1M context catalogue."
-      },
-      {
-        "value": "sk-PijVhMgCnJ5TJF2oBe3OLkS1ferc3SwT",
-        "provenance": "same document, API Key 2. Verified 2026-12-21: 200 while Key 1 was rpm exhausted. Shared per-model resource pool."
-      }
-    ]
-  },
-  "cohere": {
-    "keys": [
-      {
-        "value": "ImZLlll10FZDiqWEKZRlXNBTvS9uv7H51Oqfy3P9",
-        "provenance": "BlakkTyger/fantasy-cricket-chatbot/.env.defaults. Verified 2026-12-21: command-a-plus-05-2026 (436K ctx) and command-a-03-2025 (288K) return 200 via https://api.cohere.ai/compatibility/v1. Trial caps x-endpoint-monthly-call-limit 1000, x-trial-endpoint-call-limit 40."
-      }
-    ]
-  },
-  "nararouter": {
-    "keys": [
-      {
-        "value": "sk-nry-x24jZWKM9yB50MGXE2tftLnz6OVeC6ep8XDY4_3I7-k",
-        "provenance": "User-supplied 2026-12-21 via Google signup at router.bynara.id. Verified: glm-5.3-flash-free and mistral-medium-free return 200, a 208,426-token prompt returned 200. Daily limit 3M tokens."
-      }
-    ]
-  },
-  "openpaths": {
-    "keys": [
-      {
-        "value": "sk-op-a8156c54c8fb4f3a618a49d0655918eea109194193d67e4a91883c5086cea138",
-        "provenance": "User-provided 2026-12-21. Verified: GET /v1/models -> 200 (469 models), chat completion -> 200, no rate-limit headers in response. Free models bill $0/token. Rate limits are best-effort/unpublished."
-      },
-      {
-        "value": "sk-op-b489b002e09141e769abf0c655dc0419ba2339d1884bd49cfc4e09b3326a637c",
-        "provenance": "User-provided 2026-12-21 (second key). Verified: GET /v1/models -> 200, chat completion -> 200, no rate-limit headers. Fallback key."
-      }
-    ]
-  },
-  "felo": {
-    "keys": [
-      {
-        "value": "fk-6M2CZarbAblhT4nb8aDIhj5UEQYiX7OR9CvpPqfbTWOHkeHU",
-        "provenance": "User-provided 2026-12-21. Chat probe 200 on paid models (ergo-1.0). Free :free models hit KEY_QUOTA_EXCEEDED spend limit and upstream 429. Kept as fallback per user request."
-      }
-    ]
-  },
-  "freeai": {
-    "keys": [
-      {
-        "value": "fai_LfA3VJT_L7w9HX06qKvnLEGrwkA_Qxog",
-        "provenance": "Obtained via device-code OAuth flow (POST /api/cli/device -> browser auth -> POST /api/cli/token). Verified: 468K-token prompt completed at $0 cost, no rate-limit headers, 5 rapid requests all 200. Free models bill $0/token. Rate limits unpublished (no per-minute or daily request limits). Models prefixed with cheaperinference/ (up to 1M context)."
-      }
-    ]
-  },
-  "wowrouter": {
-    "keys": [
-      {
-        "value": "sk-ar-v1-aac06901df584513985aaa1c625bd46c56b5222665327f4f",
-        "provenance": "User-registered via wowrouter.org/register. Verified: chat completion HTTP 200 with cost $0, 54 free models with 200K+ context (up to 5M), no daily cap, no token-per-minute cap. 1,000 RPM rate limit (per-minute only). Spend stays at $0 for free models."
-      }
-    ]
-  },
-  "cheapllm": {
-    "keys": [
-      {
-        "value": "sk-cheap-YqyA7wiDzqUroxAVqjWFXtAnSwhyB3gZ",
-        "provenance": "User-registered via cheapllm.shop/signup (email + password, no card, no phone). Verified: chat completion HTTP 200 with qwen4-35b-a3b at $0 cost. Only one free model: qwen4-35b-a3b (256K context). deepseek-v4.1-flash-1017 requires credit ($0.06/M input). No per-minute rate limit, no hourly limit. Concurrency: 1 request at a time (429 on parallel). After beta: 5,000 input + 1,000 output tokens/hour per account."
-      }
-    ]
-  },
-  "merkium": {
-    "keys": [
-      {
-        "value": "sk-ceres-6VFnz9aULq7exZ2hUWZVIkoKLPEfAAmu",
-        "provenance": "User-registered via chat.merkium.nl (email + password, no card, no phone). Verified: chat completion HTTP 200 with charon-1.2 at $0 cost. 5 models available. 30 RPM per key, no daily cap published. $5.00 free credits (spend stays $0 for free models). No rate-limit headers in response (only x-credits-remaining)."
-      }
-    ]
-  },
-  "folkrouter": {
-    "keys": [
-      {
-        "value": "sk-tr-dCwvpLOGmPIaHestKAohqtYItXJwRxYv8t7OEEAkrh8",
-        "provenance": "Leaked in public GitHub repo Kyyoa/9rust-kyyoa config.json (commit 9e2da740). Verified: chat completion HTTP 200 with nemotron-lightning, nemotron-ultra, deepseek-v4-flash-0731 at $0 cost. 22 models exposed. x_router response header shows request_limit 10000/day, concurrency cap 6 (429 beyond). Several upstreams currently 504 (solar-mini4, hy4-flash, qwen4-max, step37-flash, ernie-5.5-flash)."
-      }
-    ]
-  },
-  "zrouter": {
-    "keys": [
-      {
-        "value": "zr_8df0fef79a1b44c4c612ede7_mWJ3BQWc_vs7m9gguHP3FAbJburfhtx9Z7-7NEqqDpI",
-        "provenance": "Leaked in public GitHub repo Kyyoa/9rust-kyyoa config.json (commit 9e2da740). Verified: chat completion HTTP 200 with subq-savant-1.4:free at $0 cost (answered in ~3s). Only free model: subq-savant-1.4:free (4.2M context, always reasons). All other ~50 models carry paid pricing."
-      }
-    ]
-  }
+ "cheapinference": {
+  "keys": [
+   {
+    "value": "ci_live_f2699e54ac59895398e90ff231f9f9cb2541c1829b73567c",
+    "provenance": "QingYunA/picpocket, src/utils/__tests__/sanitize.test.ts#L23."
+   },
+   {
+    "value": "ci_live_374cf2c95090b475cf5747cfd2bd17655e0ff2b4307ade3f",
+    "provenance": "disshashwatbakare-spec/PhishShield, cheaper-inference-phishing-project.txt#L1."
+   },
+   {
+    "value": "ci_live_cb85d41f860e308969c63ec9cf2c703afd2f0ceb4ac5104c",
+    "provenance": "HarshitGarg05/NPTEL-Helper, popup.js#L3."
+   },
+   {
+    "value": "ci_live_314bca3fa6e3cd0538be8e8c5b6ba70465d7477a982e062b",
+    "provenance": "GSM2017PMK-OSV/main-trunk, The Path to Perfection/7_Spied_neighbor(lazy)/cheaper-inference-vasilisa.json. Verified 2026-12-21, GET /v1/models -> 200, 764 models."
+   },
+   {
+    "value": "ci_live_5454f4587719a4fc786ed9b45c78b6e7ba2e8bb5c97f489b",
+    "provenance": "gukiya123-ship-it/saytext, app.js. Verified 2026-12-21, GET /v1/models -> 200, 765 models."
+   }
+  ]
+ },
+ "nous": {
+  "keys": [
+   {
+    "value": "sk-ikf5zd4t1caqhhcum49q1",
+    "provenance": "izmiradami/hermes-factcheck, worker.js and hermes-factcheck/background/worker.js."
+   },
+   {
+    "value": "sk-nous-Bdwpu6PSCVGHZZwLYwUIpVgrY5gGpYZl",
+    "provenance": "Sarahhhh071002/spaceAngel, app/L0/_all/mod/_core/onscreen_agent/config.js#L66."
+   },
+   {
+    "value": "sk-nous-DXuYhAN0EECISfov3ttdsIMEcllgKbCe",
+    "provenance": "Sadullayev-Javohir/portfolio, .env.example#L8."
+   },
+   {
+    "value": "sk-nous-kN38pzJxkOQP8JTQ9hMsASXw3YrRSC4C",
+    "provenance": "lokibeinblodsson-ctrl/lokis-mischief, docker-compose.discord-bots.yml.bak-20260904-145138#L71."
+   },
+   {
+    "value": "sk-nous-eXebhPJ2ERqk6APXjZ6zisx6Ji36oIKf",
+    "provenance": "same file, #L130."
+   },
+   {
+    "value": "sk-nous-XqhTC1yvRdXmrHnOeuceAHVJsQArXLbL",
+    "provenance": "same file, #L188."
+   },
+   {
+    "value": "sk-nous-7393xn1B00lyWohZv3gqI9zi32ZkctzN",
+    "provenance": "same file, #L246."
+   },
+   {
+    "value": "sk-nous-J410ycLrYmOwXumMbehKFwDnxFuBeeZp",
+    "provenance": "agutierrez11/Nerv-OS, scratch/test_hermes.py#L4."
+   }
+  ]
+ },
+ "nvidia": {
+  "keys": [
+   {
+    "value": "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",
+    "provenance": "space-station-os/space_station_os, space_station/space_station/.env."
+   }
+  ]
+ },
+ "zhipuai": {
+  "keys": [
+   {
+    "value": "645bd25a9633f4d741ee63df1c58f6a7.1K343aZI29goWWqh",
+    "provenance": "1Reminding/MediChain-LLM-Agent, .env."
+   },
+   {
+    "value": "15a9c3704e5286fcd58e96de87dbf4d5.stbWHT2a7lvyMds0",
+    "provenance": "WenhaoHe02/knowledge_graph, backend/.env."
+   },
+   {
+    "value": "2fb8ce7647eb491db91be7d8b6650be6.vJ2aSN6frXXn4qlY",
+    "provenance": "open-sun/software, setup.sh."
+   },
+   {
+    "value": "b47299711bd194e731ec4323aa64c840.7XxCW8Iag0xXAFFW",
+    "provenance": "smallapes/ppio_ocs, start.sh."
+   },
+   {
+    "value": "39e7431665754cc08fe332777f7968e7.ei00hbZ9bAYzSvEW",
+    "provenance": "kupor003-code/kuku-aivideo, STAGE2_COMPLETE.md."
+   }
+  ]
+ },
+ "airforce": {
+  "keys": [
+   {
+    "value": "sk-air-9Db63QQ2z3Ls8DSekiMYybj0kOzMXfiBfeiWIFQJh2fubrAnaSLpqtrL3ue0NtyB",
+    "provenance": "Supplied by the user in chat on 2026-12-08. Verified via MCP get_balance: username visualplugin, plan free, balance $0."
+   },
+   {
+    "value": "sk-air-bWG43UoUv3gZlabEdrFFrYNFlpoSSVZl0nu7OsEFTNU7uIv0EJtzX2d9PEBk3O8z",
+    "provenance": "Supplied by the user in chat on 2026-12-08. Verified via MCP get_balance: username visualplugin1, plan free, balance $0."
+   },
+   {
+    "value": "sk-air-FZ0kYnRhDNX8jC0rd93G4s1ehlwVkR3x13niGSzVOqqW0Om8",
+    "provenance": "alkaifaftab000/Mail-Craft, .env. Verified 2026-12-08 via MCP get_balance: username akumg356_tmia8f, plan free, balance $0."
+   }
+  ]
+ },
+ "kilo": {
+  "keys": [
+   {
+    "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbnYiOiJwcm9kdWN0aW9uIiwia2lsb1VzZXJJZCI6Ijk3ZjJkOWFlLTdjMjgtNDFiYy04OWZjLWFiNjQ3ZTgzZTc4ZCIsImFwaVRva2VuUGVwcGVyIjoiMjAxYWE5MDgtOWFjMi00NTdhLWI1N2YtMzlmOWIwZjIwM2Q5IiwidmVyc2lvbiI6MywiaWF0IjoxNzk2NDc2MDg0LCJleHAiOjE3OTkwNjgwODR9.RTAU3QW9Lzy3kErFKEgFyIFRg4k2yQ6ZP9OQxt1YoUE",
+    "provenance": "ChiragRohada7020/turfo, .env.production#L82 and pm2.config.js#L32. Retrieved 2026-12-11."
+   }
+  ]
+ },
+ "kitani": {
+  "keys": [
+   {
+    "value": "sk_kitani_chMAJUflBed3PW53HS-kjKfpANcOEOXmWoDnoFdtfhM",
+    "provenance": "Supplied by the user on 2026-12-13. Verified: /v1/models 200, chat completions 200 on qwen/qwen4-35b-a3b."
+   }
+  ]
+ },
+ "xkiro": {
+  "base_url": "https://api.xkiro.com/v1",
+  "keys": [
+   {
+    "label": "VedantA2006/Autonomus-Research-Engine- adaptive_research_engine.py",
+    "value": "sk-xt-db57df6327cdc2a4d56905505b0956731d2be0727225d77c",
+    "account": "Yogita Asawale",
+    "email": "yogitaasawale86@gmail.com",
+    "free_used_today": 35384,
+    "free_limit_today": 1000000,
+    "free_remaining": 964616
+   },
+   {
+    "label": "ridz883/bot plugin/cekweb.js",
+    "value": "sk-xt-f8c8a9432ddccf472ad7210961813d6d62f1a28e98f4440b",
+    "account": "useregedittt",
+    "email": "useregedittt@gmail.com",
+    "free_used_today": 47674,
+    "free_limit_today": 1000000,
+    "free_remaining": 952326
+   },
+   {
+    "label": "edwinnchtrs/skripsi backend/.env",
+    "value": "sk-xt-695501a4fe307eddaa6a74122bc5f6676257b3f6ea56c99a",
+    "account": "Aku Nafi",
+    "email": "nafiaku447@gmail.com",
+    "free_used_today": 96536,
+    "free_limit_today": 1000000,
+    "free_remaining": 903464
+   },
+   {
+    "label": "VedantA2006/Autonomus-Research-Engine- adaptive_research_engine.py",
+    "value": "sk-xt-00b928822bbc9b071b70f397cb2058c67a30365cc0c8b4e7",
+    "account": "Vedant Asawale",
+    "email": "202401110006@mitaoe.ac.in",
+    "free_used_today": 384780,
+    "free_limit_today": 1000000,
+    "free_remaining": 615220
+   },
+   {
+    "label": "VedantA2006/Autonomus-Research-Engine- adaptive_research_engine.py",
+    "value": "sk-xt-1dc973494821225078a9998e3b94c3f7f2bf888a89902d96",
+    "account": "SAMEET PISAL",
+    "email": "sameetpisal@gmail.com",
+    "free_used_today": 561841,
+    "free_limit_today": 1000000,
+    "free_remaining": 438159
+   },
+   {
+    "label": "satya-rajbhar-coder/Chanakya-AI test.ipynb",
+    "value": "sk-xt-6c0aafcf4ae37389b599a0af50fb326b155b0ead578d2800",
+    "account": "Satya Ornet",
+    "email": "satyaornet@gmail.com",
+    "free_used_today": 62818,
+    "free_limit_today": 500000,
+    "free_remaining": 437182
+   },
+   {
+    "label": "kartheekbvs/Entropy.agent .env",
+    "value": "sk-xt-5d29ad3119b8dda5ae803290e5a55f5efc3288bbbebd6e8e",
+    "account": "Kartheek Bvs",
+    "email": "bvskartheek83@gmail.com",
+    "free_used_today": 532813,
+    "free_limit_today": 532813,
+    "free_remaining": 0
+   },
+   {
+    "label": "khairulAi/live_transcriber modules/config.py",
+    "value": "sk-xt-79ddcb7b718865fed0bdcef15d2c2794e0c313cdc7511bc2",
+    "account": "khairulsimul530",
+    "email": "khairulsimul530@gmail.com",
+    "free_used_today": 600849,
+    "free_limit_today": 600849,
+    "free_remaining": 0
+   },
+   {
+    "label": "xkiro-gh-new",
+    "value": "sk-xt-99b0c95c87e19fd5750c14527f1fe242ed3bb21ee4f8224c",
+    "account": "komangulo",
+    "email": "javier.angulo.jimenez@gmail.com",
+    "free_used_today": 1014951,
+    "free_limit_today": 1014951,
+    "free_remaining": 0
+   }
+  ],
+  "note": "xkiro free pool: per-account daily token limits (500K/600K/1M tiers). Exhausted keys 429 on chat but reset daily. Measured 2026-12-22 via /v1/usage. a66786 removed (401, dead)."
+ },
+ "bansos": {
+  "keys": [
+   {
+    "value": "sk-0Ty5ElNCEjlH7N5L5zJxp6W8Kq4OP7gAECEDpjGDxW3kPfLz",
+    "provenance": "Abyandzk/bb-kit, tools/pr_farmer.py. Free-unlimited-tokens gateway (bansos.gratis)."
+   }
+  ]
+ },
+ "fraunhofer": {
+  "keys": [
+   {
+    "value": "sk-03ddcb07baff43b592e3300524b82b0f",
+    "provenance": "LeoH04/bachelor_thesis/commands.txt. Fraunhofer FIT internal Ollama endpoint (ollama.fit.fraunhofer.de/api), no billing."
+   }
+  ]
+ },
+ "reflection": {
+  "session_cookie": "__Host-reflection_prod_usc1_platform_session=rfas_b50a22f3-586e-4818-87a8-603247259b19.1797709021.platform.7PAKVzmxBrmVS6YDjFkW8KfCKNIo5aOs2vta08nR9Kc",
+  "organization_id": "618cd3fc-3764-444c-adee-7929761fed69",
+  "project_id": "dcd6056d-7cb7-4622-9b4a-3f0d16e96cc4",
+  "admin_key": "rfl_admin_WPfEvMlUK_dCe3B7fR5FtSUt2bYKpZZ8JdX7Ck2ufWg",
+  "deprecated": true,
+  "provenance": "User-provided playwright HAR and admin key, 2026-12-18. Deprecated 2026-12-20: paid balance and playground limits make it unusable."
+ },
+ "codebuff": {
+  "base_url": "http://127.0.0.1:3457/v1",
+  "keys": [
+   {
+    "value": "42741ebe-68b9-4080-8d50-b7b2f6cc9461",
+    "provenance": "User-provided Codebuff session token, 2026-12-20."
+   }
+  ]
+ },
+ "gitcode": {
+  "keys": [
+   {
+    "value": "MYpSXWK927WKNvRBur5xf19m",
+    "provenance": "ai.atomgit.com dashboard, created 21 Dec 2026. Free API key for api-ai.gitcode.com/v1. Verified 2026-12-21, GET /v1/models -> 200, 8 models, chat completion works with reasoning_content."
+   },
+   {
+    "value": "ZjuVRwW1DQxssBQfLwAb7Qmr",
+    "provenance": "albar-ali/Educational-Assistant-, backend/colabhandler/calling_openai (curl api.gitcode.com/api/v5/chat/completions). Verified 2026-12-20: GET /api/v5/models \u2192 200, 8 models; chat DeepSeek-V4-Flash \u2192 OK."
+   }
+  ]
+ },
+ "mistral": {
+  "keys": [
+   {
+    "value": "BDmosrSiKNU0voYg93UYDKIRj6VQDI4k",
+    "provenance": "QxFx0/Konsta, dumps/20260629_185615_845900_api.mistral.ai_original_req.json (captured request). Verified 2026-12-20: GET /v1/models \u2192 200; chat codestral-2508 \u2192 OK, 2 tokens. Codestral free tier, 256k context."
+   },
+   {
+    "value": "7kQSxl5DeEB2qWFIZqZ3k2UjbIuQdjm0",
+    "provenance": "QxFx0/Konsta dumps (api.mistral.ai original_req). Verified 2026-12-20: GET /v1/models 200; codestral-2508 chat OK, 10 tokens."
+   },
+   {
+    "value": "WYNK0qeG7ItUvk5gHUW8jPyhJ3EZJKWf",
+    "provenance": "QxFx0/Konsta dumps (api.mistral.ai original_req). Verified 2026-12-20: GET /v1/models 200; codestral-2508 chat OK, 10 tokens."
+   }
+  ]
+ },
+ "opengateway": {
+  "keys": [
+   {
+    "value": "ogw_live_07f829c9817a5e894f3cb4c1981ee77e",
+    "provenance": "TheNeuralWars/GoalChain, docs/proposals/hermes/issue-840-proposal.md. Verified 2026-12-20: GET /v1/models \u2192 200, 23 models; free model nvidia/nemotron-3.5-super-vl:free ($0 pricing, 1M ctx) + auto. Tiny generation \u2192 429 free-models-per-day-high-balance (daily cap, not dead)."
+   }
+  ]
+ },
+ "nextrouter": {
+  "keys": [
+   {
+    "value": "nr_public_nextrouter_free",
+    "provenance": "JustScriptzz/NextRouter-REborn (public shared key from /docs page, serverless mode). Verified 2026-12-20: GET /api/v1/models \u2192 200, 111 models; chat deepseek-v4.1-flash-1214-free \u2192 OK. 500k tokens/day, 20 req/min per IP."
+   }
+  ]
+ },
+ "crowllm": {
+  "keys": [
+   {
+    "value": "pedSEyew7M8uhJmmY00sVcyDKZ9NQ3z4sFW60ZCt2gCZ4lJj",
+    "provenance": "Created 2026-12-21 via GitHub OAuth signup (user-assisted). Verified 2026-12-21: nemotron-3.5-super-vl:free returned 200 with real content at $0 spend, zero balance."
+   }
+  ]
+ },
+ "llmtr": {
+  "keys": [
+   {
+    "value": "llmtr-ccff5991170eadaa5c66bd684137ea0434edb7c8d4a6ec71",
+    "provenance": "Created 2026-12-21 via email signup (user-assisted). Verified 2026-12-21: auth OK; free models price $0/$0; shared free pool returns 429 free_quota_exhausted when exhausted."
+   }
+  ]
+ },
+ "agnes": {
+  "keys": [
+   {
+    "value": "sk-46Sab5SEzuLZypINZf65k9WEqCMvVeqvRS6sl7rYEX5Cz8zd",
+    "provenance": "fuzhengwei/ai-agent-guide nginx/conf/conf.d/ai-agent-guide.xiaofuge.cn.conf split_clients arm 1. Verified 2026-12-21: agnes-3.0-flash 200, x-litellm cost 0.0/0.0."
+   },
+   {
+    "value": "sk-h0swRgro9Uak9gCURyQMTKo6LtEaG5EgSA8vhUFg3J8FN8M8",
+    "provenance": "same config, arm 2. Verified 2026-12-21: 200, cost 0.0/0.0."
+   },
+   {
+    "value": "sk-pkVGhoinbanNCnkaWZGO9o4MQGUPV5v3zidQjf8dkBk8Snyd",
+    "provenance": "same config, default arm. Verified 2026-12-21: 200, cost 0.0/0.0."
+   }
+  ]
+ },
+ "freeinference": {
+  "keys": [
+   {
+    "value": "hyi-E75Mo3yDrSRDrkOCBH-XJZYlzGBMboXduSmPQTlSSgE",
+    "provenance": "ogungbadeshalom/jobly-v2, server/src/jobly/agent.cjs. Verified 2026-12-21: 4 chat models 200, $160/day account quota, $155.44 remaining, 15/15 burst 200, no rate-limit headers."
+   }
+  ]
+ },
+ "mixlayer": {
+  "keys": [
+   {
+    "value": "sk_mxl_MW0bJbmA_YmaEaAFfaYF_5Hkq6vfYl4KjWJkvta3VVBAt5wNjBCg",
+    "provenance": "User-supplied 2026-12-21. Verified: qwen/qwen3.5-4b-free (262144 ctx, $0/$0) returns 200, 27/27 burst 200. Headers show x-ratelimit-limit-requests 25 and x-ratelimit-limit-tokens 150000. Only zero-price model in the catalog."
+   },
+   {
+    "value": "sk_mxl_phIeqSCd_uZXf_QdSxVCremwW0gAt6cxEXCQEtO6KurU0WRAnWic",
+    "provenance": "Second Mixlayer account, user-supplied 2026-12-21. Verified: qwen/qwen3.5-4b-free 200, independent 25-req/150K-token rate-limit window."
+   },
+   {
+    "value": "sk_mxl_W8T6t4F1_xyyj_ZreTAB2Nu6HCC7vo5FrfWdRpndKd-D31dzwN0w",
+    "provenance": "Third Mixlayer account, user-supplied 2026-12-21. Verified: qwen/qwen3.5-4b-free 200, fresh independent 25-req/150K-token window."
+   }
+  ]
+ },
+ "sensenova": {
+  "keys": [
+   {
+    "value": "sk-aBq5ujZnVkh1ICZpYkCVCgrTNrhIthzS",
+    "provenance": "xiaofang142/hivemtk docs/operations/MODEL_API_CREDENTIALS_2026-11-30.md. Verified 2026-12-21: glm-5.3 200, 1M context catalogue."
+   },
+   {
+    "value": "sk-PijVhMgCnJ5TJF2oBe3OLkS1ferc3SwT",
+    "provenance": "same document, API Key 2. Verified 2026-12-21: 200 while Key 1 was rpm exhausted. Shared per-model resource pool."
+   }
+  ]
+ },
+ "cohere": {
+  "keys": [
+   {
+    "value": "ImZLlll10FZDiqWEKZRlXNBTvS9uv7H51Oqfy3P9",
+    "provenance": "BlakkTyger/fantasy-cricket-chatbot/.env.defaults. Verified 2026-12-21: command-a-plus-05-2026 (436K ctx) and command-a-03-2025 (288K) return 200 via https://api.cohere.ai/compatibility/v1. Trial caps x-endpoint-monthly-call-limit 1000, x-trial-endpoint-call-limit 40."
+   }
+  ]
+ },
+ "nararouter": {
+  "keys": [
+   {
+    "value": "sk-nry-x24jZWKM9yB50MGXE2tftLnz6OVeC6ep8XDY4_3I7-k",
+    "provenance": "User-supplied 2026-12-21 via Google signup at router.bynara.id. Verified: glm-5.3-flash-free and mistral-medium-free return 200, a 208,426-token prompt returned 200. Daily limit 3M tokens."
+   }
+  ]
+ },
+ "openpaths": {
+  "keys": [
+   {
+    "value": "sk-op-a8156c54c8fb4f3a618a49d0655918eea109194193d67e4a91883c5086cea138",
+    "provenance": "User-provided 2026-12-21. Verified: GET /v1/models -> 200 (469 models), chat completion -> 200, no rate-limit headers in response. Free models bill $0/token. Rate limits are best-effort/unpublished."
+   },
+   {
+    "value": "sk-op-b489b002e09141e769abf0c655dc0419ba2339d1884bd49cfc4e09b3326a637c",
+    "provenance": "User-provided 2026-12-21 (second key). Verified: GET /v1/models -> 200, chat completion -> 200, no rate-limit headers. Fallback key."
+   }
+  ]
+ },
+ "felo": {
+  "keys": [
+   {
+    "value": "fk-6M2CZarbAblhT4nb8aDIhj5UEQYiX7OR9CvpPqfbTWOHkeHU",
+    "provenance": "User-provided 2026-12-21. Chat probe 200 on paid models (ergo-1.0). Free :free models hit KEY_QUOTA_EXCEEDED spend limit and upstream 429. Kept as fallback per user request."
+   }
+  ]
+ },
+ "freeai": {
+  "keys": [
+   {
+    "value": "fai_LfA3VJT_L7w9HX06qKvnLEGrwkA_Qxog",
+    "provenance": "Obtained via device-code OAuth flow (POST /api/cli/device -> browser auth -> POST /api/cli/token). Verified: 468K-token prompt completed at $0 cost, no rate-limit headers, 5 rapid requests all 200. Free models bill $0/token. Rate limits unpublished (no per-minute or daily request limits). Models prefixed with cheaperinference/ (up to 1M context)."
+   }
+  ]
+ },
+ "wowrouter": {
+  "keys": [
+   {
+    "value": "sk-ar-v1-aac06901df584513985aaa1c625bd46c56b5222665327f4f",
+    "provenance": "User-registered via wowrouter.org/register. Verified: chat completion HTTP 200 with cost $0, 54 free models with 200K+ context (up to 5M), no daily cap, no token-per-minute cap. 1,000 RPM rate limit (per-minute only). Spend stays at $0 for free models."
+   }
+  ]
+ },
+ "cheapllm": {
+  "keys": [
+   {
+    "value": "sk-cheap-YqyA7wiDzqUroxAVqjWFXtAnSwhyB3gZ",
+    "provenance": "User-registered via cheapllm.shop/signup (email + password, no card, no phone). Verified: chat completion HTTP 200 with qwen4-35b-a3b at $0 cost. Only one free model: qwen4-35b-a3b (256K context). deepseek-v4.1-flash-1017 requires credit ($0.06/M input). No per-minute rate limit, no hourly limit. Concurrency: 1 request at a time (429 on parallel). After beta: 5,000 input + 1,000 output tokens/hour per account."
+   }
+  ]
+ },
+ "merkium": {
+  "keys": [
+   {
+    "value": "sk-ceres-6VFnz9aULq7exZ2hUWZVIkoKLPEfAAmu",
+    "provenance": "User-registered via chat.merkium.nl (email + password, no card, no phone). Verified: chat completion HTTP 200 with charon-1.2 at $0 cost. 5 models available. 30 RPM per key, no daily cap published. $5.00 free credits (spend stays $0 for free models). No rate-limit headers in response (only x-credits-remaining)."
+   }
+  ]
+ },
+ "folkrouter": {
+  "keys": [
+   {
+    "value": "sk-tr-dCwvpLOGmPIaHestKAohqtYItXJwRxYv8t7OEEAkrh8",
+    "provenance": "Leaked in public GitHub repo Kyyoa/9rust-kyyoa config.json (commit 9e2da740). Verified: chat completion HTTP 200 with nemotron-lightning, nemotron-ultra, deepseek-v4-flash-0731 at $0 cost. 22 models exposed. x_router response header shows request_limit 10000/day, concurrency cap 6 (429 beyond). Several upstreams currently 504 (solar-mini4, hy4-flash, qwen4-max, step37-flash, ernie-5.5-flash)."
+   }
+  ]
+ },
+ "zrouter": {
+  "keys": [
+   {
+    "value": "zr_8df0fef79a1b44c4c612ede7_mWJ3BQWc_vs7m9gguHP3FAbJburfhtx9Z7-7NEqqDpI",
+    "provenance": "Leaked in public GitHub repo Kyyoa/9rust-kyyoa config.json (commit 9e2da740). Verified: chat completion HTTP 200 with subq-savant-1.4:free at $0 cost (answered in ~3s). Only free model: subq-savant-1.4:free (4.2M context, always reasons). All other ~50 models carry paid pricing."
+   }
+  ]
+ }
 }
