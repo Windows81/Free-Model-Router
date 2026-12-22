@@ -50,3 +50,36 @@ for (const [h, e] of newHosts) {
   for (const f of e.files.slice(0, 3)) console.log(`      ${f}`);
   console.log(`      keys: ${e.keys} | probe: ${e.probe ? `models=${e.probe.models} chat=${e.probe.chat}` : "not probed"}`);
 }
+
+// Sound-pair verdict: only hosts whose file had exactly 1 key + 1 host are
+// legitimate probe candidates. Everything else is a lead, not a verdict.
+const sound = new Map();
+for (const f of findings) {
+  const keys = f.keys ?? [];
+  const hosts = f.hosts ?? [];
+  if (keys.length === 1 && hosts.length === 1) {
+    const e = sound.get(hosts[0]) ?? { keys: [], repos: [] };
+    e.keys.push(keys[0]);
+    e.repos.push(`${f.repo} ${f.path}`);
+    if (f.probe) e.probe = f.probe;
+    sound.set(hosts[0], e);
+  }
+}
+console.log(`\n--- SOUND pairs (1 key + 1 host, probeable): ${sound.size} ---`);
+for (const [h, e] of sound) {
+  const key = e.keys[0] ?? "";
+  console.log(`  ${h.padEnd(44)} key=${key.slice(0, 16)}... probe=${e.probe ? `models=${e.probe.models} chat=${e.probe.chat}` : "not probed"}`);
+  for (const r of e.repos.slice(0, 2)) console.log(`      ${r}`);
+}
+
+// Machine-readable verdict: write the sound pairs with probe results next to
+// the findings file so downstream tooling can consume the yield directly.
+const verdict = [...sound].map(([host, e]) => ({
+  host,
+  key: e.keys[0] ?? null,
+  probe: e.probe ?? null,
+  repos: e.repos.slice(0, 3),
+}));
+const verdictPath = path.replace(/findings\.jsonl$/, "verdict.json");
+fs.writeFileSync(verdictPath, JSON.stringify(verdict, null, 1));
+console.log(`\nverdict written to ${verdictPath} (${verdict.length} sound pairs)`);
