@@ -48,35 +48,35 @@ export const STRICT = [
   // nararouter, merkium, cheapllm, wowrouter, airforce, and any future
   // gateway that mints sk-<word>-<token>. Token 30..64 base62/_-; shorter
   // than OpenAI sk-proj- (~100) and Anthropic sk-ant-api03- (~90), so those
-  // do not match.
-  ["sk-dashed", /sk-(?!ant-)[a-z]+-[A-Za-z0-9_-]{30,64}(?![A-Za-z0-9])/],
+  // do not match. Placeholder guard applied to the token.
+  ["sk-dashed", new RegExp(`sk-(?!ant-)[a-z]+-${NO_REPEAT("A-Za-z0-9_-")}[A-Za-z0-9_-]{30,64}(?![A-Za-z0-9])`)],
 
   // sk_<word>_<token>: underscore sk- keys. Covers mixlayer, kitani.
-  ["sk-underscored", /sk_[a-z]+_[A-Za-z0-9_-]{40,64}(?![A-Za-z0-9])/],
+  ["sk-underscored", new RegExp(`sk_[a-z]+_${NO_REPEAT("A-Za-z0-9_-")}[A-Za-z0-9_-]{40,64}(?![A-Za-z0-9])`)],
 
   // <word>-<token>: short dashed prefix, no sk-. Covers llmtr (llmtr-hex48),
   // felo (fk-alnum48), freeinference (hyi-43). Min 40 keeps masked 31-char
   // tails out; Anthropic sk-ant-api03- (~57) still lands here.
-  ["dashed-token", /[a-z]{2,8}-[A-Za-z0-9_-]{40,80}(?![A-Za-z0-9])/],
+  ["dashed-token", new RegExp(`[a-z]{2,8}-${NO_REPEAT("A-Za-z0-9_-")}[A-Za-z0-9_-]{40,80}(?![A-Za-z0-9])`)],
 
   // <word>_<token>: short underscore prefix, no sk_. Covers freeai (fai_32),
   // zrouter (zr_68).
-  ["underscore-token", /[a-z]{2,8}_[A-Za-z0-9_-]{30,80}(?![A-Za-z0-9])/],
+  ["underscore-token", new RegExp(`[a-z]{2,8}_${NO_REPEAT("A-Za-z0-9_-")}[A-Za-z0-9_-]{30,80}(?![A-Za-z0-9])`)],
 
   // <word>_live_<hex>: live-gateway keys. Covers cheapinference (ci_live_),
   // opengateway (ogw_live_).
-  ["word_live_hex", /[a-z]{2,8}_live_[0-9a-f]{32,64}(?![A-Za-z0-9])/],
+  ["word_live_hex", new RegExp(`[a-z]{2,8}_live_${NO_REPEAT("0-9a-f")}[0-9a-f]{32,64}(?![A-Za-z0-9])`)],
 
   // <word>_public_<word>: public shared keys. Covers nextrouter
   // (nr_public_nextrouter_free). Tail floor of 10 keeps "public_key" out.
   ["word_public", /[a-z]{2,8}_public_[a-z0-9_]{10,30}/],
 
   // nvapi-<token>: NVIDIA API keys.
-  ["nvapi", /nvapi-[A-Za-z0-9_-]{50,70}(?![A-Za-z0-9])/],
+  ["nvapi", new RegExp(`nvapi-${NO_REPEAT("A-Za-z0-9_-")}[A-Za-z0-9_-]{50,70}(?![A-Za-z0-9])`)],
 
   // hex32.alnum16: zhipuai-style keys. The dot is the distinctive marker;
   // base32.uuid and hex-hex do not match.
-  ["hex32-dot-alnum16", /[0-9a-f]{32}\.[A-Za-z0-9]{16}(?![A-Za-z0-9])/],
+  ["hex32-dot-alnum16", new RegExp(`${NO_REPEAT("0-9a-f")}[0-9a-f]{32}\\.[A-Za-z0-9]{16}(?![A-Za-z0-9])`)],
 
   // sk-<hex32>: short hex sk- keys (fraunhofer). Hex charset is what makes
   // it tight; OpenAI keys carry letters beyond f.
