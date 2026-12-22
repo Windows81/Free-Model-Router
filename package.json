@@ -3,9 +3,17 @@
   "version": "0.1.0",
   "description": "Individually selectable free models for OpenCode, no gateway",
   "type": "module",
-  "exports": { ".": "./index.js" },
-  "scripts": { "check": "node --check index.js && node --check src/catalog.js && node --check src/merge.js" },
-  "peerDependencies": { "@opencode/plugin": "^2.2.5" },
+  "exports": {
+    ".": "./index.js"
+  },
+  "scripts": {
+    "check": "node --check index.js && node --check src/catalog.js && node --check src/merge.js",
+    "test": "bun scripts/headless-test.mjs",
+    "test:live": "bun scripts/headless-test.mjs --live"
+  },
+  "peerDependencies": {
+    "@opencode/plugin": "^2.2.5"
+  },
   "devDependencies": {
     "@opencode/plugin": "2.2.7",
     "@ai-sdk/provider": "4.0.37"
