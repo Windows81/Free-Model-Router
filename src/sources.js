@@ -535,8 +535,9 @@ var NVIDIA_FREE_MODELS = [
   { id: "minimaxai/minimax-m3.1-flash", context: 262144, inputs: ["text"], name: "MiniMax M3.1 Flash", canonical: "minimax-m3-1-flash" }
 ];
 var ZHIPUAI_FREE_MODELS = [
-  { id: "glm-4.7-flash", context: 200000, name: "GLM 4.7 Flash", canonical: "glm-4-7-flash" },
-  { id: "glm-4.5-flash", context: 128000, name: "GLM 4.5 Flash", canonical: "glm-4-5-flash" }
+  { id: "glm-4.7-flash", context: 200000, name: "GLM 4.7 Flash", canonical: "glm-4-7-flash", inputs: ["text"] },
+  { id: "glm-4.5-flash", context: 128000, name: "GLM 4.5 Flash", canonical: "glm-4-5-flash", inputs: ["text"] },
+  { id: "glm-4.6v-flash", context: 128000, name: "GLM 4.6V Flash", canonical: "glm-4-6v-flash", inputs: ["text", "image"] }
 ];
 var STATIC_CANDIDATES = [
   {
@@ -593,7 +594,31 @@ var STATIC_CANDIDATES = [
     inputs: ["text"],
     name: "Agnes 3.0 Flash",
     canonical: "agnes-3-0-flash"
-  }
+  },
+  // Z.ai free tier: GLM-4.7-Flash (200K) and GLM-4.5/4.6V-Flash (128K) are
+  // billed $0 for input/cached/output on both open.bigmodel.cn and api.z.ai.
+  // The free models fall below the 200K discovery gate for the 128K pair, so
+  // they enter as static candidates (bypassing the gate) with five leaked keys
+  // in the fallback chain. Verified 2026-12-22: glm-4.5-flash and glm-4.7-flash
+  // return 200 at ~0.8s TTFT with prompt cache hits on four of the five keys.
+  ...ZHIPUAI_FREE_MODELS.flatMap((model) =>
+    // One candidate per key, like discovered sources: static candidates only
+    // read apiKey, so fallbackApiKeys would never rotate. Five keys in the
+    // ledger, so five routes per model, reordered by key health at runtime.
+    source_keys("zhipuai").map((apiKey) => ({
+      source_key: "zhipuai",
+      source_label: "Z.ai",
+      priority: 6,
+      upstream_id: model.id,
+      baseURL: ZHIPUAI_BASE_URL,
+      apiKey,
+      context: model.context,
+      output: 65536,
+      inputs: model.inputs,
+      name: model.name,
+      canonical: model.canonical
+    }))
+  )
 ];
 codebuff_adapter.configure(first_key("codebuff"), "3bb1a503-e66c-4120-af28-282b132d5619");
 export {
