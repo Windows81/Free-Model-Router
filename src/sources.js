@@ -8,6 +8,7 @@ var BLOCKRUN_BASE_URL = "https://blockrun.ai/api/v1";
 var CHEAP_INFERENCE_BASE_URL = "https://api.cheaperinference.com/v1";
 var FELO_BASE_URL = "https://openapi.felo.ai/api/v1";
 var OPENPATHS_BASE_URL = "https://openpaths.io/v1";
+var MERKIUM_BASE_URL = "https://chat.merkium.nl/api/v1";
 var CHEAPLLM_BASE_URL = "https://cheapllm.shop/v1";
 var FREEAI_BASE_URL = "https://www.freeai.com/api/v1";
 var WOWROUTER_BASE_URL = "https://api.wowrouter.org/v1";
@@ -192,7 +193,16 @@ var DISCOVERED_SOURCES = [
     baseURL: OPENPATHS_BASE_URL,
     apiKey: first_key("openpaths"),
     fallbackApiKeys: rest_keys("openpaths"),
-    priority: 1,
+    priority: 3,
+    is_free: is_zero_cost_model
+  },
+  {
+    key: "merkium",
+    label: "Merkium",
+    baseURL: MERKIUM_BASE_URL,
+    apiKey: first_key("merkium"),
+    fallbackApiKeys: rest_keys("merkium"),
+    priority: 5,
     is_free: is_zero_cost_model
   },
   {
@@ -201,7 +211,7 @@ var DISCOVERED_SOURCES = [
     baseURL: FREEAI_BASE_URL,
     apiKey: first_key("freeai"),
     fallbackApiKeys: rest_keys("freeai"),
-    priority: 1,
+    priority: 2,
     is_free: is_zero_cost_model
   },
   {
@@ -210,7 +220,7 @@ var DISCOVERED_SOURCES = [
     baseURL: WOWROUTER_BASE_URL,
     apiKey: first_key("wowrouter"),
     fallbackApiKeys: rest_keys("wowrouter"),
-    priority: 2,
+    priority: 1,
     is_free: is_zero_cost_model
   },
   {
@@ -219,7 +229,7 @@ var DISCOVERED_SOURCES = [
     baseURL: CHEAPLLM_BASE_URL,
     apiKey: first_key("cheapllm"),
     fallbackApiKeys: rest_keys("cheapllm"),
-    priority: 3,
+    priority: 6,
     is_free: (entry) => CHEAPLLM_FREE_IDS.has(String(entry?.id ?? "").trim())
   },
   {
@@ -238,7 +248,7 @@ var DISCOVERED_SOURCES = [
     key: "blockrun",
     label: "BlockRun",
     baseURL: BLOCKRUN_BASE_URL,
-    priority: 2,
+    priority: 4,
     is_free: is_zero_cost_model
   },
   {
@@ -566,6 +576,7 @@ export {
   FELO_BASE_URL,
   FREEAI_BASE_URL,
   OPENPATHS_BASE_URL,
+  MERKIUM_BASE_URL,
   CHEAPLLM_BASE_URL,
   WOWROUTER_BASE_URL,
   OVH_BASE_URL,
