@@ -363,7 +363,7 @@ var DISCOVERED_SOURCES = [
     models_url: "https://ollama.fit.fraunhofer.de/api/models",
     is_free: (entry) => FRAUNHOFER_CHAT_MODELS.has(String(entry?.id ?? "")),
     default_context: 200000,
-    priority: 1,
+    priority: 9,
     min_context: 200000,
     ttl_hours: 6
   },
@@ -455,7 +455,7 @@ var DISCOVERED_SOURCES = [
     models_url: "https://freeinference.org/v1/models",
     is_free: (entry) => FREEINFERENCE_FREE_IDS.has(String(entry?.id ?? "")),
     default_context: 262144,
-    priority: 8,
+    priority: 5,
     min_context: 200000,
     ttl_hours: 6
   },
