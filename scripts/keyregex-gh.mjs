@@ -93,6 +93,11 @@ const probeHost = async (host, key) => {
 
 const findings = [];
 const newHostPairs = new Map(); // host -> { keys: Set, repos: Set }
+const findingsPath = `${OUT}/findings.jsonl`;
+const appendFinding = (f) => {
+  findings.push(f);
+  fs.appendFileSync(findingsPath, JSON.stringify(f) + "\n");
+};
 
 for (const [shape, re] of GH) {
   const query = gh_query(shape);
@@ -128,6 +133,7 @@ for (const [shape, re] of GH) {
       newHostPairs.set(host, pair);
     }
     findings.push({ shape, repo: row.repo, path, shapes: guarded.map((h) => h.shape), keys, hosts, newHosts, count });
+    appendFinding(findings[findings.length - 1]);
   }
 }
 
@@ -144,5 +150,5 @@ if (PROBE) {
   }
 }
 
-fs.writeFileSync(`${OUT}/findings.jsonl`, findings.map((f) => JSON.stringify(f)).join("\n"));
+fs.writeFileSync(`${OUT}/findings.jsonl`, findings.map((f) => JSON.stringify(f)).join("\n") + (findings.length ? "\n" : ""));
 console.log(`\nfindings written to ${OUT}/findings.jsonl (${findings.length} files, ${newHostPairs.size} new hosts)`);
