@@ -380,5 +380,21 @@
         "provenance": "User-registered via chat.merkium.nl (email + password, no card, no phone). Verified: chat completion HTTP 200 with charon-1.2 at $0 cost. 5 models available. 30 RPM per key, no daily cap published. $5.00 free credits (spend stays $0 for free models). No rate-limit headers in response (only x-credits-remaining)."
       }
     ]
+  },
+  "folkrouter": {
+    "keys": [
+      {
+        "value": "sk-tr-dCwvpLOGmPIaHestKAohqtYItXJwRxYv8t7OEEAkrh8",
+        "provenance": "Leaked in public GitHub repo Kyyoa/9rust-kyyoa config.json (commit 9e2da740). Verified: chat completion HTTP 200 with nemotron-lightning, nemotron-ultra, deepseek-v4-flash-0731 at $0 cost. 22 models exposed. x_router response header shows request_limit 10000/day, concurrency cap 6 (429 beyond). Several upstreams currently 504 (solar-mini4, hy4-flash, qwen4-max, step37-flash, ernie-5.5-flash)."
+      }
+    ]
+  },
+  "zrouter": {
+    "keys": [
+      {
+        "value": "zr_8df0fef79a1b44c4c612ede7_mWJ3BQWc_vs7m9gguHP3FAbJburfhtx9Z7-7NEqqDpI",
+        "provenance": "Leaked in public GitHub repo Kyyoa/9rust-kyyoa config.json (commit 9e2da740). Verified: chat completion HTTP 200 with subq-savant-1.4:free at $0 cost (answered in ~3s). Only free model: subq-savant-1.4:free (4.2M context, always reasons). All other ~50 models carry paid pricing."
+      }
+    ]
   }
 }

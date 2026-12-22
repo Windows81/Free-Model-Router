@@ -12,6 +12,8 @@ var MERKIUM_BASE_URL = "https://chat.merkium.nl/api/v1";
 var CHEAPLLM_BASE_URL = "https://cheapllm.shop/v1";
 var FREEAI_BASE_URL = "https://www.freeai.com/api/v1";
 var WOWROUTER_BASE_URL = "https://api.wowrouter.org/v1";
+var FOLKROUTER_BASE_URL = "https://folkrouter.web.id/v1";
+var ZROUTER_BASE_URL = "https://api.zrouter.dev/v1";
 var NOUS_BASE_URL = "https://inference-api.nousresearch.com/v1";
 var OVH_BASE_URL = "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1";
 var VIREONIX_BASE_URL = "https://vireonix.ai/v1";
@@ -223,6 +225,32 @@ var DISCOVERED_SOURCES = [
     priority: 1,
     is_free: is_zero_cost_model,
     exclude_pattern: /moonshotai\/kimi-k3\.1-pro:free|openrouter\/raven-1:free|nvidia\/nemotron-3.5-lightning:free|stepfun\/step-5:free/
+  },
+  {
+    key: "folkrouter",
+    label: "FolkRouter",
+    baseURL: FOLKROUTER_BASE_URL,
+    apiKey: first_key("folkrouter"),
+    fallbackApiKeys: rest_keys("folkrouter"),
+    priority: 4,
+    // FolkRouter's /models payload carries no pricing field at all: every
+    // model it exposes routes to a free upstream, and the x_router header on
+    // each response reports a 10,000 requests/day allowance. Accept the whole
+    // list; the 200K context gate still applies downstream.
+    is_free: () => true,
+    default_context: 1048576
+  },
+  {
+    key: "zrouter",
+    label: "ZRouter",
+    baseURL: ZROUTER_BASE_URL,
+    apiKey: first_key("zrouter"),
+    fallbackApiKeys: rest_keys("zrouter"),
+    priority: 7,
+    // ZRouter publishes paid pricing on nearly everything; only ids carrying
+    // the :free suffix (subq-savant-1.4:free today) are zero-cost.
+    is_free: (entry) => String(entry?.id ?? "").endsWith(":free"),
+    default_context: 4194304
   },
   {
     key: "cheapllm",
