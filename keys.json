@@ -181,6 +181,15 @@
     "free_remaining": 437182
    },
    {
+    "label": "wwebsitesystem-stack/specter-PUBLIC-FORK src/ai.html",
+    "value": "sk-xt-59b08881206c344c1fa6a4cec120b4503bb78accdd483cb4",
+    "account": "A1Fidgets",
+    "email": "?",
+    "free_used_today": 288724,
+    "free_limit_today": 500000,
+    "free_remaining": 211276
+   },
+   {
     "label": "kartheekbvs/Entropy.agent .env",
     "value": "sk-xt-5d29ad3119b8dda5ae803290e5a55f5efc3288bbbebd6e8e",
     "account": "Kartheek Bvs",
