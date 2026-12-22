@@ -117,11 +117,17 @@ const bucketSource = (source, bucket) => {
 
 /** Expand a GH shape into piecewise queries when it is broad enough. */
 const splitQueries = (shape, re) => {
+  // jwt and hex32-dot have multiple classes / dot structure; the first-class
+  // split does not generalise to them, and they are already enumerable enough.
+  if (shape === "jwt" || shape === "hex32-dot-alnum16") {
+    return [{ label: shape, query: gh_query(shape) }];
+  }
   // Only shapes whose first class spans the full alnum range benefit; hex-only
   // or dot-anchored shapes are already narrow enough to enumerate.
   const m = re.source.match(/\[([A-Za-z0-9_-]+)\]/);
   const first = m ? m[1] : "";
-  if (!/A-Za-z0-9|0-9A-Za-z/.test(first.replace(/-/g, ""))) {
+  const broad = first.includes("A-Z") && first.includes("0-9") && first.includes("a-z");
+  if (!broad) {
     return [{ label: shape, query: gh_query(shape) }];
   }
   return BUCKETS.map((b) => ({
