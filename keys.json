@@ -372,5 +372,13 @@
         "provenance": "User-registered via cheapllm.shop/signup (email + password, no card, no phone). Verified: chat completion HTTP 200 with qwen4-35b-a3b at $0 cost. Only one free model: qwen4-35b-a3b (256K context). deepseek-v4.1-flash-1017 requires credit ($0.06/M input). No per-minute rate limit, no hourly limit. Concurrency: 1 request at a time (429 on parallel). After beta: 5,000 input + 1,000 output tokens/hour per account."
       }
     ]
+  },
+  "merkium": {
+    "keys": [
+      {
+        "value": "sk-ceres-6VFnz9aULq7exZ2hUWZVIkoKLPEfAAmu",
+        "provenance": "User-registered via chat.merkium.nl (email + password, no card, no phone). Verified: chat completion HTTP 200 with charon-1.2 at $0 cost. 5 models available. 30 RPM per key, no daily cap published. $5.00 free credits (spend stays $0 for free models). No rate-limit headers in response (only x-credits-remaining)."
+      }
+    ]
   }
 }
