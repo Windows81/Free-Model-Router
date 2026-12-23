@@ -232,8 +232,25 @@
    {
     "value": "39e7431665754cc08fe332777f7968e7.ei00hbZ9bAYzSvEW",
     "provenance": "kupor003-code/kuku-aivideo, STAGE2_COMPLETE.md."
+   },
+   {
+    "label": "GitHub hex32-dot sweep 2026-12-23, verified chat 200 on api.z.ai glm-4.5-flash (free flash tier, reasoning_content model, cached_tokens observed)",
+    "value": "250e060384f5497b89d83d5475da7683.JhrShi5ohQkNqUq4"
+   },
+   {
+    "label": "GitHub hex32-dot sweep 2026-12-23, verified chat 200 on api.z.ai glm-4.5-flash",
+    "value": "70ffe297609840fea2d76885a18fa592.mBzkRJyMAAnYanwC"
+   },
+   {
+    "label": "GitHub hex32-dot sweep 2026-12-23, verified chat 200 on api.z.ai glm-4.5-flash",
+    "value": "ae7ad378a70b73614082aefef9ba63be.8faLo5y18RQwJ0sN"
+   },
+   {
+    "label": "GitHub hex32-dot sweep 2026-12-23, verified chat 200 on api.z.ai glm-4.5-flash",
+    "value": "e8f58db5aec941d880ae50f0a89208b6.Oldlc9qQ2zdy3EBB"
    }
-  ]
+  ],
+  "note": "zhipuai/z.ai keys (32hex.16alnum format). Verified 2026-12-23: glm-4.5-flash on api.z.ai is a reasoning model - answers land in reasoning_content when max_tokens is small. 4 keys chat-200 with real usage accounting (cached_tokens present). Free flash tier, no drain."
  },
  "airforce": {
   "keys": [
