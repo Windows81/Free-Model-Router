@@ -774,12 +774,24 @@
  "cheapinference": {
   "keys": [
    {
+    "value": "ci_live_f2699e54ac59895398e90ff231f9f9cb2541c1829b73567c",
+    "provenance": "QingYunA/picpocket, src/utils/__tests__/sanitize.test.ts#L23. Verified 2026-12-23: models 200 + chat 200 on beam-contributor and flint-v1.1 (free $0 models)."
+   },
+   {
+    "value": "ci_live_374cf2c95090b475cf5747cfd2bd17655e0ff2b4307ade3f",
+    "provenance": "disshashwatbakare-spec/PhishShield, cheaper-inference-phishing-project.txt#L1. Verified 2026-12-23: models 200 + chat 200 on beam-contributor and flint-v1.1 (free $0 models)."
+   },
+   {
+    "value": "ci_live_cb85d41f860e308969c63ec9cf2c703afd2f0ceb4ac5104c",
+    "provenance": "HarshitGarg05/NPTEL-Helper, popup.js#L3. Verified 2026-12-23: models 200 + chat 200 on beam-contributor and flint-v1.1 (free $0 models)."
+   },
+   {
     "value": "ci_live_314bca3fa6e3cd0538be8e8c5b6ba70465d7477a982e062b",
-    "provenance": "GSM2017PMK-OSV/main-trunk. Verified 2026-12-21: 4 chat models 200, 15/15 burst 200. Free models: beam-contributor, flint-v1.1, glyph-cluster, nemotron-3.5-lightning-free, toolcall (all $0, is_free=True). 402 on 2026-12-23 was account balance issue, not model cost."
+    "provenance": "GSM2017PMK-OSV/main-trunk. Verified 2026-12-21: 4 chat models 200, 15/15 burst 200. Free models: beam-contributor, flint-v1.1, glyph-cluster, nemotron-3.5-lightning-free, toolcall."
    },
    {
     "value": "ci_live_5454f4587719a4fc786ed9b45c78b6e7ba2e8bb5c97f489b",
-    "provenance": "gukiya123-ship-it/saytext, app.js. Verified 2026-12-21: qwen/qwen3.5-4b-free 200, 27/27 burst 200. Free models: beam-contributor, flint-v1.1, glyph-cluster, nemotron-3.5-lightning-free, toolcall (all $0, is_free=True). 402 on 2026-12-23 was account balance issue, not model cost."
+    "provenance": "gukiya123-ship-it/saytext, app.js. Verified 2026-12-21: qwen/qwen3.5-4b-free 200, 27/27 burst 200. Free models: beam-contributor, flint-v1.1, glyph-cluster, nemotron-3.5-lightning-free, toolcall."
    }
   ]
  }
