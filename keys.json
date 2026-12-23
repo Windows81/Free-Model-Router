@@ -770,5 +770,17 @@
    }
   ],
   "note": "Remote LM Studio server (sk-lm- format), base http://www.trito.co.kr:1234/v1, 10 models incl qwen4-35b-a3b, gemma-4-26b-a4b, qwen2.5-coder-32b. Verified 2026-12-23: chat completion 200 with real tokens. NO published quota - it is a company's self-hosted LM Studio box exposed publicly; drain = owner's GPU compute, not billing."
+ },
+ "cheapinference": {
+  "keys": [
+   {
+    "value": "ci_live_314bca3fa6e3cd0538be8e8c5b6ba70465d7477a982e062b",
+    "provenance": "GSM2017PMK-OSV/main-trunk. Verified 2026-12-21: 4 chat models 200, 15/15 burst 200. Free models: beam-contributor, flint-v1.1, glyph-cluster, nemotron-3.5-lightning-free, toolcall (all $0, is_free=True). 402 on 2026-12-23 was account balance issue, not model cost."
+   },
+   {
+    "value": "ci_live_5454f4587719a4fc786ed9b45c78b6e7ba2e8bb5c97f489b",
+    "provenance": "gukiya123-ship-it/saytext, app.js. Verified 2026-12-21: qwen/qwen3.5-4b-free 200, 27/27 burst 200. Free models: beam-contributor, flint-v1.1, glyph-cluster, nemotron-3.5-lightning-free, toolcall (all $0, is_free=True). 402 on 2026-12-23 was account balance issue, not model cost."
+   }
+  ]
  }
 }
