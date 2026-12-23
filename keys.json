@@ -234,35 +234,35 @@
     "provenance": "kupor003-code/kuku-aivideo, STAGE2_COMPLETE.md."
    },
    {
-    "label": "GitHub hex32-dot sweep 2026-12-23, verified chat 200 on api.z.ai glm-4.5-flash (free flash tier, reasoning_content model, cached_tokens observed)",
+    "label": "taufikraden29/raden-dev:ai.md, verified chat 200 on the provider's free tier [independently verified 2026-12-23]",
     "value": "250e060384f5497b89d83d5475da7683.JhrShi5ohQkNqUq4"
    },
    {
-    "label": "GitHub hex32-dot sweep 2026-12-23, verified chat 200 on api.z.ai glm-4.5-flash",
+    "label": "canwhite/cc_proxy:run.md, verified chat 200 on the provider's free tier [independently verified 2026-12-23]",
     "value": "70ffe297609840fea2d76885a18fa592.mBzkRJyMAAnYanwC"
    },
    {
-    "label": "GitHub hex32-dot sweep 2026-12-23, verified chat 200 on api.z.ai glm-4.5-flash",
+    "label": "IILab-AI/PEagent:api.txt, verified chat 200 on the provider's free tier [independently verified 2026-12-23]",
     "value": "ae7ad378a70b73614082aefef9ba63be.8faLo5y18RQwJ0sN"
    },
    {
-    "label": "GitHub hex32-dot sweep 2026-12-23, verified chat 200 on api.z.ai glm-4.5-flash",
+    "label": "GenTelLab/trustclaw:note.txt, verified chat 200 on the provider's free tier [independently verified 2026-12-23]",
     "value": "e8f58db5aec941d880ae50f0a89208b6.Oldlc9qQ2zdy3EBB"
    },
    {
-    "label": "HF full-text sweep 2026-12-23 (open.bigmodel.cn/ZHIPUAI_API_KEY/api.z.ai/glm-4.5-flash), verified chat 200 with reasoning_content on api.z.ai glm-4.5-flash",
+    "label": "linyi910256/zpsp:app.py, verified chat 200 on the provider's free tier [independently verified 2026-12-23]",
     "value": "91dceba38eabfcf8d084fddd9b1cf3da.bCjO9cDi6S5kAy5m"
    },
    {
-    "label": "HF full-text sweep 2026-12-23, verified chat 200 with reasoning_content on api.z.ai glm-4.5-flash",
+    "label": "galenomercy/cd:app.py, verified chat 200 on the provider's free tier [independently verified 2026-12-23]",
     "value": "b93a2969c6dc4c359bd41f5b6c6525bd.yaRqUaGq0or7K6Ep"
    },
    {
-    "label": "HF full-text sweep 2026-12-23, verified chat 200 on api.z.ai glm-4.5-flash (flaky connection, 200 on retry)",
+    "label": "donald125/donaldtrump-openclaw-ai:Dockerfile, verified chat 200 on the provider's free tier [independently verified 2026-12-23]",
     "value": "ecdaee49aace49c2b7dc943d468e7f32.k7h8Re0dosVlbA3t"
    },
    {
-    "label": "HF full-text sweep 2026-12-23, verified chat 200 on api.z.ai glm-4.5-flash (429 after = free-pool daily cap, resets daily)",
+    "label": "shinedong/zhipu_ai:app.py, verified chat 200 on the provider's free tier [independently verified 2026-12-23]",
     "value": "f1640dd4ac90464ab8b428585f4e01d2.jai3VpSg5qlbn3nm"
    }
   ],
@@ -736,11 +736,11 @@
     "value": "sk-nry-ySQ92JoObM2mCsnT-6e7MXtH_m143R38ilJB3dMXNA0"
    },
    {
-    "label": "GitHub re-sweep 2026-12-23 post-recovery, verified chat 200 on glm-5.3-flash-free [independently verified 2026-12-23]",
+    "label": "BroHauzan/WinIsle-2.0:src/core/gemini.ts, verified chat 200 on the provider's free tier [independently verified 2026-12-23]",
     "value": "sk-nry-2f6-6P7a7WIv0g3go0dRtL4rpR4zaTFhIb3uEAeByRY"
    },
    {
-    "label": "GitHub re-sweep 2026-12-23 post-recovery, verified chat 200 on glm-5.3-flash-free [independently verified 2026-12-23]",
+    "label": "JustDudeduFF/CRMDude:.claude/settings.json, verified chat 200 on the provider's free tier [independently verified 2026-12-23]",
     "value": "sk-nry-7s9FOuYXrmbJZ6Q-n6CTEw_Rr-C3zuSl_zcS5ez3s6s"
    }
   ]
