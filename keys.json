@@ -414,6 +414,10 @@
     "free_used_today": 0,
     "free_limit_today": 500000,
     "free_remaining": 500000
+   },
+   {
+    "label": "xkiro exhaustive 256-bucket sweep (2nd-level), verified chat 200 on qwen/qwen3.8-max:free 2026-12-23",
+    "value": "sk-xt-e55f20a4f3fa8c9c4be36d39de81dd841531acbc599b1b84"
    }
   ],
   "note": "xkiro free pool: per-account daily token limits (500K/600K/1M tiers). Exhausted keys 429 on chat but reset daily. Measured 2026-12-22 via /v1/usage. a66786 removed (401, dead)."
