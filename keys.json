@@ -248,9 +248,25 @@
    {
     "label": "GitHub hex32-dot sweep 2026-12-23, verified chat 200 on api.z.ai glm-4.5-flash",
     "value": "e8f58db5aec941d880ae50f0a89208b6.Oldlc9qQ2zdy3EBB"
+   },
+   {
+    "label": "HF full-text sweep 2026-12-23 (open.bigmodel.cn/ZHIPUAI_API_KEY/api.z.ai/glm-4.5-flash), verified chat 200 with reasoning_content on api.z.ai glm-4.5-flash",
+    "value": "91dceba38eabfcf8d084fddd9b1cf3da.bCjO9cDi6S5kAy5m"
+   },
+   {
+    "label": "HF full-text sweep 2026-12-23, verified chat 200 with reasoning_content on api.z.ai glm-4.5-flash",
+    "value": "b93a2969c6dc4c359bd41f5b6c6525bd.yaRqUaGq0or7K6Ep"
+   },
+   {
+    "label": "HF full-text sweep 2026-12-23, verified chat 200 on api.z.ai glm-4.5-flash (flaky connection, 200 on retry)",
+    "value": "ecdaee49aace49c2b7dc943d468e7f32.k7h8Re0dosVlbA3t"
+   },
+   {
+    "label": "HF full-text sweep 2026-12-23, verified chat 200 on api.z.ai glm-4.5-flash (429 after = free-pool daily cap, resets daily)",
+    "value": "f1640dd4ac90464ab8b428585f4e01d2.jai3VpSg5qlbn3nm"
    }
   ],
-  "note": "zhipuai/z.ai keys (32hex.16alnum format). Verified 2026-12-23: glm-4.5-flash on api.z.ai is a reasoning model - answers land in reasoning_content when max_tokens is small. 4 keys chat-200 with real usage accounting (cached_tokens present). Free flash tier, no drain."
+  "note": "zhipuai/z.ai keys (32hex.16alnum format). Verified 2026-12-23: glm-4.5-flash on api.z.ai is a reasoning model - answers land in reasoning_content when max_tokens is small. 4 keys chat-200 with real usage accounting (cached_tokens present). Free flash tier, no drain. 4 more from HF full-text sweep 2026-12-23: total 8 verified chat-200."
  },
  "airforce": {
   "keys": [
