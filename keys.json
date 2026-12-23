@@ -734,6 +734,14 @@
    {
     "label": "GitHub sweep nararouter, verified models 200 (36 models) [chat-200 verified 2026-12-23]",
     "value": "sk-nry-ySQ92JoObM2mCsnT-6e7MXtH_m143R38ilJB3dMXNA0"
+   },
+   {
+    "label": "GitHub re-sweep 2026-12-23 post-recovery, verified chat 200 on glm-5.3-flash-free [independently verified 2026-12-23]",
+    "value": "sk-nry-2f6-6P7a7WIv0g3go0dRtL4rpR4zaTFhIb3uEAeByRY"
+   },
+   {
+    "label": "GitHub re-sweep 2026-12-23 post-recovery, verified chat 200 on glm-5.3-flash-free [independently verified 2026-12-23]",
+    "value": "sk-nry-7s9FOuYXrmbJZ6Q-n6CTEw_Rr-C3zuSl_zcS5ez3s6s"
    }
   ]
  },
