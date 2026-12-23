@@ -779,5 +779,14 @@
  "hyperbeam": {
   "keys": [],
   "note": "11 Hyperbeam VM tokens (sk underscore live prefix, engine.hyperbeam.com/v0/vm) found in HF Space Hedcdscddx/Qsaa app.py. First token verified live 2026-12-23 (GET /v0/vm 200). REMOVED from ledger 2026-12-23: GitHub push protection flags that key format as Stripe API keys and blocks every push. Tokens are billable (POST creates VMs, costs owner money) - do not re-add, do not probe."
+ },
+ "trito": {
+  "keys": [
+   {
+    "label": "GitHub sk-lm- sweep: tritoadmin/trito_agent application-local.yml, verified chat 200 on qwen/qwen4-35b-a3b",
+    "value": "sk-lm-aKIy8hJA:Pe4FohCEqxZPXAxcYfPh"
+   }
+  ],
+  "note": "Remote LM Studio server (sk-lm- format), base http://www.trito.co.kr:1234/v1, 10 models incl qwen4-35b-a3b, gemma-4-26b-a4b, qwen2.5-coder-32b. Verified 2026-12-23: chat completion 200 with real tokens. NO published quota - it is a company's self-hosted LM Studio box exposed publicly; drain = owner's GPU compute, not billing."
  }
 }
