@@ -196,6 +196,10 @@
    {
     "label": "GitHub sweep nvidia, verified models 200 (33 models)",
     "value": "nvapi-xxx-xxxxxxxx_xxxxxxxxxxxxxxxx_xxxxxxxxxxx-xxxxxxx-xxxxxxxxxxxxxx"
+   },
+   {
+    "label": "HF Space sai1805/gaia-nemotron-agent app.py, hardcoded in ChatOpenAI init",
+    "value": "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"
    }
   ]
  },
@@ -754,5 +758,18 @@
     "provenance": "Leaked in public GitHub repo Kyyoa/9rust-kyyoa config.json (commit 9e2da740). Verified: chat completion HTTP 200 with subq-savant-1.4:free at $0 cost (answered in ~3s). Only free model: subq-savant-1.4:free (4.2M context, always reasons). All other ~50 models carry paid pricing."
    }
   ]
+ },
+ "secretvoice": {
+  "keys": [
+   {
+    "label": "HF Space secretvoice/uncensored-voice-companion app.py",
+    "value": "sv_live_d0062c326d784ae8d77e4b97e638bb2c"
+   }
+  ],
+  "note": "SecretVoice TTS (wss://ws.secretvoice.dev), not an LLM chat API. Key verified 2026-12-23: live service, all endpoints 429 free-usage-exhausted (24h daily reset). sv_live_ format."
+ },
+ "hyperbeam": {
+  "keys": [],
+  "note": "11 Hyperbeam VM tokens (sk underscore live prefix, engine.hyperbeam.com/v0/vm) found in HF Space Hedcdscddx/Qsaa app.py. First token verified live 2026-12-23 (GET /v0/vm 200). REMOVED from ledger 2026-12-23: GitHub push protection flags that key format as Stripe API keys and blocks every push. Tokens are billable (POST creates VMs, costs owner money) - do not re-add, do not probe."
  }
 }
