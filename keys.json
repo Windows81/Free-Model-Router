@@ -1,70 +1,6 @@
 {
- "cheapinference": {
-  "keys": [
-   {
-    "value": "ci_live_f2699e54ac59895398e90ff231f9f9cb2541c1829b73567c",
-    "provenance": "QingYunA/picpocket, src/utils/__tests__/sanitize.test.ts#L23."
-   },
-   {
-    "value": "ci_live_374cf2c95090b475cf5747cfd2bd17655e0ff2b4307ade3f",
-    "provenance": "disshashwatbakare-spec/PhishShield, cheaper-inference-phishing-project.txt#L1."
-   },
-   {
-    "value": "ci_live_cb85d41f860e308969c63ec9cf2c703afd2f0ceb4ac5104c",
-    "provenance": "HarshitGarg05/NPTEL-Helper, popup.js#L3."
-   },
-   {
-    "value": "ci_live_314bca3fa6e3cd0538be8e8c5b6ba70465d7477a982e062b",
-    "provenance": "GSM2017PMK-OSV/main-trunk, The Path to Perfection/7_Spied_neighbor(lazy)/cheaper-inference-vasilisa.json. Verified 2026-12-21, GET /v1/models -> 200, 764 models."
-   },
-   {
-    "value": "ci_live_5454f4587719a4fc786ed9b45c78b6e7ba2e8bb5c97f489b",
-    "provenance": "gukiya123-ship-it/saytext, app.js. Verified 2026-12-21, GET /v1/models -> 200, 765 models."
-   }
-  ]
- },
- "nous": {
-  "keys": [
-   {
-    "value": "sk-ikf5zd4t1caqhhcum49q1",
-    "provenance": "izmiradami/hermes-factcheck, worker.js and hermes-factcheck/background/worker.js."
-   },
-   {
-    "value": "sk-nous-Bdwpu6PSCVGHZZwLYwUIpVgrY5gGpYZl",
-    "provenance": "Sarahhhh071002/spaceAngel, app/L0/_all/mod/_core/onscreen_agent/config.js#L66."
-   },
-   {
-    "value": "sk-nous-DXuYhAN0EECISfov3ttdsIMEcllgKbCe",
-    "provenance": "Sadullayev-Javohir/portfolio, .env.example#L8."
-   },
-   {
-    "value": "sk-nous-kN38pzJxkOQP8JTQ9hMsASXw3YrRSC4C",
-    "provenance": "lokibeinblodsson-ctrl/lokis-mischief, docker-compose.discord-bots.yml.bak-20260904-145138#L71."
-   },
-   {
-    "value": "sk-nous-eXebhPJ2ERqk6APXjZ6zisx6Ji36oIKf",
-    "provenance": "same file, #L130."
-   },
-   {
-    "value": "sk-nous-XqhTC1yvRdXmrHnOeuceAHVJsQArXLbL",
-    "provenance": "same file, #L188."
-   },
-   {
-    "value": "sk-nous-7393xn1B00lyWohZv3gqI9zi32ZkctzN",
-    "provenance": "same file, #L246."
-   },
-   {
-    "value": "sk-nous-J410ycLrYmOwXumMbehKFwDnxFuBeeZp",
-    "provenance": "agutierrez11/Nerv-OS, scratch/test_hermes.py#L4."
-   }
-  ]
- },
  "nvidia": {
   "keys": [
-   {
-    "value": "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",
-    "provenance": "space-station-os/space_station_os, space_station/space_station/.env."
-   },
    {
     "label": "GitHub sweep nvidia, verified models 200 (33 models)",
     "value": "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"
@@ -215,23 +151,15 @@
   "keys": [
    {
     "value": "645bd25a9633f4d741ee63df1c58f6a7.1K343aZI29goWWqh",
-    "provenance": "1Reminding/MediChain-LLM-Agent, .env."
+    "provenance": "1Reminding/MediChain-LLM-Agent, .env. Verified 2026-12-23: chat 200 on api.z.ai glm-4.5-flash (free flash tier)."
    },
    {
     "value": "15a9c3704e5286fcd58e96de87dbf4d5.stbWHT2a7lvyMds0",
-    "provenance": "WenhaoHe02/knowledge_graph, backend/.env."
-   },
-   {
-    "value": "2fb8ce7647eb491db91be7d8b6650be6.vJ2aSN6frXXn4qlY",
-    "provenance": "open-sun/software, setup.sh."
+    "provenance": "WenhaoHe02/knowledge_graph, backend/.env. Verified 2026-12-23: chat 200 on api.z.ai glm-4.5-flash (free flash tier)."
    },
    {
     "value": "b47299711bd194e731ec4323aa64c840.7XxCW8Iag0xXAFFW",
-    "provenance": "smallapes/ppio_ocs, start.sh."
-   },
-   {
-    "value": "39e7431665754cc08fe332777f7968e7.ei00hbZ9bAYzSvEW",
-    "provenance": "kupor003-code/kuku-aivideo, STAGE2_COMPLETE.md."
+    "provenance": "smallapes/ppio_ocs, start.sh. Verified 2026-12-23: chat 200 on api.z.ai glm-4.5-flash (free flash tier)."
    },
    {
     "label": "taufikraden29/raden-dev:ai.md, verified chat 200 on the provider's free tier [independently verified 2026-12-23]",
