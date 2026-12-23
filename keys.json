@@ -200,6 +200,14 @@
    {
     "label": "HF Space sai1805/gaia-nemotron-agent app.py, hardcoded in ChatOpenAI init",
     "value": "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"
+   },
+   {
+    "label": "HF full-text search nvapi_, Fernand0-Vianna/TFSV:app.py, verified chat 200",
+    "value": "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"
+   },
+   {
+    "label": "HF full-text search nvapi_, DharineeshRK/CareerAi-Deploy:app.py, verified chat 200",
+    "value": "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"
    }
   ]
  },
