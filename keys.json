@@ -615,86 +615,87 @@
   "keys": [
    {
     "value": "sk-nry-x24jZWKM9yB50MGXE2tftLnz6OVeC6ep8XDY4_3I7-k",
-    "provenance": "User-supplied 2026-12-21 via Google signup at router.bynara.id. Verified: glm-5.3-flash-free and mistral-medium-free return 200, a 208,426-token prompt returned 200. Daily limit 3M tokens."
+    "provenance": "User-supplied 2026-12-21 via Google signup at router.bynara.id. Verified: glm-5.3-flash-free and mistral-medium-free return 200, a 208,426-token prompt returned 200. Daily limit 3M tokens.",
+    "label": " [chat-200 verified 2026-12-23]"
    },
    {
-    "label": "GitHub sweep nararouter, verified models 200 (36 models)",
+    "label": "GitHub sweep nararouter, verified models 200 (36 models) [chat-200 verified 2026-12-23]",
     "value": "sk-nry-3tcfxFdikFwpg2_-MjB_xUolLehSgSndqIIv9Cn5d_0"
    },
    {
-    "label": "GitHub sweep nararouter, verified models 200 (36 models)",
+    "label": "GitHub sweep nararouter, verified models 200 (36 models) [chat-200 verified 2026-12-23]",
     "value": "sk-nry-6AA_jExFvrRZBeDN8Pt3M5KIQ99Ar-jVTGATF_mzKo0"
    },
    {
-    "label": "GitHub sweep nararouter, verified models 200 (36 models)",
+    "label": "GitHub sweep nararouter, verified models 200 (36 models) [chat-200 verified 2026-12-23]",
     "value": "sk-nry-Dqhpbi5wZJ5uwxszJ6bEaTi_bSvfYpzOTM-ufdBpxhc"
    },
    {
-    "label": "GitHub sweep nararouter, verified models 200 (36 models)",
+    "label": "GitHub sweep nararouter, verified models 200 (36 models) [chat-200 verified 2026-12-23]",
     "value": "sk-nry-I_KDyp0xFUmsbrEsuQmtU8qRvppNW-JthzkMHnk2L7w"
    },
    {
-    "label": "GitHub sweep nararouter, verified models 200 (36 models)",
+    "label": "GitHub sweep nararouter, verified models 200 (36 models) [chat-200 verified 2026-12-23]",
     "value": "sk-nry-N2UWCTYynqj_u67i6v9SdsUqbi6vyjMwJqLoQ71mTdc"
    },
    {
-    "label": "GitHub sweep nararouter, verified models 200 (36 models)",
+    "label": "GitHub sweep nararouter, verified models 200 (36 models) [chat-200 verified 2026-12-23]",
     "value": "sk-nry-OJUR8q42AbxuU_nQU19zcNCA43TNAqM87109jwv5i9I"
    },
    {
-    "label": "GitHub sweep nararouter, verified models 200 (36 models)",
+    "label": "GitHub sweep nararouter, verified models 200 (36 models) [chat-200 verified 2026-12-23]",
     "value": "sk-nry-Q5c717Cd-LBl8_JQpuENNDRzK02j9r3J2wmrza3y0PY"
    },
    {
-    "label": "GitHub sweep nararouter, verified models 200 (36 models)",
+    "label": "GitHub sweep nararouter, verified models 200 (36 models) [chat-200 verified 2026-12-23]",
     "value": "sk-nry-bT3HyOGYN4d6B0VOunNBywEvRujJ2JYaPD4oxQtqfDs"
    },
    {
-    "label": "GitHub sweep nararouter, verified models 200 (36 models)",
+    "label": "GitHub sweep nararouter, verified models 200 (36 models) [chat-200 verified 2026-12-23]",
     "value": "sk-nry-hFl9kZQKkvGaqrxtPG7L-6IkbvaEapc3pZoz1a6TiC0"
    },
    {
-    "label": "GitHub sweep nararouter, verified models 200 (36 models)",
+    "label": "GitHub sweep nararouter, verified models 200 (36 models) [chat-200 verified 2026-12-23]",
     "value": "sk-nry-kZaU_a5GHRP3DdqZBwYoeOXRm-hExbYYNjyBkyg8-y8"
    },
    {
-    "label": "GitHub sweep nararouter, verified models 200 (36 models)",
+    "label": "GitHub sweep nararouter, verified models 200 (36 models) [chat-200 verified 2026-12-23]",
     "value": "sk-nry-lgTU-k8Jkm1goQBVCq8-MBolO_xhW6bkBpcPSni2RKs"
    },
    {
-    "label": "GitHub sweep nararouter, verified models 200 (36 models)",
+    "label": "GitHub sweep nararouter, verified models 200 (36 models) [chat-200 verified 2026-12-23]",
     "value": "sk-nry-n5ZSv4nWD6BGXlhiDwXtqWQDhJ_nl94eafFXBtqYaUQ"
    },
    {
-    "label": "GitHub sweep nararouter, verified models 200 (36 models)",
+    "label": "GitHub sweep nararouter, verified models 200 (36 models) [chat-200 verified 2026-12-23]",
     "value": "sk-nry-nHtC5GDc9HAJQKpT0ph-YzWQ0rVhgfhi8SiWR6aIOe0"
    },
    {
-    "label": "GitHub sweep nararouter, verified models 200 (36 models)",
+    "label": "GitHub sweep nararouter, verified models 200 (36 models) [chat-200 verified 2026-12-23]",
     "value": "sk-nry-q0wLg5wgiCCnKMgsiaM8dcpIpYPcg6QJFSzx6k67jKQ"
    },
    {
-    "label": "GitHub sweep nararouter, verified models 200 (36 models)",
+    "label": "GitHub sweep nararouter, verified models 200 (36 models) [chat-200 verified 2026-12-23]",
     "value": "sk-nry-sCBhTqkDeBcp8fp53eO5OQIJ96ztTuNCat9lorftjm4"
    },
    {
-    "label": "GitHub sweep nararouter, verified models 200 (36 models)",
+    "label": "GitHub sweep nararouter, verified models 200 (36 models) [chat-200 verified 2026-12-23]",
     "value": "sk-nry-uYRo2Djx20qmn8DBfTMYd9znvqmxf4GcOYNyrH8T2OQ"
    },
    {
-    "label": "GitHub sweep nararouter, verified models 200 (36 models)",
+    "label": "GitHub sweep nararouter, verified models 200 (36 models) [chat-200 verified 2026-12-23]",
     "value": "sk-nry-unnwS-6OrlOlP7OHXF0ln_1HmuGO_oNbsMXOtQ6u2s8"
    },
    {
-    "label": "GitHub sweep nararouter, verified models 200 (36 models)",
+    "label": "GitHub sweep nararouter, verified models 200 (36 models) [chat-200 verified 2026-12-23]",
     "value": "sk-nry-vyzy2_hH680jV_S0s6uIu1h0IgbuFUwUqcqiccxtyOw"
    },
    {
-    "label": "GitHub sweep nararouter, verified models 200 (36 models)",
+    "label": "GitHub sweep nararouter, verified models 200 (36 models) [chat-200 verified 2026-12-23]",
     "value": "sk-nry-wJ7JpjOyG1EkAx7SYB2fgtC8wb2yt5XBmFxn6WtEtvI"
    },
    {
-    "label": "GitHub sweep nararouter, verified models 200 (36 models)",
+    "label": "GitHub sweep nararouter, verified models 200 (36 models) [chat-200 verified 2026-12-23]",
     "value": "sk-nry-ySQ92JoObM2mCsnT-6e7MXtH_m143R38ilJB3dMXNA0"
    }
   ]
