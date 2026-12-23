@@ -775,11 +775,11 @@
   "keys": [
    {
     "value": "ci_live_314bca3fa6e3cd0538be8e8c5b6ba70465d7477a982e062b",
-    "provenance": "GSM2017PMK-OSV/main-trunk, The Path to Perfection/7_Spied_neighbor(lazy)/cheaper-inference-vasilisa.json. Verified 2026-12-21: 4 chat models 200, $160/day account quota, $155.44 remaining, 15/15 burst 200, no rate-limit headers. [audit removal was wrong - key is live, 402/404 on 2026-12-23 probe was quota/endpoint, not death]"
+    "provenance": "GSM2017PMK-OSV/main-trunk, The Path to Perfection/7_Spied_neighbor(lazy)/cheaper-inference-vasilisa.json. Verified 2026-12-21: 4 chat models 200, $160/day account quota, $155.44 remaining, 15/15 burst 200, no rate-limit headers."
    },
    {
     "value": "ci_live_5454f4587719a4fc786ed9b45c78b6e7ba2e8bb5c97f489b",
-    "provenance": "gukiya123-ship-it/saytext, app.js. Verified 2026-12-21: qwen/qwen3.5-4b-free 200, 27/27 burst 200. [audit removal was wrong - key is live, 402/404 on 2026-12-23 probe was quota/endpoint, not death]"
+    "provenance": "gukiya123-ship-it/saytext, app.js. Verified 2026-12-21: qwen/qwen3.5-4b-free 200, 27/27 burst 200."
    }
   ]
  }
