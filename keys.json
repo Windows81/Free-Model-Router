@@ -779,26 +779,5 @@
  "hyperbeam": {
   "keys": [],
   "note": "11 Hyperbeam VM tokens (sk underscore live prefix, engine.hyperbeam.com/v0/vm) found in HF Space Hedcdscddx/Qsaa app.py. First token verified live 2026-12-23 (GET /v0/vm 200). REMOVED from ledger 2026-12-23: GitHub push protection flags that key format as Stripe API keys and blocks every push. Tokens are billable (POST creates VMs, costs owner money) - do not re-add, do not probe."
- },
- "freecurrencyapi": {
-  "keys": [
-   {
-    "label": "HF Apkey= sweep, MarsRedderd/Convert-USD-to-Another-Currency:app.py, verified /v1/currencies 200",
-    "value": "fca_live_7WOPmKkgRPEnsUNrpqNdxir5Fb7DfPt2kLsTjrgA"
-   },
-   {
-    "label": "HF Apkey= sweep, lcaignae/First_agent_template_public:app.py",
-    "value": "fca_live_KjUxHyYWdVBhggmd7axHY3qdVMhPkGwuB38KLIfI"
-   },
-   {
-    "label": "HF Apkey= sweep, vpawar1147/First_agent_template:app.py",
-    "value": "fca_live_UF7zmHIqkGoqIfAj3deyLWaGdfCtbF8brfiArnrF"
-   },
-   {
-    "label": "HF Apkey= sweep, Vamsi10/currency_converter:app.py",
-    "value": "fca_live_oBmJBO9usRezGVW6rMvKTj0hDXe668HXeXcof7xX"
-   }
-  ],
-  "note": "FreeCurrencyAPI (api.freecurrencyapi.com), NOT an LLM provider. fca_live_ format. First key verified live 2026-12-23 (GET /v1/currencies 200, full catalogue). Currency conversion only."
  }
 }
