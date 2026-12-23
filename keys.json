@@ -264,6 +264,14 @@
    {
     "label": "shinedong/zhipu_ai:app.py, verified chat 200 on the provider's free tier [independently verified 2026-12-23]",
     "value": "f1640dd4ac90464ab8b428585f4e01d2.jai3VpSg5qlbn3nm"
+   },
+   {
+    "label": "Charlie610/chatbot_tangni:app.py, verified chat 200 with reasoning_content on api.z.ai glm-4.5-flash [independently verified 2026-12-23]",
+    "value": "2ddd375c34a7c4d1c0671537477f1897.ngVUllfuCHb6tCWG"
+   },
+   {
+    "label": "assuming/fangyuan-werewolf-12player:Dockerfile, verified chat 200 with reasoning_content on api.z.ai glm-4.5-flash [independently verified 2026-12-23]",
+    "value": "fddb635e04bd42cdb17457eceaf439b5.UXdHNQ4mGMdTlyKd"
    }
   ],
   "note": "zhipuai/z.ai keys (32hex.16alnum format). Verified 2026-12-23: glm-4.5-flash on api.z.ai is a reasoning model - answers land in reasoning_content when max_tokens is small. 4 keys chat-200 with real usage accounting (cached_tokens present). Free flash tier, no drain. 4 more from HF full-text sweep 2026-12-23: total 8 verified chat-200."
