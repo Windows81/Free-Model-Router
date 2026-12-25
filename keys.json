@@ -794,5 +794,13 @@
     "provenance": "gukiya123-ship-it/saytext, app.js. Verified 2026-12-21: qwen/qwen3.5-4b-free 200, 27/27 burst 200. Free models: beam-contributor, flint-v1.1, glyph-cluster, nemotron-3.5-lightning-free, toolcall."
    }
   ]
+ },
+ "freellmapi": {
+  "keys": [
+   {
+    "value": "freellmapi-d1a9aacfeeeec76524e36844e64b975ee9f30934ba79b5ba",
+    "provenance": "GodDoesNotPlayDice/svyaz-cli, internal/config/config_test.go#L76, hardcoded in test fixture. Verified 2026-12-25: models 200 (295 models), chat 200 on auto (command-r-plus-08-2024, cached_tokens confirmed). Base URL: http://147.224.225.246:3001/v1"
+   }
+  ]
  }
 }
