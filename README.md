@@ -14,6 +14,8 @@ All the code is free-as-in-freedom software and is licensed under the GNU GPL v3
 
 **Never use paid models for testing or verification. Only free-tier ($0) models may be chat-probed.** Paid model calls drain balance and are forbidden. Test with confirmed free models only. If a key only works on paid models, mark it unverified and do not probe.
 
+Exception: cheaperinference key ci_live_314bca3fa6e3cd0538be8e8c5b6ba70465d7477a982e062b has a $160/day free quota ($155.44 remaining as of 2026-12-21). That account is free (no real money drain). Paid models may be tested on that key only.
+
 
 _This README is optimised for viewing on [GitHub](https://github.com/Windows81/Free-Model-Router)._
 

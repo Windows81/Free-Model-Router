@@ -853,6 +853,6 @@
  },
  "_rule": {
   "no_paid_models": true,
-  "text": "HARD RULE (2026-12-25): Never use paid models for testing or verification. Only free-tier ($0) models may be chat-probed. Paid model calls drain balance and are forbidden. Test with free models only: beam-contributor, flint-v1.1, glyph-cluster, nemotron-3.5-lightning-free, toolcall (cheaperinference), upstage/solar-mini-4-5:free (nous), auto (freellmapi), or other confirmed $0 models. If a key only works on paid models, mark it unverified and do not probe."
+  "text": "HARD RULE (2026-12-25): Never use paid models for testing or verification, EXCEPT cheaperinference (ci_live_314bca3fa6e3cd0538be8e8c5b6ba70465d7477a982e062b) which has a $160/day free quota ($155.44 remaining as of 2026-12-21). That account is free (no real money drain). All other providers: only free-tier ($0) models may be chat-probed. Paid model calls drain balance and are forbidden. Test with free models only. If a key only works on paid models, mark it unverified and do not probe."
  }
 }
