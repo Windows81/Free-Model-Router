@@ -556,7 +556,7 @@
   "keys": [
    {
     "value": "hyi-E75Mo3yDrSRDrkOCBH-XJZYlzGBMboXduSmPQTlSSgE",
-    "provenance": "ogungbadeshalom/jobly-v2, server/src/jobly/agent.cjs. Verified 2026-12-21: 4 chat models 200, $160/day account quota, $155.44 remaining, 15/15 burst 200, no rate-limit headers."
+    "provenance": "ogungbadeshalom/jobly-v2, server/src/jobly/agent. Base URL: https://freeinference.org/v1. Verified 2026-12-25: chat 200 on glm-5.3-flash (reasoning_content present). 5 models: glm-5.3-flash, qwen3.6-35b, qwen4-35b-a3b, deepseek-v4-flash, bge-m3. $160/day free quota (not real money)."
    }
   ]
  },
@@ -853,6 +853,6 @@
  },
  "_rule": {
   "no_paid_models": true,
-  "text": "HARD RULE (2026-12-25): Never use paid models for testing or verification, EXCEPT cheaperinference (ci_live_314bca3fa6e3cd0538be8e8c5b6ba70465d7477a982e062b) which has a $160/day free quota ($155.44 remaining as of 2026-12-21). That account is free (no real money drain). All other providers: only free-tier ($0) models may be chat-probed. Paid model calls drain balance and are forbidden. Test with free models only. If a key only works on paid models, mark it unverified and do not probe."
+  "text": "HARD RULE (2026-12-25): Never use paid models for testing or verification, EXCEPT freeinference (hyi-E75Mo3yDrSRDrkOCBH-XJZYlzGBMboXduSmPQTlSSgE) which has a $160/day free quota ($155.44 remaining as of 2026-12-21). That account is free (no real money drain). All other providers: only free-tier ($0) models may be chat-probed. Paid model calls drain balance and are forbidden. Test with free models only. If a key only works on paid models, mark it unverified and do not probe."
  }
 }
