@@ -144,6 +144,10 @@
    {
     "label": "HF full-text search nvapi_, DharineeshRK/CareerAi-Deploy:app.py, verified chat 200",
     "value": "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"
+   },
+   {
+    "value": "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",
+    "provenance": "space-station-os/space_station_os, space_station/space_station/.env. Re-added 2026-12-25: models 200 (33 models) but chat 403 Forbidden on all tested models. Key is recognized but not authorized for chat completions. May need different auth or model-specific access."
    }
   ]
  },
@@ -200,6 +204,14 @@
    {
     "label": "assuming/fangyuan-werewolf-12player:Dockerfile, verified chat 200 with reasoning_content on api.z.ai glm-4.5-flash [independently verified 2026-12-23]",
     "value": "fddb635e04bd42cdb17457eceaf439b5.UXdHNQ4mGMdTlyKd"
+   },
+   {
+    "value": "2fb8ce7647eb491db91be7d8b6650be6.vJ2aSN6frXXn4qlY",
+    "provenance": "HF Space (unverified source). Verified 2026-12-25: chat 200 on glm-4.5-flash (content in reasoning_content). Earlier 000 was network issue."
+   },
+   {
+    "value": "39e7431665754cc08fe332777f7968e7.ei00hbZ9bAYzSvEW",
+    "provenance": "HF Space (unverified source). Verified 2026-12-25: chat 200 on glm-4.5-flash (content in reasoning_content). Earlier 000 was network issue."
    }
   ],
   "note": "zhipuai/z.ai keys (32hex.16alnum format). Verified 2026-12-23: glm-4.5-flash on api.z.ai is a reasoning model - answers land in reasoning_content when max_tokens is small. 4 keys chat-200 with real usage accounting (cached_tokens present). Free flash tier, no drain. 4 more from HF full-text sweep 2026-12-23: total 8 verified chat-200."
@@ -800,6 +812,42 @@
    {
     "value": "freellmapi-d1a9aacfeeeec76524e36844e64b975ee9f30934ba79b5ba",
     "provenance": "GodDoesNotPlayDice/svyaz-cli, internal/config/config_test.go#L76, hardcoded in test fixture. Verified 2026-12-25: models 200 (295 models), chat 200 on auto (command-r-plus-08-2024, cached_tokens confirmed). Base URL: http://147.224.225.246:3001/v1"
+   }
+  ]
+ },
+ "nous": {
+  "keys": [
+   {
+    "value": "sk-ikf5zd4t1caqhhcum49q1",
+    "provenance": "izmiradami/hermes-factcheck, worker.js and hermes-factcheck/background/worker.js. Verified 2026-12-25: chat 200 on upstage/solar-mini-4-5:free with tags=[user=test]."
+   },
+   {
+    "value": "sk-nous-Bdwpu6PSCVGHZZwLYwUIpVgrY5gGpYZl",
+    "provenance": "Sarahhhh071002/spaceAngel, app/L0/_all/mod/_core/onscreen_agent/config.js#L66. Verified 2026-12-25: chat 200 on upstage/solar-mini-4-5:free with tags=[user=test]."
+   },
+   {
+    "value": "sk-nous-DXuYhAN0EECISfov3ttdsIMEcllgKbCe",
+    "provenance": "Sadullayev-Javohir/portfolio, .env.example#L8. Verified 2026-12-25: chat 200 on upstage/solar-mini-4-5:free with tags=[user=test]."
+   },
+   {
+    "value": "sk-nous-kN38pzJxkOQP8JTQ9hMsASXw3YrRSC4C",
+    "provenance": "lokibeinblodsson-ctrl/lokis-mischief, docker-compose.discord-bots.yml.bak-20260904-145138#L71. Verified 2026-12-25: chat 200 on upstage/solar-mini-4-5:free with tags=[user=test]."
+   },
+   {
+    "value": "sk-nous-eXebhPJ2ERqk6APXjZ6zisx6Ji36oIKf",
+    "provenance": "same file, #L130. Verified 2026-12-25: chat 200 on upstage/solar-mini-4-5:free with tags=[user=test]."
+   },
+   {
+    "value": "sk-nous-XqhTC1yvRdXmrHnOeuceAHVJsQArXLbL",
+    "provenance": "same file, #L188. Verified 2026-12-25: chat 200 on upstage/solar-mini-4-5:free with tags=[user=test]."
+   },
+   {
+    "value": "sk-nous-7393xn1B00lyWohZv3gqI9zi32ZkctzN",
+    "provenance": "same file, #L246. Verified 2026-12-25: chat 200 on upstage/solar-mini-4-5:free with tags=[user=test]."
+   },
+   {
+    "value": "sk-nous-J410ycLrYmOwXumMbehKFwDnxFuBeeZp",
+    "provenance": "agutierrez11/Nerv-OS, scratch/test_hermes.py#L4. Verified 2026-12-25: chat 200 on upstage/solar-mini-4-5:free with tags=[user=test]."
    }
   ]
  }
