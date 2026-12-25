@@ -10,6 +10,11 @@ There is no executable release. The deliverable is a plugin directory plus the p
 
 All the code is free-as-in-freedom software and is licensed under the GNU GPL v3.
 
+## Hard Rule: No Paid Models
+
+**Never use paid models for testing or verification. Only free-tier ($0) models may be chat-probed.** Paid model calls drain balance and are forbidden. Test with confirmed free models only. If a key only works on paid models, mark it unverified and do not probe.
+
+
 _This README is optimised for viewing on [GitHub](https://github.com/Windows81/Free-Model-Router)._
 
 ## Installation

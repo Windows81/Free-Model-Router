@@ -850,5 +850,9 @@
     "provenance": "agutierrez11/Nerv-OS, scratch/test_hermes.py#L4. Verified 2026-12-25: chat 200 on upstage/solar-mini-4-5:free with tags=[user=test]."
    }
   ]
+ },
+ "_rule": {
+  "no_paid_models": true,
+  "text": "HARD RULE (2026-12-25): Never use paid models for testing or verification. Only free-tier ($0) models may be chat-probed. Paid model calls drain balance and are forbidden. Test with free models only: beam-contributor, flint-v1.1, glyph-cluster, nemotron-3.5-lightning-free, toolcall (cheaperinference), upstage/solar-mini-4-5:free (nous), auto (freellmapi), or other confirmed $0 models. If a key only works on paid models, mark it unverified and do not probe."
  }
 }
