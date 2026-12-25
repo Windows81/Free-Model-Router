@@ -72,6 +72,24 @@ var LLMTR_BASE_URL = "https://llmtr.com/v1";
 var AGNES_BASE_URL = "https://apihub.agnes-ai.com/v1";
 var FREEINFERENCE_BASE_URL = "https://freeinference.org/v1";
 var FREELMAPI_BASE_URL = "http://147.224.225.246:3001/v1";
+// FreeLLMAPI models verified tool-call capable 2026-12-25 (probe with
+// tool_choice:required returned tool_calls on all of these). Models not
+// listed here returned 429 "lacks tool-call", 400 invalid request, or
+// answered content with no tool_calls under a forced tool_choice.
+var FREELMAPI_TOOL_IDS = new Set([
+  "auto",
+  "fusion",
+  "qwen3.8-27b",
+  "sensenova-6.8-flash-lite",
+  "gpt-oss-120b",
+  "gpt-oss-20b",
+  "llama-3.3-70b-fp8-fast",
+  "llama-4-scout",
+  "command-a",
+  "mistral-small-3.1-24b",
+  "qwen2.5-coder-32b",
+  "command-r7b"
+]);
 var MIXLAYER_BASE_URL = "https://mixlayer.ai/v1";
 var NARA_BASE_URL = "https://router.bynara.id/v1";
 var SENSENOVA_BASE_URL = "https://token.sensenova.cn/v1";
@@ -475,9 +493,9 @@ var DISCOVERED_SOURCES = [
     models_url: "http://147.224.225.246:3001/v1/models",
     // FreeLLMAPI publishes no pricing on /models; unavailable models carry
     // unavailable_reason "no_key" and available=true is the only usable gate.
-    // The catalogue exposes 47 available models incl. auto (1M ctx) which
-    // routes to the best upstream. Verified 2026-12-25: chat 200 on auto.
-    is_free: (entry) => entry?.available === true,
+    // Only tool-call-capable models are exposed (FREELMAPI_TOOL_IDS, probed
+    // with tool_choice:required on 2026-12-25).
+    is_free: (entry) => entry?.available === true && FREELMAPI_TOOL_IDS.has(String(entry?.id ?? "")),
     default_context: 1048576,
     priority: 8,
     min_context: 200000,
