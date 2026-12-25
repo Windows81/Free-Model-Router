@@ -71,6 +71,7 @@ var CROWLLM_BASE_URL = "https://crowllm.com/v1";
 var LLMTR_BASE_URL = "https://llmtr.com/v1";
 var AGNES_BASE_URL = "https://apihub.agnes-ai.com/v1";
 var FREEINFERENCE_BASE_URL = "https://freeinference.org/v1";
+var FREELMAPI_BASE_URL = "http://147.224.225.246:3001/v1";
 var MIXLAYER_BASE_URL = "https://mixlayer.ai/v1";
 var NARA_BASE_URL = "https://router.bynara.id/v1";
 var SENSENOVA_BASE_URL = "https://token.sensenova.cn/v1";
@@ -466,6 +467,23 @@ var DISCOVERED_SOURCES = [
     ttl_hours: 6
   },
   {
+    key: "freellmapi",
+    label: "FreeLLMAPI",
+    baseURL: FREELMAPI_BASE_URL,
+    apiKey: first_key("freellmapi"),
+    fallbackApiKeys: rest_keys("freellmapi"),
+    models_url: "http://147.224.225.246:3001/v1/models",
+    // FreeLLMAPI publishes no pricing on /models; unavailable models carry
+    // unavailable_reason "no_key" and available=true is the only usable gate.
+    // The catalogue exposes 47 available models incl. auto (1M ctx) which
+    // routes to the best upstream. Verified 2026-12-25: chat 200 on auto.
+    is_free: (entry) => entry?.available === true,
+    default_context: 1048576,
+    priority: 8,
+    min_context: 200000,
+    ttl_hours: 6
+  },
+  {
     key: "mixlayer",
     label: "Mixlayer",
     baseURL: MIXLAYER_BASE_URL,
@@ -635,6 +653,7 @@ export {
   NVIDIA_BASE_URL,
   FELO_BASE_URL,
   FREEAI_BASE_URL,
+  FREELMAPI_BASE_URL,
   OPENPATHS_BASE_URL,
   MERKIUM_BASE_URL,
   CHEAPLLM_BASE_URL,
