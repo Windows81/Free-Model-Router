@@ -7,14 +7,7 @@ import { isonai_api_key } from "./isonai-token.js";
 // tool_choice:required returned tool_calls on all of these). Models not
 // listed here returned 429 "lacks tool-call", 400 invalid request, or
 // answered content with no tool_calls under a forced tool_choice.
-function shuffle(array) {
-	for (let i = array.length - 1; i > 0; i--) {
-		const j = Math.floor(Math.random() * (i + 1));
-		[array[i], array[j]] = [array[j], array[i]];
-	}
-	return array;
-}
-var source_keys = (source) => shuffle(keysFile[source]?.keys ?? []);
+var source_keys = (source) => (keysFile[source]?.keys ?? []).map((t) => t.value);
 
 var published_price = (entry, ...paths) => {
 	for (const path of paths) {
@@ -553,7 +546,7 @@ var STATIC_CANDIDATES = [
 		priority: 10,
 		upstream_id: model.upstream_id,
 		baseURL: "https://www.isonai.com/v1",
-		apiKey: undefined,
+		apiKeys: [],
 		apiKeySupplier: isonai_api_key,
 		extraBody: {
 			client_caps: ["isonui1", "choices1", "isonui2", "newscards1", "opener1", "loc1"],
@@ -597,23 +590,18 @@ var STATIC_CANDIDATES = [
 			canonical: "glm-4-6v-flash",
 			inputs: ["text", "image"],
 		},
-	].flatMap((model) =>
-		// One candidate per key, like discovered sources: static candidates only
-		// read apiKey, so fallbackApiKeys would never rotate. Five keys in the
-		// ledger, so five routes per model, reordered by key health at runtime.
-		source_keys("zhipuai").map((apiKey) => ({
-			source_key: "zhipuai",
-			source_label: "Z.ai",
-			priority: 6,
-			upstream_id: model.id,
-			baseURL: "https://open.bigmodel.cn/api/paas/v4",
-			apiKey,
-			context: model.context,
-			output: 65536,
-			inputs: model.inputs,
-			name: model.name,
-			canonical: model.canonical,
-		})),
-	),
+	].map((model) => ({
+		source_key: "zhipuai",
+		source_label: "Z.ai",
+		priority: 6,
+		upstream_id: model.id,
+		baseURL: "https://open.bigmodel.cn/api/paas/v4",
+		apiKeys: source_keys("zhipuai"),
+		context: model.context,
+		output: 65536,
+		inputs: model.inputs,
+		name: model.name,
+		canonical: model.canonical,
+	})),
 ];
 export { DISCOVERED_SOURCES, STATIC_CANDIDATES };
