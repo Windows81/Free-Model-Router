@@ -40,7 +40,7 @@ const candidates_for = (source, model) => {
 				: undefined),
 	}));
 };
-const healthiest_key = (source) => order_keys_by_health(source.apiKeys)[0];
+const healthiest_key = (source) => order_keys_by_health([source.apiKey, ...(source.fallbackApiKeys ?? [])].filter((key) => typeof key === "string" && key.length > 0))[0];
 
 const discovery_config = (source) => {
 	const apiKey = healthiest_key(source);

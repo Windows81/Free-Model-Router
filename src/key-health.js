@@ -22,6 +22,7 @@ const shuffled = (values) => {
 };
 /** Working keys lead, untested keys follow, and keys that failed come last. */
 export const order_keys_by_health = (keys) => {
+	if (!Array.isArray(keys)) return [];
 	const working = [];
 	const untested = [];
 	const failed = [];
