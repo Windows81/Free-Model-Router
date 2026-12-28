@@ -450,66 +450,6 @@ var DISCOVERED_SOURCES = [
 		},
 	},
 ];
-var NVIDIA_FREE_MODELS = [
-	{
-		id: "nvidia/nemotron-3-ultra-550b-a55b",
-		context: 1048576,
-		inputs: ["text"],
-		name: "Nemotron 3 Ultra 550B",
-		canonical: "nemotron-3-ultra-550b-a55b",
-	},
-	{
-		id: "nvidia/nemotron-3.5-lightning-30b-a3b",
-		context: 1048576,
-		inputs: ["text"],
-		name: "Nemotron 3.5 Lightning 30B",
-		canonical: "nemotron-3-5-lightning",
-	},
-	{
-		id: "nvidia/nemotron-3.5-super-vl-120b-a12b",
-		context: 1048576,
-		inputs: ["text", "image"],
-		name: "Nemotron 3.5 Super VL 120B",
-		canonical: "nemotron-3-5-super-vl",
-	},
-	{
-		id: "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
-		context: 262144,
-		inputs: ["text", "image"],
-		name: "Nemotron 3 Nano Omni 30B Reasoning",
-		canonical: "nemotron-3-nano-omni-30b-a3b-reasoning",
-	},
-	{
-		id: "minimaxai/minimax-m3.1-flash",
-		context: 262144,
-		inputs: ["text"],
-		name: "MiniMax M3.1 Flash",
-		canonical: "minimax-m3-1-flash",
-	},
-];
-var ZHIPUAI_FREE_MODELS = [
-	{
-		id: "glm-4.7-flash",
-		context: 200000,
-		name: "GLM 4.7 Flash",
-		canonical: "glm-4-7-flash",
-		inputs: ["text"],
-	},
-	{
-		id: "glm-4.5-flash",
-		context: 128000,
-		name: "GLM 4.5 Flash",
-		canonical: "glm-4-5-flash",
-		inputs: ["text"],
-	},
-	{
-		id: "glm-4.6v-flash",
-		context: 128000,
-		name: "GLM 4.6V Flash",
-		canonical: "glm-4-6v-flash",
-		inputs: ["text", "image"],
-	},
-];
 var STATIC_CANDIDATES = [
 	{
 		source_key: "vireonix",
@@ -523,7 +463,43 @@ var STATIC_CANDIDATES = [
 		name: "Auto",
 		canonical: "vireonix-auto",
 	},
-	...NVIDIA_FREE_MODELS.map((model) => ({
+	...[
+		{
+			id: "nvidia/nemotron-3-ultra-550b-a55b",
+			context: 1048576,
+			inputs: ["text"],
+			name: "Nemotron 3 Ultra 550B",
+			canonical: "nemotron-3-ultra-550b-a55b",
+		},
+		{
+			id: "nvidia/nemotron-3.5-lightning-30b-a3b",
+			context: 1048576,
+			inputs: ["text"],
+			name: "Nemotron 3.5 Lightning 30B",
+			canonical: "nemotron-3-5-lightning",
+		},
+		{
+			id: "nvidia/nemotron-3.5-super-vl-120b-a12b",
+			context: 1048576,
+			inputs: ["text", "image"],
+			name: "Nemotron 3.5 Super VL 120B",
+			canonical: "nemotron-3-5-super-vl",
+		},
+		{
+			id: "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+			context: 262144,
+			inputs: ["text", "image"],
+			name: "Nemotron 3 Nano Omni 30B Reasoning",
+			canonical: "nemotron-3-nano-omni-30b-a3b-reasoning",
+		},
+		{
+			id: "minimaxai/minimax-m3.1-flash",
+			context: 262144,
+			inputs: ["text"],
+			name: "MiniMax M3.1 Flash",
+			canonical: "minimax-m3-1-flash",
+		},
+	].map((model) => ({
 		source_key: "nvidia",
 		source_label: "NVIDIA",
 		priority: 7,
@@ -599,7 +575,29 @@ var STATIC_CANDIDATES = [
 	// they enter as static candidates (bypassing the gate) with five leaked keys
 	// in the fallback chain. Verified 2026-12-22: glm-4.5-flash and glm-4.7-flash
 	// return 200 at ~0.8s TTFT with prompt cache hits on four of the five keys.
-	...ZHIPUAI_FREE_MODELS.flatMap((model) =>
+	...[
+		{
+			id: "glm-4.7-flash",
+			context: 200000,
+			name: "GLM 4.7 Flash",
+			canonical: "glm-4-7-flash",
+			inputs: ["text"],
+		},
+		{
+			id: "glm-4.5-flash",
+			context: 128000,
+			name: "GLM 4.5 Flash",
+			canonical: "glm-4-5-flash",
+			inputs: ["text"],
+		},
+		{
+			id: "glm-4.6v-flash",
+			context: 128000,
+			name: "GLM 4.6V Flash",
+			canonical: "glm-4-6v-flash",
+			inputs: ["text", "image"],
+		},
+	].flatMap((model) =>
 		// One candidate per key, like discovered sources: static candidates only
 		// read apiKey, so fallbackApiKeys would never rotate. Five keys in the
 		// ledger, so five routes per model, reordered by key health at runtime.
