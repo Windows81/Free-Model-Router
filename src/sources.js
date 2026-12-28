@@ -1,7 +1,7 @@
 // @bun
 // src/sources.ts
 import keysFile from "../keys.json";
-import { reasoning_history_adapter } from "./reasoning-history-adapter.js";
+import { reasoning_history_adapter, cheapinference_summary_retry_adapter } from "./reasoning-history-adapter.js";
 import * as codebuff_adapter from "./codebuff-adapter.js";
 import { isonai_api_key } from "./isonai-token.js";
 var KILO_BASE_URL = "https://api.kilo.ai/api/gateway/v1";
@@ -133,48 +133,6 @@ var isonai_adapt_request = (body) => {
     : model.includes("prme") ? "prme"
     : "nala";
   return { ...body, model_mode: mode };
-};
-var cheapinference_summary_retry_adapter = (body) => {
-  const messages = Array.isArray(body.messages) ? body.messages : [];
-  const system_messages = messages.filter((message) => message?.role === "system");
-  const conversational = messages.filter((message) => message?.role !== "system");
-  if (conversational.length === 0)
-    return { ...body, messages: system_messages };
-  const MAX_RECENT_MESSAGES = 100;
-  let tail_start = Math.max(0, conversational.length - MAX_RECENT_MESSAGES);
-  while (tail_start < conversational.length && conversational[tail_start]?.role === "tool")
-    tail_start++;
-  const folded = conversational.slice(0, tail_start);
-  const tail = conversational.slice(tail_start);
-  const latest_user_message = conversational.findLast((message) => message?.role === "user");
-  const summary_lines = folded.flatMap((message) => {
-    if (message.role === "assistant") {
-      const tool_calls = Array.isArray(message.tool_calls) ? message.tool_calls : [];
-      if (tool_calls.length > 0) {
-        return tool_calls.map((call) => `Assistant called ${call?.function?.name ?? "tool"} with ${String(call?.function?.arguments ?? "").slice(0, 300)}`);
-      }
-      return message.content ? [`Assistant: ${String(message.content).slice(0, 300)}`] : [];
-    }
-    if (message.role === "tool") {
-      return [`Tool result: ${String(message.content).slice(0, 300)}`];
-    }
-    if (message === latest_user_message) {
-      return message.content ? [`User: ${String(message.content)}`] : [];
-    }
-    return message.content ? [`User: ${String(message.content).slice(0, 300)}`] : [];
-  });
-  if (summary_lines.length === 0)
-    return { ...body, messages: [...system_messages, ...tail.map(ci_reasoning)] };
-  return {
-    ...body,
-    messages: [
-      ...system_messages,
-      { role: "user", content: `Prior conversation summary:
-${summary_lines.join(`
-`)}` },
-      ...tail.map(ci_reasoning)
-    ]
-  };
 };
 var published_price = (entry, ...paths) => {
   for (const path of paths) {
