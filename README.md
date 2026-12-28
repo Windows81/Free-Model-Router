@@ -14,7 +14,6 @@ All the code is free-as-in-freedom software and is licensed under the GNU GPL v3
 
 **Never use paid models for testing or verification. Only free-tier ($0) models may be chat-probed.** Paid model calls drain balance and are forbidden. Test with confirmed free models only. If a key only works on paid models, mark it unverified and do not probe.
 
-
 _This README is optimised for viewing on [GitHub](https://github.com/Windows81/Free-Model-Router)._
 
 ## Installation
@@ -38,9 +37,7 @@ Open `~/.config/opencode/opencode.json` and add the folder to the `plugins` arra
 
 ```json
 {
-  "plugins": [
-    "/home/you/.config/opencode/plugins/free-model-catalog"
-  ]
+	"plugins": ["/home/you/.config/opencode/plugins/free-model-catalog"]
 }
 ```
 
@@ -122,15 +119,15 @@ Three facts keep the list honest:
 
 ## The providers
 
-| Priority | Provider | Access | Quota |
-|---|---|---|---|
-| 0 | CheapInference | key | no per-minute throttle observed in 50 concurrent probes |
-| 1 | BlockRun | keyless | 300 requests/hour/IP |
-| 2 | Kilo | keyless | 200 requests/hour/IP |
-| 3 | Nous | key | 400 requests/min, 2M tokens/min |
-| 4 | One AI | key | static route |
-| 5 | OVH Kepler | keyless | ~2 requests/min/IP/model |
-| 6 | Vireonix | keyless | 20M input + 200K output/hour/IP |
+| Priority | Provider       | Access  | Quota                                                   |
+| -------- | -------------- | ------- | ------------------------------------------------------- |
+| 0        | CheapInference | key     | no per-minute throttle observed in 50 concurrent probes |
+| 1        | BlockRun       | keyless | 300 requests/hour/IP                                    |
+| 2        | Kilo           | keyless | 200 requests/hour/IP                                    |
+| 3        | Nous           | key     | 400 requests/min, 2M tokens/min                         |
+| 4        | One AI         | key     | static route                                            |
+| 5        | OVH Kepler     | keyless | ~2 requests/min/IP/model                                |
+| 6        | Vireonix       | keyless | 20M input + 200K output/hour/IP                         |
 
 Model ids, context windows, gateway quirks and the last-verified date for each row live in [`docs/PROVIDERS.md`](docs/PROVIDERS.md).
 
@@ -173,7 +170,7 @@ plugin/                 the plugin, copied verbatim from the machine that runs i
   src/catalog.ts        discovery, the 200k gate, route selection
   src/merge.ts          canonicalisation, duplicate folding, route order
   src/scores.ts         Artificial Analysis scores and the TTFT ceiling
-  shared/               cache, discovery and the streaming route chain
+  src/               cache, discovery and the streaming route chain
 docs/                   API map, ledger, recipes, verification, search playbook
 scripts/probe.py        the probe tool, standard library only
 ```
@@ -182,16 +179,16 @@ scripts/probe.py        the probe tool, standard library only
 
 The plugin went from a single provider to 25+ in about two weeks. Milestones are measured from the first commit that added JavaScript sources.
 
-| Date | Milestone |
-|---|---|
-| 8 Dec 2026 | First JS source: Api.airforce keys behind a strict zero-price gate |
-| 12 Dec 2026 | Kilo API key added; API keys moved into `keys.json`; sources converted to plain JavaScript |
-| 13 Dec 2026 | Myrikko, GrexLabs, Kitani and xKiro added as discovered free providers |
-| 14 Dec 2026 | Thinking variants exposed for CheapInference Beam |
-| 15 Dec 2026 | CheapInference thinking variants (low/medium/high/max) re-added |
-| 16 Dec 2026 | Bansos provider added; xKiro key refreshed |
-| 17 Dec 2026 | Fraunhofer Ollama added (6 models, up to 524K context) |
-| 20 Dec 2026 | Full conversion to plain JS; GitCode, Mistral, OpenGateway and NextRouter added |
+| Date        | Milestone                                                                                                                                         |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 8 Dec 2026  | First JS source: Api.airforce keys behind a strict zero-price gate                                                                                |
+| 12 Dec 2026 | Kilo API key added; API keys moved into `keys.json`; sources converted to plain JavaScript                                                        |
+| 13 Dec 2026 | Myrikko, GrexLabs, Kitani and xKiro added as discovered free providers                                                                            |
+| 14 Dec 2026 | Thinking variants exposed for CheapInference Beam                                                                                                 |
+| 15 Dec 2026 | CheapInference thinking variants (low/medium/high/max) re-added                                                                                   |
+| 16 Dec 2026 | Bansos provider added; xKiro key refreshed                                                                                                        |
+| 17 Dec 2026 | Fraunhofer Ollama added (6 models, up to 524K context)                                                                                            |
+| 20 Dec 2026 | Full conversion to plain JS; GitCode, Mistral, OpenGateway and NextRouter added                                                                   |
 | 21 Dec 2026 | Major expansion: CrowLLM, LLMTR, Agnes AI, FreeInference, Mixlayer, SenseNova, LLM7, Cohere, NaraRouter, OpenPaths added; no-quota hunt completed |
 
 All dates are commit timestamps in UTC. The project is still active; new providers are added as they are verified.

@@ -6,17 +6,17 @@ Read the files below before editing anything; this map is derived from them and 
 
 **Path convention.** The absolute paths below name the machine that produced this map. In this repository the same files live under `plugin/`:
 
-| Path in this document | Path in this repository |
-|---|---|
-| `/root/.config/opencode/plugins/free-model-catalog/…` | `plugin/…` |
-| `/root/.config/opencode/plugins/shared/…` | `plugin/shared/…` |
+| Path in this document                                 | Path in this repository |
+| ----------------------------------------------------- | ----------------------- |
+| `/root/.config/opencode/plugins/free-model-catalog/…` | `plugin/…`              |
+| `/root/.config/opencode/plugins/src/…`                | `plugin/src/…`          |
 
 Line numbers refer to the files as copied into `plugin/`, which match the originals byte for byte at the time of publication.
 
 ## Overview
 
 - Plugin entry: `/root/.config/opencode/plugins/free-model-catalog/index.ts`
-- Shared code: `/root/.config/opencode/plugins/shared/openai-stream-model.ts` and `/root/.config/opencode/plugins/shared/free-catalog-discovery.ts`
+- Shared code: `/root/.config/opencode/plugins/src/openai-stream-model.ts` and `/root/.config/opencode/plugins/src/free-catalog-discovery.ts`
 - Plugin id: `opencode.provider.free-model-catalog`; SDK package: `@opencode/free-model-catalog`; SDK package marker used by the aisdk hook: `@opencode/free-model-catalog`
 - Provider id constant: `freemodels` (`PROVIDER_ID` in `src/catalog.ts`)
 - Auto model id: `auto` (`AUTO_MODEL_ID`); its routes are every active model's routes sorted by `compare_by_preference` from `src/scores.ts`
@@ -29,17 +29,17 @@ Line numbers refer to the files as copied into `plugin/`, which match the origin
 
 ## Files
 
-| Path | Role |
-|---|---|
-| `index.ts` | Plugin setup: `prime_catalog()` from disk, provider transform with `build_model_infos`, aisdk hook wiring `CatalogModel`, background `refresh_catalog()` then `ctx.provider.reload()` |
-| `src/client.ts` | `CatalogModel = create_openai_stream_model({ provider: "freemodels", error_prefix: "Free model catalog", routes_for_model })` |
-| `src/sources.ts` | Base URLs, API keys, `SourceDefinition` type, `DISCOVERED_SOURCES`, `STATIC_CANDIDATES`, request adapters |
-| `src/catalog.ts` | Orchestration: `candidate_for`, `discovery_config`, `prime_catalog`, `refresh_catalog`, `routes_for_model`, constants |
-| `src/merge.ts` | `Candidate`, `ExposedModel`, canonicalisation, `merge_candidates` |
-| `src/scores.ts` | `QualityNote`, `QUALITY_NOTES`, `compare_by_preference`, `TTFT_CEILING_SECONDS = 4` |
-| `shared/free-catalog-discovery.ts` | Disk cache + network discovery; `read_cached_models`, `discover_free_models` |
-| `shared/openai-stream-model.ts` | Shared OpenAI-compatible streamer factory |
-| `package.json` / `tsconfig.json` | Bun module, `bun check --no-script` typecheck |
+| Path                             | Role                                                                                                                                                                                  |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `index.ts`                       | Plugin setup: `prime_catalog()` from disk, provider transform with `build_model_infos`, aisdk hook wiring `CatalogModel`, background `refresh_catalog()` then `ctx.provider.reload()` |
+| `src/client.ts`                  | `CatalogModel = create_openai_stream_model({ provider: "freemodels", error_prefix: "Free model catalog", routes_for_model })`                                                         |
+| `src/sources.ts`                 | Base URLs, API keys, `SourceDefinition` type, `DISCOVERED_SOURCES`, `STATIC_CANDIDATES`, request adapters                                                                             |
+| `src/catalog.ts`                 | Orchestration: `candidate_for`, `discovery_config`, `prime_catalog`, `refresh_catalog`, `routes_for_model`, constants                                                                 |
+| `src/merge.ts`                   | `Candidate`, `ExposedModel`, canonicalisation, `merge_candidates`                                                                                                                     |
+| `src/scores.ts`                  | `QualityNote`, `QUALITY_NOTES`, `compare_by_preference`, `TTFT_CEILING_SECONDS = 4`                                                                                                   |
+| `src/free-catalog-discovery.ts`  | Disk cache + network discovery; `read_cached_models`, `discover_free_models`                                                                                                          |
+| `src/openai-stream-model.ts`     | Shared OpenAI-compatible streamer factory                                                                                                                                             |
+| `package.json` / `tsconfig.json` | Bun module, `bun check --no-script` typecheck                                                                                                                                         |
 
 ## Provider shape
 
@@ -47,29 +47,29 @@ Line numbers refer to the files as copied into `plugin/`, which match the origin
 
 ```ts
 export type SourceDefinition = {
-  readonly key: string
-  readonly label: string
-  readonly baseURL: string
-  readonly apiKey?: string
-  readonly extraBody?: Readonly<Record<string, unknown>>
-  readonly adaptRequest?: RequestAdapter
-  readonly retryOn400?: RequestAdapter
-  readonly is_free: (entry: any) => boolean
-  readonly priority: number
-}
+	readonly key: string;
+	readonly label: string;
+	readonly baseURL: string;
+	readonly apiKey?: string;
+	readonly extraBody?: Readonly<Record<string, unknown>>;
+	readonly adaptRequest?: RequestAdapter;
+	readonly retryOn400?: RequestAdapter;
+	readonly is_free: (entry: any) => boolean;
+	readonly priority: number;
+};
 ```
 
-| Field | Meaning |
-|---|---|
-| `key` | Source id. Used as cache provider id suffix (`${PROVIDER_ID}-${key}`) and as route `label` |
-| `label` | Display prefix. `merge.ts` uses it in `label_with_source` when a model is served by only one upstream |
-| `baseURL` | Origin plus `/v1` with no trailing `/models`. Discovery appends `/models`; the streamer appends `/chat/completions` |
-| `apiKey?` | Optional. When present it is sent as `Authorization: Bearer <key>`; when absent the route is keyless |
-| `extraBody?` | Gateway-required fields merged into every chat request body (example: Nous `tags: ["user=opencode"]`) |
-| `adaptRequest?` | Route-specific request repair applied to the body before send. Owned by the source, not shared code |
-| `retryOn400?` | A smaller request to try once when the gateway rejects the first one with HTTP 400 |
-| `is_free` | Predicate over a `/models` entry. Decides which entries survive discovery |
-| `priority` | Lower wins when the same model is served by several upstreams. Discovered sources currently use 0-3; static candidates use 4-6 |
+| Field           | Meaning                                                                                                                        |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `key`           | Source id. Used as cache provider id suffix (`${PROVIDER_ID}-${key}`) and as route `label`                                     |
+| `label`         | Display prefix. `merge.ts` uses it in `label_with_source` when a model is served by only one upstream                          |
+| `baseURL`       | Origin plus `/v1` with no trailing `/models`. Discovery appends `/models`; the streamer appends `/chat/completions`            |
+| `apiKey?`       | Optional. When present it is sent as `Authorization: Bearer <key>`; when absent the route is keyless                           |
+| `extraBody?`    | Gateway-required fields merged into every chat request body (example: Nous `tags: ["user=opencode"]`)                          |
+| `adaptRequest?` | Route-specific request repair applied to the body before send. Owned by the source, not shared code                            |
+| `retryOn400?`   | A smaller request to try once when the gateway rejects the first one with HTTP 400                                             |
+| `is_free`       | Predicate over a `/models` entry. Decides which entries survive discovery                                                      |
+| `priority`      | Lower wins when the same model is served by several upstreams. Discovered sources currently use 0-3; static candidates use 4-6 |
 
 There is no `fallback` field. Hardcoded fallback model lists were removed; a cold start with no cache contributes no models from a discovered source.
 
@@ -79,21 +79,21 @@ One upstream's claim on a model, produced by `candidate_for` in `src/catalog.ts`
 
 ```ts
 export type Candidate = {
-  readonly source_key: string
-  readonly source_label: string
-  readonly priority: number
-  readonly upstream_id: string
-  readonly baseURL: string
-  readonly apiKey?: string
-  readonly extraBody?: Readonly<Record<string, unknown>>
-  readonly adaptRequest?: RequestAdapter
-  readonly retryOn400?: RequestAdapter
-  readonly context: number
-  readonly output: number
-  readonly inputs: readonly string[]
-  readonly name: string
-  readonly canonical: string
-}
+	readonly source_key: string;
+	readonly source_label: string;
+	readonly priority: number;
+	readonly upstream_id: string;
+	readonly baseURL: string;
+	readonly apiKey?: string;
+	readonly extraBody?: Readonly<Record<string, unknown>>;
+	readonly adaptRequest?: RequestAdapter;
+	readonly retryOn400?: RequestAdapter;
+	readonly context: number;
+	readonly output: number;
+	readonly inputs: readonly string[];
+	readonly name: string;
+	readonly canonical: string;
+};
 ```
 
 ### ExposedModel (`src/merge.ts`)
@@ -102,60 +102,60 @@ One selectable model, with every upstream that serves it tried in priority order
 
 ```ts
 export type ExposedModel = {
-  readonly id: string
-  readonly label: string
-  readonly context: number
-  readonly output: number
-  readonly inputs: readonly string[]
-  readonly routes: readonly UpstreamRoute[]
-}
+	readonly id: string;
+	readonly label: string;
+	readonly context: number;
+	readonly output: number;
+	readonly inputs: readonly string[];
+	readonly routes: readonly UpstreamRoute[];
+};
 ```
 
-### UpstreamRoute (`shared/openai-stream-model.ts`)
+### UpstreamRoute (`src/openai-stream-model.ts`)
 
 ```ts
 export type UpstreamRoute = {
-  readonly label: string
-  readonly baseURL: string
-  readonly modelID: string
-  readonly apiKey?: string
-  readonly maxOutputTokens: number
-  readonly extraBody?: Readonly<Record<string, unknown>>
-  readonly adaptRequest?: RequestAdapter
-  readonly retryOn400?: RequestAdapter
-}
+	readonly label: string;
+	readonly baseURL: string;
+	readonly modelID: string;
+	readonly apiKey?: string;
+	readonly maxOutputTokens: number;
+	readonly extraBody?: Readonly<Record<string, unknown>>;
+	readonly adaptRequest?: RequestAdapter;
+	readonly retryOn400?: RequestAdapter;
+};
 ```
 
-### RequestAdapter (`shared/openai-stream-model.ts`)
+### RequestAdapter (`src/openai-stream-model.ts`)
 
 ```ts
-export type RequestAdapter = (body: Record<string, any>) => Record<string, any>
+export type RequestAdapter = (body: Record<string, any>) => Record<string, any>;
 ```
 
-### DiscoveredModel (`shared/free-catalog-discovery.ts`)
+### DiscoveredModel (`src/free-catalog-discovery.ts`)
 
 ```ts
 export type DiscoveredModel = {
-  readonly id: string
-  readonly context: number
-  readonly output: number
-  readonly inputs: readonly string[]
-}
+	readonly id: string;
+	readonly context: number;
+	readonly output: number;
+	readonly inputs: readonly string[];
+};
 ```
 
-## Discovery (`shared/free-catalog-discovery.ts`)
+## Discovery (`src/free-catalog-discovery.ts`)
 
 ### DiscoveryConfig
 
 ```ts
 export type DiscoveryConfig = {
-  readonly provider_id: string
-  readonly models_url: string
-  readonly headers: Record<string, string>
-  readonly is_free: (entry: any) => boolean
-  readonly min_context: number
-  readonly ttl_hours?: number
-}
+	readonly provider_id: string;
+	readonly models_url: string;
+	readonly headers: Record<string, string>;
+	readonly is_free: (entry: any) => boolean;
+	readonly min_context: number;
+	readonly ttl_hours?: number;
+};
 ```
 
 `discovery_config(source)` in `src/catalog.ts` builds this from a `SourceDefinition`: `provider_id = ${PROVIDER_ID}-${source.key}`, `models_url = ${source.baseURL}/models`, `headers` with `Authorization: Bearer <apiKey>` when present plus `User-Agent: Mozilla/5.0`, `is_free = source.is_free`, `min_context = CONTEXT_GATE`, `ttl_hours = 6`.
@@ -226,7 +226,7 @@ export type DiscoveryConfig = {
   - Otherwise higher score first, then lower TTFT.
 - Only scored models are listed; unlisted models rank below all scored ones.
 
-## Streamer (`shared/openai-stream-model.ts`)
+## Streamer (`src/openai-stream-model.ts`)
 
 ### Factory
 
@@ -235,6 +235,7 @@ export type DiscoveryConfig = {
 ### openai_messages
 
 Converts `LanguageModelV3Prompt` to OpenAI messages:
+
 - system -> `{ role: "system", content }`.
 - tool -> one `{ role: "tool", tool_call_id, content }` per part, content from `tool_output_to_string`.
 - user/assistant content parts:
@@ -293,7 +294,7 @@ Collects the stream into a `LanguageModelV3GenerateResult` (text, reasoning, too
 9. Typecheck: `cd /root/.config/opencode/plugins/free-model-catalog && bun check --no-script`.
 10. Verify: `opencode models --standalone | grep freemodels`, then `opencode run --standalone --archived --model freemodels/<id> 'Reply with exactly: OK'`.
 
-Import `RequestAdapter` from `../../shared/openai-stream-model.js` and `Candidate` from `./merge.js` when needed, as `src/sources.ts` already does.
+Import `RequestAdapter` from `../../src/openai-stream-model.js` and `Candidate` from `./merge.js` when needed, as `src/sources.ts` already does.
 
 ## Verification checklist
 

@@ -1,6 +1,0 @@
-{
-  "name": "free-model-catalog-shared",
-  "version": "0.1.0",
-  "description": "Shared modules for the free-model-catalog plugin (plain JS)",
-  "type": "module"
-}
