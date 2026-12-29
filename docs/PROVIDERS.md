@@ -192,7 +192,7 @@ cheapinference:400 {"error":{"type":"invalid_request_error","code":"request_reje
 | CheapInference | `ci_live_314bca3fa6e3cd0538be8e` (full key in `/tmp/opencode/ci_sweep_keys.json`) | `GSM2017PMK-OSV/main-trunk`, file `The Path to Perfection/7_Spied_neighbor(lazy)/cheaper-inference-vasilisa.json` | 21 Dec 2026, `GET /v1/models` → 200, 764 models |
 | CheapInference | `ci_live_5454f4587719a4fc786ed9` (full key in `/tmp/opencode/ci_sweep_keys.json`) | `gukiya123-ship-it/saytext`, file `app.js` | 21 Dec 2026, `GET /v1/models` → 200, 765 models |
 | Nous | `sk-ikf5zd4t1caqhhcum49q1` | committed constant; provenance not recorded before this ledger | 29 Nov 2026, `GET /v1/models` → 200, 410 models |
-| One AI | `sk-ZtTyjLQ8PYzTxw62qXvfAnD06TtPYTTVZa6aM1m3eXLapFIB` | created in the oneaiapikey.com console on 25 Nov 2026 after Google sign-in from Kiwi (OC session `ses_e09bb49cfffeRu3osRb9002V2X`, seq 10044); not public code | 29 Nov 2026, `GET /v1/models` → 200, 45 models |
+| One AI | `sk-ZtTyjLQ8PYzTxw62qXvfAnD06TtPYTTVZa6aM1m3eXLapFIB` | created in the oneaiapikey.com console on 25 Nov 2026 after Google sign-in from Titanium (OC session `ses_e09bb49cfffeRu3osRb9002V2X`, seq 10044); not public code | 29 Nov 2026, `GET /v1/models` → 200, 45 models |
 | NVIDIA | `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` | public code search | 7 Dec 2026, `GET /v1/models` → 200, 32 models, generation returned OK |
 | ZhipuAI | `645bd25a9633f4d741ee63df1c58f6a7.1K343aZI29goWWqh` | public code search | 7 Dec 2026, `GET /v1/models` → 200, 13 models, generation returned OK |
 | ZhipuAI | `15a9c3704e5286fcd58e96de87dbf4d5.stbWHT2a7lvyMds0` | public code search | 7 Dec 2026, generation returned OK |
