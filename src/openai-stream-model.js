@@ -125,6 +125,7 @@ const open_upstream_stream = async (upstream, body, signal) => {
   };
   const session_id = process.env.OPENCODE_SESSION_ID;
   if (session_id) headers["x-ci-prompt-cache-session"] = session_id;
+  if (upstream.apiKey) headers.Authorization = `Bearer ${upstream.apiKey}`;
   const controller = new AbortController();
   let stall_timer;
   const arm_stall = () => {
